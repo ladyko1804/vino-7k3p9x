@@ -1,5 +1,5 @@
-var CACHE = "vino-v2";
-var ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png?v=1", "./icon-512.png?v=1"];
+var CACHE = "vino-v3";
+var ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png?v=3", "./icon-512.png?v=3"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
