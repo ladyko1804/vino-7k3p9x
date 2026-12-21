@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- версия v1 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f5f0">
+<title>Вино — карточки и оценки</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png?v=109">
+<link rel="apple-touch-icon" href="icon-192.png?v=109">
+<style>
+:root{--bg:#f8f4ea;--card:#fffdf7;--ink:#23211d;--muted:#8b857a;--line:#e4e0d7;--acc:#2f6d4f;--acc2:#e8f0ea;--warn:#b4553f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body.big .grid{grid-template-columns:1fr}
+body.big .card .ph{aspect-ratio:auto;height:44vh;max-height:44vh}
+body.big .card .t{font-size:17px}
+body.big .card .d{-webkit-line-clamp:4;font-size:14px}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px}
+header{padding:16px 16px 6px;position:relative}
+#refreshBtn{position:absolute;right:14px;top:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+#refreshBtn:disabled{opacity:.6}
+.h1{font-size:26px;font-weight:800;letter-spacing:-.4px}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+main{padding:0 12px}
+section[hidden]{display:none}
+.searchrow{display:flex;gap:8px;margin:10px 0 8px;align-items:stretch}
+.searchrow input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;outline:none}
+.searchrow input:focus{border-color:var(--acc)}
+.two{display:flex;gap:8px}
+.two input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;outline:none}
+.two input:focus{border-color:var(--acc)}
+select.shop{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--ink);flex:1 1 calc(50% - 8px);min-width:0}
+.shoprow{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.shoprow select{width:100%}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:700;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:11px}
+.btn.red{background:#fff;color:var(--warn);border:1px solid #e8cfc7}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.plus{color:var(--acc);border-style:dashed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:110px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.card .ph{width:100%;aspect-ratio:3/4;background:#fff;object-fit:contain;display:block}
+.card .tx{padding:9px 10px 11px}
+.card .t{font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.card .d{font-size:13px;line-height:1.3;color:#4a4740;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.inp{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;outline:none;font-family:inherit}
+.inp:focus{border-color:var(--acc)}
+textarea.inp{resize:none;line-height:1.35;overflow-y:auto;font-family:inherit}
+.panel textarea.auto,.viewer .bot textarea.auto{min-height:34px}
+.card .m{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:6px;align-items:center}
+.card .m b{font-weight:600;color:var(--acc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.medal{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;letter-spacing:.2px}
+.medal.Золото{background:#c19a2e}.medal.Серебро{background:#8f99a3}.medal.Бронза{background:#a56a41}
+.card .d.none{color:var(--muted);font-style:italic}
+.card .dred{font-size:13px;line-height:1.3;color:#c0392b;font-weight:600;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.card .why{font-size:12px;line-height:1.3;color:#245640;background:var(--acc2);border-radius:9px;padding:6px 8px;margin-top:6px}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 6px}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;line-height:1.5}
+.b-viv{background:#efe6ff;color:#5b2a86}
+.b-cup{background:#fff2d1;color:#875500}
+.b-int{background:#e4f3e8;color:#1f6f43}
+.b-my{background:#e8eefb;color:#26417f}
+.lnk{display:inline-block;margin-top:7px;padding:7px 11px;border-radius:10px;background:#1f6f43;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none}
+.lnk:hover{background:#25824f}
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:36px 20px;line-height:1.5}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30}
+nav button{flex:1;border:0;background:none;padding:9px 4px;font-size:13px;font-weight:600;color:var(--muted);border-radius:12px}
+nav button.on{color:var(--acc);background:var(--acc2)}
+.fab{position:fixed;right:16px;bottom:96px;z-index:31;border:0;background:var(--acc);color:#fff;border-radius:50%;width:58px;height:58px;font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(47,109,79,.35)}
+.glist{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}
+.grow{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid var(--line)}
+.grow .nm{flex:1;font-weight:700;font-size:16px;word-break:break-word}
+.grow .cnt{font-size:13px;color:var(--muted)}
+.iconbtn{border:0;background:none;font-size:18px;padding:6px 8px;color:var(--muted)}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.sec label{display:block;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.sec select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;margin-bottom:8px;color:var(--ink)}
+.sec select[hidden]{display:none}
+.big{width:100%;padding:16px;font-size:17px}
+.muted{color:var(--muted);font-size:13px;line-height:1.45;margin-top:10px}
+.muted b{color:var(--ink)}
+.sheet{position:fixed;inset:0;background:rgba(20,18,15,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;height:var(--vh,100%)}
+.sheet[hidden]{display:none}
+#whereSheet,#catSheet{z-index:70}
+.panel{background:var(--bg);width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));height:100%;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.panel h3{margin:2px 0 12px;font-size:17px}
+.panel textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.45 inherit;resize:none;background:#fff;outline:none;overflow-y:auto;display:block}
+.panel textarea:focus{border-color:var(--acc)}
+.pv{width:100%;max-height:30vh;object-fit:contain;background:#000;border-radius:12px;display:block;margin-bottom:10px}
+.panel .row{display:flex;gap:8px;margin-top:10px;position:sticky;bottom:-14px;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:2}
+.panel .row .btn{flex:1}
+.panel .lbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.viewer{position:fixed;inset:0;background:#f8f4ea;z-index:60;display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.viewer .top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 110px;color:var(--ink);font-size:14px;opacity:.95}
+.viewer .top button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
+.viewer .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
+.viewer.key .img{flex:0 0 18%}
+.viewer.zoom .img{flex:1 1 auto;padding:0;overflow:hidden}
+.viewer.zoom .bot{display:none}
+.viewer.zoom .img img{max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-out}
+.viewer .img img{cursor:zoom-in}
+.viewer.key .img img{max-height:100%}
+.viewer .img img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .bot{background:var(--card);box-shadow:0 -6px 24px rgba(60,50,30,.08);padding:12px 14px calc(14px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;max-height:72%;overflow-y:auto}
+.viewer .bot textarea{width:100%;min-height:92px;border:0;border-radius:12px;padding:12px;font:16px/1.45 inherit;background:#fff;color:var(--ink);border:1px solid var(--line);outline:none;resize:none;overflow-y:auto;display:block}
+.vwback{position:fixed;left:12px;top:calc(8px + env(safe-area-inset-top));z-index:65;background:#fff;color:#23211d;border:1px solid #d9d3c6;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(60,50,30,.18)}
+.viewer.zoom .vwback{display:none}
+.viewer .acts{display:flex;gap:8px;margin-top:10px}
+.viewer .acts button{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:#fff;color:var(--ink)}
+.viewer .acts .del{background:#fdeeE9;color:#a4422a}
+
+/* --- десктоп: фото слева, поля справа --- */
+@media (min-width: 900px){
+  .viewer{display:grid;grid-template-columns:32% 68%;grid-template-rows:auto 1fr}
+  .viewer .top{grid-column:1/-1;grid-row:1;padding:10px 18px 10px 130px}
+  .viewer .img{grid-column:1;grid-row:2;flex:none;padding:10px 24px 24px;align-items:center;overflow:hidden}
+  .viewer .img img{height:76vh;width:auto;max-width:100%;object-fit:contain}
+  .viewer .bot{grid-column:2;grid-row:2;border-radius:0;box-shadow:none;max-height:none;overflow-y:auto;padding:18px 28px 24px}
+  .viewer .bot #vwDesc{min-height:130px}
+  .viewer.zoom .img{grid-column:1/-1;grid-row:2}
+}
+
+.info{padding:4px 4px 30px}
+.info h2{font-size:19px;margin:18px 0 8px;letter-spacing:-.2px}
+[hidden]{display:none !important}
+.deglab{display:block;font-size:14px;font-weight:600;color:#3a362f}
+.degrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.degrow input,.degrow textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+.degrow .row2{display:flex;gap:8px;margin-top:6px}
+.degrow .row2 input{flex:1}
+.degrow .rm{border:0;background:#fbeaea;color:#a33;border-radius:10px;padding:0 12px;font-size:16px}
+.degsaved{background:#f6f3ec;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.grapes{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 18px}
+.g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.g b{font-size:16px;color:#23211d}
+.gg{font-size:14px;line-height:1.45;color:#4a463f;margin-top:4px}
+.gn{color:#7c7668}
+.info p{font-size:15px;line-height:1.55;color:#3a362e;margin:0 0 10px}
+.info .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.info .box b{color:var(--acc)}
+.info ul{margin:6px 0 10px 18px;padding:0}
+.info li{font-size:15px;line-height:1.5;margin-bottom:6px;color:#3a362e}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#23211d;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:.95}
+.busy{position:fixed;inset:0;background:rgba(247,245,240,.9);z-index:70;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--acc)}
+.busy[hidden]{display:none}
+
+.degcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;cursor:pointer}
+.degcard b{display:block;font-size:17px;letter-spacing:-.2px}
+.degcard .sub2{font-size:13px;color:var(--muted);margin-top:3px}
+.degcard .degtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f2ecdf;color:#7c7668}
+.degcard .degtag.soon{background:#e8f1eb;color:#2f6d4f}
+.degback{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+
+.lockbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
+.lockbtn-on{background:#2f6d4f;color:#fff;border-color:#2f6d4f}
+.locked .degrow input,.locked .degrow textarea{pointer-events:none;background:#f6f3ec}
+.locked .degrow .rm{display:none}
+label.locked input{pointer-events:none;background:#f6f3ec}
+#degSave,#degRSave{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h1">Вино</div>
+  <div class="sub" id="countLine">фото с описанием по группам</div>
+  <button id="refreshBtn" type="button">⟳ Обновить</button>
+</header>
+
+<main>
+  <section id="tab-feed">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Поиск по описанию" autocomplete="off">
+      <button class="btn" id="addBtn">+ Фото</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="shoprow">
+      <select class="shop" id="sortSel">
+        <option value="value">Лучшее за цену</option>
+        <option value="rate">По оценке Vivino</option>
+        <option value="new">Сначала новые</option>
+        <option value="price">Сначала дешёвые</option>
+        <option value="priceDesc">Сначала дорогие</option>
+        <option value="medal">Сначала с наградами</option>
+      </select>
+      <select class="shop" id="kindSel">
+        <option value="">Все типы</option>
+        <option>Белое</option>
+        <option>Красное</option>
+        <option>Розовое</option>
+        <option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option>
+      </select>
+      <select class="shop" id="sweetSel">
+        <option value="">Сладость</option>
+        <option>Сухое</option>
+        <option>Полусухое</option>
+        <option>Полусладкое</option>
+        <option>Сладкое</option>
+        <option>Брют</option>
+      </select>
+      <select class="shop" id="priceSel">
+        <option value="">Цена</option>
+        <option value="p1">до 700 ₽</option>
+        <option value="p2">700–1200 ₽</option>
+        <option value="p3">1200–2000 ₽</option>
+        <option value="p4">от 2000 ₽</option>
+      </select>
+      <select class="shop" id="grapeSel">
+        <option value="">Сорт</option>
+      </select>
+      <select class="shop" id="foodSel">
+        <option value="">Еда</option>
+        <option>рыба</option>
+        <option>морепродукты</option>
+        <option>мясо</option>
+        <option>птица</option>
+        <option>сыр</option>
+        <option>фрукты</option>
+        <option>десерт</option>
+        <option>овощи</option>
+        <option>паста</option>
+        <option>аперитив</option>
+      </select>
+      <select class="shop" id="occSel">
+        <option value="">Повод</option>
+        <option>вечер</option>
+        <option>торжество</option>
+        <option>новый год</option>
+        <option>к десерту</option>
+        <option>к рыбе</option>
+        <option>подарок</option>
+      </select>
+      <select class="shop" id="boughtSel">
+        <option value="">Мои покупки</option>
+        <option value="yes">✓ Пробовала</option>
+        <option value="no">Ещё не пробовала</option>
+      </select>
+      <select class="shop" id="tagSel">
+        <option value="">Все</option>
+        <option value="top">🌟 Восторг (4,2+)</option>
+        <option value="int">✨ Интересное</option>
+        <option value="cup">🏆 С наградой</option>
+        <option value="viv">★ С оценкой Vivino</option>
+      </select>
+      <button class="chip" id="top10Btn" style="flex:0 0 auto;height:auto">Топ-10</button>
+      <select class="shop" id="medalSel">
+        <option value="">Все медали</option>
+        <option>Золото</option>
+        <option>Серебро</option>
+        <option>Бронза</option>
+      </select>
+      <button class="chip" id="bigBtn" style="flex:0 0 auto;height:auto">Крупно</button>
+      <select class="shop" id="shopSel" hidden></select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="feedEmpty">Пока пусто.<br>Нажми «+ Фото» — снимок и подпись, в какую группу положить.</div>
+  </section>
+
+  <section id="tab-groups" hidden>
+    <div class="glist" id="glist"></div>
+    <button class="btn big" id="newGroup">+ Новая группа</button>
+    <div class="muted">Группы — это полки: «Вино», «Косметика», «Дом», «Подарки». В выгрузке каждая группа станет отдельной папкой.</div>
+    <div id="trashWrap" hidden style="margin-top:18px">
+      <div class="lbl" style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px">Корзина · <span id="trashCount">0</span></div>
+      <div class="muted" style="margin:0 0 10px">Удалённое лежит здесь и не пропадает. Можно вернуть.</div>
+      <div class="glist" id="trashList"></div>
+    </div>
+  </section>
+
+  <section id="tab-deg" hidden>
+    <div class="info">
+      <h2>Дегустация Винью Верде</h2>
+      <img src="deg/vinho_verde_v2.jpg" alt="Пять бутылок Винью Верде" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 14px">
+      <p>Пять бутылок, один вечер. Задача — понять, какой стиль твой: лёгкий купаж с Лоурейру или плотный Альваринью из Монсана.</p>
+
+      <h2>Почему именно такой порядок</h2>
+      <p>Правило дегустации: сначала самое лёгкое и нейтральное, в конце — самое ароматное и плотное. Если начать с Альваринью, всё остальное покажется водой, поэтому он идёт последним. Внутри ряда — от простого купажа к сложному:</p>
+      <div class="grapes">
+        <div class="g"><b>1. Dona Flor</b><div class="gg">9,5%, самое лёгкое и нейтральное — разминка для вкуса</div></div>
+        <div class="g"><b>2. Alma Forte (Terreiro)</b><div class="gg">11%, с лёгкими пузырьками — покажет, нравится ли тебе фризанте</div></div>
+        <div class="g"><b>3. Casal da Seara Branco</b><div class="gg">10%, чистый Лоурейру с Аринту — классика стиля</div></div>
+        <div class="g"><b>4. Lindeza Grande Escolha</b><div class="gg">11,5%, Лоурейру + Альваринью — самый сложный купаж</div></div>
+        <div class="g"><b>5. Adega de Monção Escolha</b><div class="gg">12%, Альваринью моносорт из Монсана — финал, самое плотное</div></div>
+      </div>
+
+      <h2>Вино 1. Dona Flor Vinho Verde DOC — 3,9</h2>
+      <p>Vivino 3,9 по 342 оценкам. 9,5%, сахар 4–18 г/дм³, Лоурейру, Аринту, Тражадура. Урожай 2024, розлив 04.12.2025. Самое лёгкое из пятёрки: цитрус, белые цветы, почти нет тела. Этикетка: акварельный букет — пион, персики, виноградная гроздь. С чем: салаты, лёгкий сыр, аперитив, просто так.</p>
+
+      <h2>Вино 2. Alma Forte, Terreiro — 4,1</h2>
+      <p>Vivino 4,1 по 1 262 оценкам. 11%, фризанте, то есть с лёгкими пузырьками. Свежее, фруктовое, цитрусовое, с коротким финишем. Этикетка: зелёная, с туканом и цветами гибискуса. С чем: креветки, лёгкие закуски, аперитив, овощи на гриле.</p>
+
+      <h2>Вино 3. Casal da Seara Branco — 4,1</h2>
+      <p>4,1 по линейке (7 862 оценки), отдельную страницу под эту бутылку Vivino не дал. 10%, Лоурейро и Аринту, Vinho Verde DOC. Мягкое, цветочное, с минеральностью и лавровым оттенком — классический вкус Лоурейру. Этикетка: светлая с бирюзовым орнаментом в стиле азулежу, «DESDE 1949» сверху. С чем: рыба на гриле, мидии, козий сыр.</p>
+
+      <h2>Вино 4. Lindeza Grande Escolha — 4,1</h2>
+      <p>Vivino 4,1 по 11 308 оценкам — самая надёжная оценка из пятёрки. 11,5%, Лоурейру, Альваринью, Тражадура, сахар 8–12 г/дм³. Урожай 2025, розлив 16.09.2026. Белые цветы, лавр, цитрус, лёгкие пузырьки; самое ароматное и сложное из купажей. Этикетка: светлая, орнамент в стиле азулежу, крупно «LINDEZA». С чем: устрицы, креветки, сардины, суши.</p>
+
+      <h2>Вино 5. Adega de Monção Vinho Verde Escolha — 3,7</h2>
+      <p>Vivino 3,7 по 4 294 оценкам — оценка ниже, чем у первых четырёх: людям нравится тропический аромат, но часть считает его слишком плотным для Винью Верде. 12%, Альваринью и Тражадура, Монсан-и-Мелгасу, DOC Vinho Verde. Урожай 2025, розлив 19.03.2026. Самое плотное и ароматное: персик, цитрус, белые цветы, солоноватый финиш. Этикетка: тёмная бутылка, жёлто-кремовая этикетка с видом виноградников над рекой. С чем: рыба, морепродукты, бакальяу.</p>
+
+      <p><b>Полные правила</b> — в карточке «Правила дегустации», группа «Дегустация»: порядок, бокалы, температура, сколько вин за вечер, что записывать.</p>
+      <h2>Vivino: что людям нравится в этих бутылках</h2>
+      <p>Цифра — средняя оценка на Vivino, в скобках — сколько человек оценили. Ниже — что чаще всего упоминают в отзывах.</p>
+      <div class="grapes">
+        <div class="g"><b>1. Dona Flor — 3,9 (342 оценки)</b><div class="gg">Разбора нот нет: отзывов слишком мало. Оценка держится на лёгкости и свежести — то, за что берут розе Винью Верде.</div></div>
+        <div class="g"><b>2. Alma Forte — 4,1 (1 264 оценки)</b><div class="gg">Ананас и тропики — 2 упоминания; яблоко и груша — 2; цитрус — 1. Людям нравится фруктовая лёгкость и пузырьки.</div></div>
+        <div class="g"><b>3. Casal da Seara — 4,1 (7 866 оценок)</b><div class="gg">Яблоко, абрикос, груша — 26 упоминаний; трава и сено — 7; тропики — 4; минералы — 4. Классический вкус Лоурейру, который узнают.</div></div>
+        <div class="g"><b>4. Lindeza — 4,1 (11 323 оценки)</b><div class="gg">Минералы, камень, земля — 14 упоминаний; клубника — 3. Хвалят за «каменную» свежесть и сложность купажа.</div></div>
+        <div class="g"><b>5. Adega de Monção — 3,7 (4 294 оценки)</b><div class="gg">Личи, ананас, киви — 16 упоминаний; сливки, масло, сыр — 10; перец и лавр — 3. Нравится тропический аромат, но часть людей считает его слишком плотным для Винью Верде.</div></div>
+      </div>
+
+      <h2>Вопросы, которые разговорят</h2>
+      <p>Под каждым вопросом — варианты ответа. Выбирайте, что ближе, или говорите своё. Правильных ответов нет, важно только то, что чувствуете вы.</p>
+
+      <h2>Сначала понюхай</h2>
+      <div class="grapes">
+        <div class="g"><b>1. Чем пахнет?</b><div class="gg">Выбери: свежий фрукт · цветы · трава и зелень · цитрус · что-то своё</div><div class="gg">Если бы это был фрукт — какой? Запах знакомый из дома или нет?</div></div>
+        <div class="g"><b>2. Понюхай ещё раз после глотка</b><div class="gg">Запах стал сильнее, слабее или другим? Появилось что-то новое?</div></div>
+      </div>
+
+      <h2>Теперь вкус</h2>
+      <div class="grapes">
+        <div class="g"><b>3. Что почувствовал первым?</b><div class="gg">Сладость · кислинку · горечь · пузырьки на языке · никак</div><div class="gg">Слюна во рту появилась — это кислота. Язык пощипывает — это пузырьки.</div></div>
+        <div class="g"><b>4. Какое оно по ощущению?</b><div class="gg">Как вода с соком — лёгкое · как чай — среднее · как сливки — плотное</div></div>
+        <div class="g"><b>5. Напиток из детства?</b><div class="gg">Компот · лимонад · сок · газировка · совсем не похоже</div></div>
+      </div>
+
+      <h2>Что к нему на стол</h2>
+      <div class="grapes">
+        <div class="g"><b>6. Что бы ты съел с этим вином?</b><div class="gg">Выбери два: рыба · креветки · курица · салат · сыр · оливки · помидоры · хлеб · колбаса · шоколад · фрукты · просто так</div></div>
+        <div class="g"><b>7. А с чем бы точно не стал?</b><div class="gg">Сладкое, острое, копчёное, тяжёлое? Почему — режет, задавливает, спорит?</div></div>
+        <div class="g"><b>8. Сладкое или солёное просится?</b><div class="gg">К нему больше идёт что-то сладкое или что-то солёное? А кислое?</div></div>
+        <div class="g"><b>9. Когда его пить?</b><div class="gg">Аперитив до еды · за ужином · вместо десерта · в жару</div></div>
+      </div>
+
+      <h2>Повод, место, люди</h2>
+      <div class="grapes">
+        <div class="g"><b>10. Где ты это пьёшь?</b><div class="gg">Дача · кухня · камин · балкон · пляж · терраса · шумная свадьба · тихий вечер</div></div>
+        <div class="g"><b>11. Кто рядом — и что за тост?</b><div class="gg">Кого бы позвал? Скажи одну фразу, с которой поднял бы бокал</div></div>
+        <div class="g"><b>12. Какой вечер, песня или фильм ему подходит?</b><div class="gg">Что играет, пока это налито? Светлое и звонкое, спокойное или громкое?</div></div>
+        <div class="g"><b>13. Если бы это вино было человеком</b><div class="gg">Сколько лет, какой характер, гость или хозяин? С кем бы дружило?</div></div>
+        <div class="g"><b>14. Три слова о нём</b><div class="gg">Любые — первое, что пришло. Не думая и не красиво</div></div>
+      </div>
+
+      <h2>И напоследок — покажи пальцем</h2>
+      <div class="grapes">
+        <div class="g"><b>15. Самое лёгкое и самое плотное</b><div class="gg">Не объясняй — просто покажи</div></div>
+        <div class="g"><b>16. Самое кислое</b><div class="gg">То, от которого «свело» и пошла слюна</div></div>
+        <div class="g"><b>17. Самое сладкое на вкус</b><div class="gg">Даже если знаешь, что оно сухое</div></div>
+        <div class="g"><b>18. Моё любимое — и почему</b><div class="gg">Одна причина, можно смешная</div></div>
+        <div class="g"><b>19. Взял бы ещё раз?</b><div class="gg">Да · нет · только если скидка</div></div>
+      </div>
+
+      <h2>Протокол дегустации</h2>
+      <p>Дата, участники, оценки. Сохраняется в этом телефоне — потом откроешь и вспомнишь, кто что сказал.</p>
+      <label class="deglab">Дата<input type="date" id="vino_degDate" class="inp" style="margin-top:6px"></label>
+      <div id="vino_degPeople" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" id="degAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">+ участник</button>
+        <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#2f6d4f;color:#fff;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+      </div>
+      <div id="degList" style="margin-top:16px"></div>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:26px 0 18px">
+      <h2>Дегустация Armentia y Madrazo Reserva 2018</h2>
+      <img src="https://ladyko1804.github.io/kopilka-q7m3z/inbox/armentia-reserva-18.jpg" alt="Armentia y Madrazo Reserva 2018" style="width:100%;max-width:420px;border-radius:14px;border:1px solid var(--line);margin:6px 0 14px">
+      <p>Одно вино, один вечер. Задача — понять, нравится ли тебе классическая Риоха с выдержкой: сухая, с кожей и табаком, а не с джемом.</p>
+
+      <h2>Подготовка</h2>
+      <p>В холодильник на 25–30 минут, потом открыть и дать постоять 15–20 минут. Температура подачи 16–18 °C — прохладнее комнаты, но не холоднее. Бокал обычный, не флюте: вину нужно место для воздуха. Если в комнате жарко, держи бутылку в ведре с водой и парой кубиков льда — не в морозилке.</p>
+
+      <h2>Что искать — четыре шага</h2>
+      <div class="grapes">
+        <div class="g"><b>1. Цвет</b><div class="gg">Рубин с кирпичным ободком — это признак выдержки, 2018 год даёт себя знать. Держи бокал на белом фоне.</div></div>
+        <div class="g"><b>2. Запах</b><div class="gg">Вишня и сушёные фрукты, дальше кожа, табак и ваниль от дуба. Вдохни один раз тихо, потом коротко — резкий вдох убивает тонкие ноты.</div></div>
+        <div class="g"><b>3. Вкус</b><div class="gg">Танины мягкие, не вяжут. Кислота средняя, тело среднее+, 13,5%. Держи вино во рту 3–4 секунды: сухость по краям языка — это танины.</div></div>
+        <div class="g"><b>4. Финиш</b><div class="gg">Долгий, с сухофруктами и лёгким кофе. Если финиш обрывается через секунду — вино либо холодное, либо недодышалось.</div></div>
+      </div>
+
+      <h2>С чем и о чём спросить друзей</h2>
+      <p>На стол: баранина, говядина, хамон, выдержанные сыры, тёмный шоколад. Вопросы для компании, чтобы разговор пошёл: «чем пахнет — ягодами или кожей?», «кажется сухим или сладковатым?», «к какому мясу просится?». Сладковатый привкус у сухого вина — это не сахар, а спелый фрукт и дуб; для подруги, которая не пьёт сладкое, объясни это заранее.</p>
+
+      <h2>Протокол дегустации — Риоха</h2>
+      <p>Дата, участники, оценки. Хранится в этом телефоне отдельно от Винью Верде.</p>
+      <label class="deglab">Дата<input type="date" id="degRDate" class="inp" style="margin-top:6px"></label>
+      <div id="degRPeople" style="margin-top:12px"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" id="degRAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">+ участник</button>
+        <button type="button" id="degRSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#2f6d4f;color:#fff;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+      </div>
+      <div id="degRList" style="margin-top:16px"></div>
+
+      <h2>Vivino: что людям нравится в этой Риохе</h2>
+      <p>4,0 по 182 оценкам — и вот что чаще всего пишут в отзывах.</p>
+      <div class="grapes">
+        <div class="g"><b>Дуб, ваниль, шоколад — 14 упоминаний</b><div class="gg">Главная похвала: бочка даёт мягкую ваниль и шоколад, за это и берут Reserva</div></div>
+        <div class="g"><b>Красные фрукты — 8</b><div class="gg">Вишня и гранат; в отзывах: «характерная Риоха с хорошей кислотностью и невысокими танинами»</div></div>
+        <div class="g"><b>Специи — 7</b><div class="gg">Лакрица, лавровый лист, корица</div></div>
+        <div class="g"><b>Тёмные фрукты — 5</b><div class="gg">Слива и тёмные ягоды</div></div>
+        <div class="g"><b>Кожа и земля — 5</b><div class="gg">«Полное тело, насыщенное, дубовые ноты»; «доступная и очень легко пьющаяся»</div></div>
+      </div>
+      <p>Чего ждать честно: половина отзывов — четвёрки, треть — тройки. Это добротное вино без «вау», зато Vivino ставит его в топ-4% всех вин мира и в топ-5% Риох.</p>
+    </div>
+  </section>
+
+  <section id="tab-info" hidden>
+    <div class="info">
+      <h2>Как выбирают вино</h2>
+      <p>Выбирают не «по правилам», а по трём вещам: повод, еда и твой вкус. Всё остальное вторично.</p>
+
+      <h2>1. Сначала еда, потом вино</h2>
+      <p>К рыбе и морепродуктам — белое сухое или розовое. К мясу — красное. К десерту — сладкое. К тосту — игристое. Если блюдо острое или в соусе, работает правило: вино не должно быть слаще еды, иначе покажется кислым. К острому — полусухое или белое с кислотностью.</p>
+
+      <h2>2. Сорт и регион — это карта вкусов</h2>
+      <ul>
+        <li><b>Совиньон Блан</b> — крыжовник, трава, лайм. Рыба, козий сыр, азиатская кухня.</li>
+        <li><b>Шардоне</b> — яблоко и сливки, с дубом — ваниль. Птица, рыба, сливочные соусы.</li>
+        <li><b>Рислинг</b> — цитрус и мёд, от сухого до сладкого. Пряная еда, свинина, азиатская кухня.</li>
+        <li><b>Пино Гриджио</b> — лёгкое, нейтральное. Аперитив, салаты, лёгкая рыба.</li>
+        <li><b>Альваринью и Винью Верде</b> — свежесть, лёгкие пузырьки. Рыба, морепродукты.</li>
+        <li><b>Темпранильо, Гарнача</b> — красные ягоды, мягкие танины. Мясо, сыры.</li>
+        <li><b>Саперави, Мальбек, Примитиво</b> — плотные, тёмные, с джемом. Стейк, дичь, барбекю.</li>
+      </ul>
+      <p>Зная, что тебе нравится, дальше просто ищешь знакомый сорт.</p>
+
+      <h2>3. Цена</h2>
+      <p>Дороже не значит лучше. До 700 ₽ — простые вина на каждый день. 700–1500 ₽ — самый разумный диапазон. 1500–2500 ₽ — заметный шаг в качестве. Выше — платишь за имя и редкость.</p>
+
+      <h2>4. Ориентир по качеству — Vivino</h2>
+      <div class="box">3,8 и выше — нормально.<br>4,0–4,2 — хорошо.<br>4,3 и выше — отлично.<br>Ниже 3,5 — середняк, брать только по акции.</div>
+
+      <h2>5. Что помогает, а что нет</h2>
+      <p><b>Помогает:</b> защищённые категории (DOCG, Rioja DOCa, шампанское, Gavi), сорт и производитель на этикетке, конкретный год у простых белых — свежий.</p>
+      <p><b>Не помогает:</b> медали на этикетке (их можно купить), слово «премиум», «выдержанное» у простого белого. Белые пьют молодыми.</p>
+
+      <h2>6. Алгоритм на 30 секунд</h2>
+      <div class="box">Реши повод и еду → выбери цвет → отфильтруй по цене → посмотри оценку → возьми то, где сорт знаком или описание совпало с любимым вкусом.</div>
+
+      <h2>Регион или сорт: как не путаться</h2>
+      <p>Названия на бутылке бывают двух видов: <b>сорт</b> (из какого винограда) и <b>место</b> (где сделано). Иногда пишут одно, иногда другое — отсюда путаница.</p>
+      <div class="grapes">
+        <div class="g"><b>Кьянти</b><div class="gg">место, Италия, Тоскана</div><div class="gg">сорт — Санджовезе</div></div>
+        <div class="g"><b>Бордо</b><div class="gg">место, Франция</div><div class="gg">сорт — Каберне Совиньон, Мерло</div></div>
+        <div class="g"><b>Бургундия</b><div class="gg">место, Франция</div><div class="gg">красное — Пино нуар, белое — Шардоне</div></div>
+        <div class="g"><b>Шабли</b><div class="gg">место, Франция (Бургундия)</div><div class="gg">сорт — Шардоне</div></div>
+        <div class="g"><b>Риоха</b><div class="gg">место, Испания</div><div class="gg">сорт — Темпранильо, к нему Гарнача</div></div>
+        <div class="g"><b>Винью Верде</b><div class="gg">место, Португалия</div><div class="gg">сорта — Лоурейро, Альваринью, Аринту</div></div>
+        <div class="g"><b>Просекко</b><div class="gg">место, Италия</div><div class="gg">сорт — Глера</div></div>
+        <div class="g"><b>Шампань</b><div class="gg">место, Франция</div><div class="gg">сорта — Шардоне, Пино нуар, Пино менье</div></div>
+        <div class="g"><b>Мальборо</b><div class="gg">место, Новая Зеландия</div><div class="gg">сорт — Совиньон Блан</div></div>
+      </div>
+      <p><b>Сорта, которые на этикетке пишут прямо:</b> Каберне Совиньон, Мерло, Пино нуар, Пинотаж, Пино Гриджио, Шардоне, Совиньон Блан, Рислинг, Темпранильо, Санджовезе, Гарнача, Мальбек, Шенен Блан, Мерло, Сира.</p>
+      <p><b>Простой признак:</b> если слово стоит в этом списке сортов — это сорт. Если его нет, а звучит как местность (Кьянти, Риоха, Шабли) — это регион, а сорт внутри него смотри в табличке выше.</p>
+
+      <h2>7. Шпаргалка по сортам</h2>
+      <p>Сорт — это и есть вкус. Нашла в описании знакомые слова — почти наверняка попадёшь.</p>
+      <div class="grapes">
+<div class="g"><b>Совиньон Блан</b><div class="gg">вкус: крыжовник, лайм, скошенная трава; сухое, кислое</div><div class="gg">с чем: рыба, козы сыры, салат с авокадо</div><div class="gg gn">зелёный вкус — любишь или нет. Ищи «мягкий» Новый Свет (Чили, НЗ), а не Луару</div></div>
+<div class="g"><b>Шардоне</b><div class="gg">вкус: яблоко, лимон; без дуба — свежее, с дубом — сливочное, ваниль</div><div class="gg">с чем: курица, рыба в сливках, сливочные сыры</div><div class="gg gn">«Шабли» = без дуба, свежее. Австралия/Калифорния = дуб, масло</div></div>
+<div class="g"><b>Рислинг</b><div class="gg">вкус: яблоко, персик, цитрус; от сухого до сладкого, высокая кислота</div><div class="gg">с чем: острое, азиатская еда, свинина, десерт</div><div class="gg gn">Германия: полусладкий — «Spätlese», сухой — «trocken». Кислота держит баланс сладости</div></div>
+<div class="g"><b>Гевюрцтраминер</b><div class="gg">вкус: роза, личи, сладкая специя; аромат сильнее вкуса</div><div class="gg">с чем: острое, карри, утка, фрукты, мягкий сыр</div><div class="gg gn">Самый «ароматный» сорт. Германия и Эльзас — эталон</div></div>
+<div class="g"><b>Мускат</b><div class="gg">вкус: виноград, цветы, медовость; почти всегда сладковатый</div><div class="gg">с чем: десерт, фрукты, аперитив, острое</div><div class="gg gn">Сладкий легко пьётся. Мускат Оттонель — самый «виноградный»</div></div>
+<div class="g"><b>Пино Гриджио</b><div class="gg">вкус: груша, белые цветы, лёгкое; почти без кислотности</div><div class="gg">с чем: рыба, морепродукты, лёгкие салаты</div><div class="gg gn">Безопасный выбор, но неглубокий. Италия — Гриджио, Эльзас — Гри</div></div>
+<div class="g"><b>Шенен Блан</b><div class="gg">вкус: яблоко, мёд, воск; бывает сухим и полусладким</div><div class="gg">с чем: рыба, свинина с фруктами, острое</div><div class="gg gn">ЮАР — лучшие. Пить молодым, кроме сладких версий</div></div>
+<div class="g"><b>Альваринью</b><div class="gg">вкус: цитрус, персик, лёгкие пузырьки, минеральность</div><div class="gg">с чем: рыба, морепродукты, суши</div><div class="gg gn">Винью Верде из Монсан-и-Мелгасу. Твой любимый тип — лёгкое, свежее</div></div>
+<div class="g"><b>Грюнер Вельтлинер</b><div class="gg">вкус: перец, травы, лайм; сухое, лёгкое</div><div class="gg">с чем: овощи, рыба, азиатская еда</div><div class="gg gn">Австрия. Один из самых «гастрономичных» белых</div></div>
+<div class="g"><b>Каберне Совиньон</b><div class="gg">вкус: чёрная смородина, перец, кедр; танины плотные</div><div class="gg">с чем: стейк, баранина, бургеры, твёрдый сыр</div><div class="gg gn">Выдержка в дубе = «кедр и сигара». Чили/Аргентина — мягче Франции</div></div>
+<div class="g"><b>Мерло</b><div class="gg">вкус: слива, вишня, шоколад; мягкие танины</div><div class="gg">с чем: мясо, паста с мясным соусом, пицца</div><div class="gg gn">Самое «дружелюбное» красное. Мягче Каберне, меньше вяжет</div></div>
+<div class="g"><b>Пино Нуар</b><div class="gg">вкус: вишня, малина, земляника, грибы; лёгкие танины</div><div class="gg">с чем: утка, курица, грибы, лосось</div><div class="gg gn">«Красное, которое пьётся как белое». Бургундия — эталон, НЗ/Чили — доступно</div></div>
+<div class="g"><b>Сира / Шираз</b><div class="gg">вкус: чёрный перец, ежевика, дым, копчёность</div><div class="gg">с чем: мясо на гриле, шашлык, пряное</div><div class="gg gn">Австралия = Шираз, мощный. Франция (Рона) = Сира, перчёнее</div></div>
+<div class="g"><b>Темпранильо</b><div class="gg">вкус: вишня, кожа, табак, ваниль от дуба</div><div class="gg">с чем: баранина, говядина, хамон, сыры</div><div class="gg gn">Основа Риохи. Уровни: Joven (молодое) → Crianza (дуб 1 год) → Reserva → Gran Reserva</div></div>
+<div class="g"><b>Санджовезе</b><div class="gg">вкус: кислая вишня, томат, травы, высокая кислотность</div><div class="gg">с чем: паста, пицца, томатные соусы, сыр</div><div class="gg gn">Кьянти, Брунелло. Кислое и «съедает» жирную еду</div></div>
+<div class="g"><b>Неббиоло</b><div class="gg">вкус: роза, вишня, дёготь, танины жёсткие</div><div class="gg">с чем: мясо, трюфель, выдержанные сыры</div><div class="gg gn">Бароло, Барбареско. Нужна еда и воздух — молодое пить тяжело</div></div>
+<div class="g"><b>Мальбек</b><div class="gg">вкус: слива, черника, какао; танины мягкие</div><div class="gg">с чем: стейк, баранина, барбекю</div><div class="gg gn">Аргентина (Мендоса) — сильное фруктовое. Твоя Big Game — как раз он</div></div>
+<div class="g"><b>Пинотаж</b><div class="gg">вкус: джем, дым, специи, земля; плотное</div><div class="gg">с чем: мясо на гриле, барбекю, пряное</div><div class="gg gn">ЮАР. Часто мягче Каберне, но бывает «жжёная резина» — ищи 4,0+</div></div>
+<div class="g"><b>Гарнача</b><div class="gg">вкус: малина, клубника, специи, сладкая фруктовость</div><div class="gg">с чем: мясо, овощи на гриле, пряное</div><div class="gg gn">Испания. Красное — плотное, белое (Гарнача Бланка) — свежее и лёгкое</div></div>
+<div class="g"><b>Примитиво / Зинфандель</b><div class="gg">вкус: варенье, инжир, сладкая вишня, высокий градус</div><div class="gg">с чем: барбекю, паста, томатное, острые колбасы</div><div class="gg gn">Италия (Примитиво) и США (Зинфандель). Яркое, сладковатое по вкусу, но сухое</div></div>
+<div class="g"><b>Саперави</b><div class="gg">вкус: черёмуха, ежевика, пряность, кислинка</div><div class="gg">с чем: шашлык, грузинская кухня, сыр сулугуни</div><div class="gg gn">Грузия. Кислее и ароматнее Каберне</div></div>
+<div class="g"><b>Карменер</b><div class="gg">вкус: перец, слива, немного зелени</div><div class="gg">с чем: мясо, паста, тушёное</div><div class="gg gn">Чили. Их особый сорт — мягкий Каберне с перчинкой</div></div>
+<div class="g"><b>Мурведр</b><div class="gg">вкус: ежевика, мясо, травы; плотное, тёплое</div><div class="gg">с чем: баранина, дичь, гриль</div><div class="gg gn">Юг Франции, Испания (Монастрель). Щедрое и полное</div></div>
+      </div>
+
+      <h2>8. Риоха простыми словами</h2>
+      <img src="deg/rioja_map.jpg" alt="Где находится Риоха на карте Испании" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 12px">
+      <p style="font-size:13px;color:#7c7668;margin:-4px 0 12px">Красным — Ла-Риоха, крошечная область между Кастилией, Наваррой и Страной Басков. Точка — Аро, где стоит бодега твоей Armentia y Madrazo.</p>
+      <h2>Схема: Испания → Риоха → сорта винограда</h2>
+      <p>Пока два сорта — Темпранильо и Гарнача. Дальше дорисуем: Масуэло, Грасиано, белые сорта Риохи, потом другие регионы.</p>
+      <p><b>Темпранильо — «испанский Пино Нуар»:</b> тонкий на вкус, с вишней. В Риохе это основа, к ней почти всегда подмешивают Гарначу — она даёт больше фрукта и тепла.</p>
+      <div style="position:relative;margin:6px 0 12px">
+        <img src="deg/rioja_grapes.jpg" alt="Схема: Испания — Риоха — сорта винограда" style="width:100%;display:block;border-radius:14px;border:1px solid var(--line);margin:0">
+        <button type="button" id="riojaMapBtn" style="position:absolute;left:26%;top:35.2%;width:48%;height:5.4%;padding:0;border:0;border-radius:12px;background:#2f6d4f;color:#fff;font-size:14px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(0,0,0,.18)">🗺 Карта</button>
+      </div>
+      <p>Риоха — регион на севере Испании, столица красных вин страны. Основа — сорт <b>Темпранильо</b>. Если на этикетке написано «Темпранильо с добавкой Гарначи и Масуэло», это значит: основное вино из Темпранильо, а Гарнача и Масуэло — два «помощника» в небольшой доле. Гарнача даёт мягкость и сладковатый фрукт, Масуэло — кислотность и свежесть. Смысл один: вкус получается полнее и мягче, чем из одного Темпранильо.</p>
+      <p>Вкус Риохи: вишня, кожа, табак, ваниль от бочки. Молодое — сочное и фруктовое, выдержанное — мягкое, с сушёной вишней и табаком. Лучшие хозяйства помечены <b>DOCa</b>.</p>
+      <h2>Выдержка на этикетке — читается как срок</h2>
+      <div class="grapes">
+        <div class="g"><b>Joven</b><div class="gg">0–1 год, без бочки или почти без неё</div><div class="gg">фруктовое, сочное, простое; пить молодым</div></div>
+        <div class="g"><b>Crianza</b><div class="gg">2 года всего, из них не меньше года в дубе</div><div class="gg">мягче, появляются ваниль и специи</div></div>
+        <div class="g"><b>Reserva</b><div class="gg">3 года всего, из них год в дубе</div><div class="gg">кожа, табак, сушёная вишня — как твоя Armentia 2018</div></div>
+        <div class="g"><b>Gran Reserva</b><div class="gg">5 лет всего, из них 2 года в дубе</div><div class="gg">самое сложное и дорогое, для особых случаев</div></div>
+      </div>
+      <h2>Чем Риоха отличается от соседей</h2>
+      <p>Риоха — не одно вино, а школа. Пять признаков, по которым её узнают в бокале.</p>
+      <div class="grapes">
+        <div class="g"><b>Сорт и купаж</b><div class="gg">Основа — Темпранильо, к нему Гарнача (фрукт и тепло), Масуэло (кислота и цвет), Грасиано (аромат)</div><div class="gg">Тот же приём, что Каберне с Мерло в Бордо, но из своих сортов — поэтому танины мягче</div></div>
+        <div class="g"><b>Дуб</b><div class="gg">Классика — американские бочки: ваниль, кокос, иногда укроп</div><div class="gg">Это и есть узнаваемый «ванильно-кожаный» почерк Риохи</div></div>
+        <div class="g"><b>Три части региона</b><div class="gg">Риоха-Альта (Аро) — прохладнее, элегантнее и кислотнее</div><div class="gg">Риоха-Алавеса — самые тонкие и ароматные; Риоха-Ориенталь (бывшая Баха) — жарче, плотнее, часто Гарнача</div></div>
+        <div class="g"><b>Статус</b><div class="gg">DO с 1925 года, первая в Испании DOCa — с 1991-го</div><div class="gg">С 2017 года можно указывать отдельные виноградники — «Viñedos Singulares»</div></div>
+        <div class="g"><b>Смысл слов на этикетке</b><div class="gg">Joven, Crianza, Reserva, Gran Reserva — закон, а не реклама: сроки выдержки прописаны в регламенте</div><div class="gg">Поэтому Reserva можно брать смело: вино уже выдержано за тебя</div></div>
+      </div>
+      <p><b>В две строки о сравнении.</b> Риера-дель-Дуэро — мощнее, темнее, крепче. Приорат — каменистый, концентрированный. Наварра — та же Гарнача, но проще. Бургундия — один сорт и терруар без купажа. Риоха — про баланс, мягкие танины и ванильно-кожаную пряность, и потому её легко узнать в бокале.</p>
+      <h2>Риоха по цене: читаем полку за 10 секунд</h2>
+      <div class="grapes">
+        <div class="g"><b>до 700 ₽</b><div class="gg">Joven — молодое, фруктовое, без дуба</div><div class="gg">пить сразу, не хранить</div></div>
+        <div class="g"><b>700–1000 ₽</b><div class="gg">Crianza — 2 года, из них не меньше года в дубе</div><div class="gg">ваниль, специи, яркий фрукт</div></div>
+        <div class="g"><b>1200–2000 ₽</b><div class="gg">Reserva — 3 года, из них год в дубе</div><div class="gg">кожа, табак, сушёная вишня; можно хранить до 8 лет</div></div>
+        <div class="g"><b>от 2500 ₽</b><div class="gg">Gran Reserva — 5 лет, из них 2 года в дубе</div><div class="gg">для особых случаев, держится 10+ лет</div></div>
+      </div>
+      <p><b>Важно:</b> это ориентир по одному хозяйству — уровень выдержки и есть то, за что доплачивают. Но в разных сетях цены гуляют на 300–500 ₽, поэтому всегда смотри само слово на этикетке, а не только цену. Хочешь мягкое и готовое к ужину — Reserva. Хочешь яркий фрукт и поменьше дуба — Crianza.</p>
+
+
+      <h2>9. Как хранить вино</h2>
+      <p>Главное — не в кухне у плиты и не на шкафу под солнцем. Вину вредят четыре вещи: тепло, свет, тряска и сухость воздуха. Идеал — 10–16 °C, темно, тихо, влажность 60–70%.</p>
+      <div class="grapes">
+        <div class="g"><b>Температура</b><div class="gg">10–16 °C для красных и белых; 8–12 °C для белых перед подачей; игристое 10–13 °C</div><div class="gg">Выше 20 °C вино стареет втрое быстрее и «варится»</div></div>
+        <div class="g"><b>Положение</b><div class="gg">Лёжа, чтобы пробка не пересыхала</div><div class="gg">Игристое и вино с винтовой крышкой можно стоя</div></div>
+        <div class="g"><b>Свет</b><div class="gg">Только темнота или тёмное стекло в шкафу</div><div class="gg">Солнце и лампа дают «запах мокрого картона»</div></div>
+        <div class="g"><b>Тряска и запахи</b><div class="gg">Не на холодильнике, не у стиральной машины, не рядом с бытовой химией</div><div class="gg">Пробка впитывает посторонние запахи</div></div>
+      </div>
+      <p><b>Где хранить без погреба:</b> нижняя полка холодильника (не морозилка), тёмная кладовка, шкаф в прихожей подальше от батареи, балкон только застеклённый и зимой с плюсовой температурой. Обычный бытовой винный шкаф — лучший вариант, если пить регулярно.</p>
+      <p><b>Сколько держится:</b> игристое и лёгкое белое — 1–2 года; простое красное — 2–4 года; вино с пометкой Reserva — до 6–8 лет; сладкое и креплёное — 5–10 лет. Год на этикетке — это урожай, а не срок хранения: старое дешёвое вино — почти всегда плохое.</p>
+      <p><b>Открытая бутылка:</b> красное — 2–3 дня, белое и розовое — 2–3 дня в холодильнике, игристое — сутки со специальной пробкой, полусладкое — до недели. Продлить можно вакуумной пробкой или перелив в меньшую бутылку под горлышко.</p>
+
+      <h2>10. Годы урожая: когда это важно</h2>
+      <div class="box"><b>Правило в двух строках.</b> До 1500 ₽ год почти ничего не решает — разница в бутылке будет не из-за года. Зато для белых, розовых и игристых важна свежесть: урожай не старше 2–3 лет. «Хороший год» — это история выдержанных красных и винтажного шампанского от 2500 ₽.</div>
+      <p>Что смотреть на полке подешевле: не год урожая, а <b>дату розлива</b> на контрэтикетке — белое и розовое лучше брать прошлого или этого года розлива. Если у белого за 800 ₽ стоит урожай пятилетней давности, это не выдержка, а залежавшийся товар.</p>
+      <p>Ниже — по каким годам сильны регионы, где год действительно важен. Он важен там, где вино живёт годами: выдержанные красные, винтажное шампанское, Бароло, Бордо, Бургундия. Для белых, розовых и игристых повседневных важнее не «хороший год», а свежий: урожай не старше 2–3 лет.</p>
+      <div class="grapes">
+        <div class="g"><b>Риоха</b><div class="gg">Сильные годы: 2010, 2011, 2015, 2016, 2019</div><div class="gg">Reserva и Gran Reserva этих лет держат 10+ лет</div></div>
+        <div class="g"><b>Бордо</b><div class="gg">2009, 2010, 2015, 2016, 2019, 2020</div><div class="gg">Великие годы — это про цену от 3000 ₽</div></div>
+        <div class="g"><b>Бургундия (Пино Нуар)</b><div class="gg">2015, 2016, 2019, 2020</div><div class="gg">Слабые: 2011, 2013, 2014 — часто разбавленные</div></div>
+        <div class="g"><b>Пьемонт (Бароло, Барбареско)</b><div class="gg">2010, 2014, 2016, 2019</div><div class="gg">Молодые танинные — пить с 8–10 лет выдержки</div></div>
+        <div class="g"><b>Германия, Рислинг</b><div class="gg">2015, 2018, 2019, 2020</div><div class="gg">Кислота держит сладость — можно брать и через 5 лет</div></div>
+        <div class="g"><b>Португалия (Дору, Винью Верде)</b><div class="gg">2011, 2017, 2019</div><div class="gg">Винью Верде — наоборот: чем моложе, тем лучше</div></div>
+      </div>
+      <p><b>Как не ошибиться:</b> если на бутылке за 800 ₽ стоит урожай пятилетней давности — это не «выдержка», а залежавшийся товар; белое и розовое такого года лучше не брать. И год на этикетке — это урожай, а не дата розлива: смотри ещё и дату розлива на контрэтикетке.</p>
+
+      <h2>11. Мои покупки: как хранить и когда пить</h2>
+      <p>Общее правило для всех: лёжа, в темноте, 10–16 °C, без тряски и запахов — нижняя полка холодильника или тёмная кладовка. Ниже — по бутылкам, от «пить скорее» к «может лежать».</p>
+      <div class="grapes">
+        <div class="g"><b>Alma Forte Frisante Branco</b><div class="gg">игристое жемчужное, 11%</div><div class="gg">пить в течение 1–2 месяцев — <b>до февраля 2027</b></div><div class="gg">пузырьки уходят первыми, дальше вино просто выдыхается</div></div>
+        <div class="g"><b>Адега де Монсан Винью Верде Эсколя</b><div class="gg">белое сухое, Альваринью, 11%</div><div class="gg">до весны 2027, крайний срок — лето 2027</div><div class="gg">Альваринью теряет аромат за год-полтора</div></div>
+        <div class="g"><b>Das Ist Gewürztraminer 2025</b><div class="gg">белое полусладкое, 10%</div><div class="gg">до конца 2027</div><div class="gg">сладкое держится дольше сухого, но аромат розы и личи тоже не вечен</div></div>
+        <div class="g"><b>Papo Amarelo Reserva</b><div class="gg">красное сухое, Сетубал</div><div class="gg">2029</div><div class="gg">плотное красное, три года спокойно</div></div>
+        <div class="g"><b>African King Pinotage 2023</b><div class="gg">красное сухое, ЮАР, 14%</div><div class="gg">2029</div><div class="gg">пинотаж мягкий, но не для долгого лежания</div></div>
+        <div class="g"><b>Big Game Malbec</b><div class="gg">красное сухое, Мендоса</div><div class="gg">2030</div><div class="gg">фрукт и мягкие танины, лучше раскроется через год-два</div></div>
+        <div class="g"><b>Арментия и Мадрасо Ресерва 2018</b><div class="gg">Риоха, Темпранильо, 13,5%</div><div class="gg">2030–2032</div><div class="gg">самая стойкая из покупок: уже готова, но и полежать может</div></div>
+      </div>
+      <p><b>Порядок, если пить по одной:</b> сначала Alma Forte, потом Адега де Монсан, затем Das Ist. Красные — в любом порядке, начиная с African King и Papo Amarelo, Арментию Ресерва оставить на праздник.</p>
+      <p><b>Коротко про открытую бутылку:</b> красное 2–3 дня, белое и розовое 2–3 дня в холодильнике, игристое — сутки со специальной пробкой, полусладкое — до недели.</p>
+
+      <h2>12. Где на бутылке дата розлива</h2>
+      <p>На импортном вине даты розлива часто нет на этикетке — её пишут на стекле или кодируют в номере партии. Порядок поиска:</p>
+      <div class="grapes">
+        <div class="g"><b>1. Низ обратной этикетки</b><div class="gg">самая мелкая строка внизу</div><div class="gg">ищи слова из таблицы ниже — «разлито в …»</div></div>
+        <div class="g"><b>2. Горло бутылки</b><div class="gg">точечная печать, как на чеке: белые или чёрные точки</div><div class="gg">там обычно срок годности и номер партии</div></div>
+        <div class="g"><b>3. Дно бутылки</b><div class="gg">лазерная гравировка на стекле у самого дна</div><div class="gg">посмотреть на просвет, повернув к лампе</div></div>
+        <div class="g"><b>4. Номер партии (Lote / Lot / Lotto)</b><div class="gg">часто первые цифры после буквы L и есть дата: L 26 03 19 = 19.03.2026</div><div class="gg">если не расшифровывается — дата розлива не указана</div></div>
+      </div>
+      <p><b>Как это пишут по странам:</b> Португалия — «Engarrafado em …», «Lote n. …» (бывает прямо «Lote n. on bottle», то есть номер на бутылке, а не на этикетке); Франция — «Mis en bouteille …»; Италия — «Imbottigliato …»; Испания — «Embotellado en …»; Германия — «Abfüller» и «Los» (партия).</p>
+      <p><b>Что датой не является:</b> GEU или Selo de Garantia (номер гарантийной пломбы у португальских вин), штрихкод, номер лицензии и «Alc. by Vol». Это не розлив.</p>
+      <p><b>Если даты нет совсем:</b> смотри год урожая на лицевой этикетке — для белого, розового и игристого чем свежее, тем лучше; для Винью Верде норма — текущий или прошлый год. У выдержанных красных наоборот: там урожай важнее розлива.</p>
+      <p><b>Пример:</b> Adega de Monção Vinho Verde Escolha — на оригинальной контрэтикетке только «Colheita 2025», «Alvarinho e Trajadura», 12% и «Lote n. on bottle»; дату 19.03.2026 взяли с печати на горле. Там же написано подавать при 10 °C и хранить лёжа.</p>
+
+      <h2>13. Что значит Reserva (и сколько можно держать)</h2>
+      <p>Слово «Reserva» — не обещание выдержки, а в разных странах значит разное. В Испании и Италии это закон, в Португалии и Новом Свете — маркетинг.</p>
+      <div class="grapes">
+        <div class="g"><b>Испания — закон</b><div class="gg">Reserva: минимум 3 года, из них год в бочке</div><div class="gg">Gran Reserva: 5 лет, из них 2 в бочке. Держать 6–10 лет, Gran Reserva 15–20</div></div>
+        <div class="g"><b>Италия — закон, но по вину</b><div class="gg">Riserva: у Бароло 5 лет, у Брунелло 5, у Кьянти 2</div><div class="gg">Настоящая выдержка, рассчитана на долгую жизнь</div></div>
+        <div class="g"><b>Португалия — маркетинг</b><div class="gg">Reserva = «отборная партия», лучшая в линейке</div><div class="gg">Лет выдержки за словом нет: пить 3–5 лет</div></div>
+        <div class="g"><b>Аргентина, Чили, ЮАР — маркетинг</b><div class="gg">Reserva почти ничего не значит, требований нет</div><div class="gg">Ориентир — цена и сорт, а не слово</div></div>
+      </div>
+      <p><b>Когда 10 лет в бутылке — это хорошо, а когда нет.</b> Выдержка работает только у вин с «скелетом»: плотные танины, высокая кислотность, концентрация. Это Риоха Reserva и Gran Reserva, Бароло, Бордо классё, бургундские премье-крю, винтажный портвейн. Массовое красное за 500–1500 ₽ рассчитано на 2–5 лет: через десять оно не выдерживается, а стареет — фрукт уходит, остаётся плоскость и привкус мокрого картона.</p>
+      <p><b>И условие, без которого ничего не работает:</b> стабильные 10–16 °C, темнота, лёжа, без тряски. У батареи любое вино, даже дорогое, умрёт за два-три года.</p>
+      <p><b>Простое правило:</b> Reserva по-испански или Riserva по-итальянски — держать 6–10 лет можно. Reserva из Португалии, Аргентины, Чили — пей в первые 3–5 лет. До 2000 ₽ и без Reserva/Cru — 3–5 лет, не больше.</p>
+
+      <h2>14. Винью Верде: регион и сорта</h2>
+      <p>Винью Верде — не сорт, а регион на северо-западе Португалии, между рекой Минью и Атлантикой. «Verde» значит «зелёное», то есть молодое: вино пьют в первый год жизни, пока живы свежесть и лёгкие пузырьки. Градус низкий — 8–12%, потому что виноград собирают рано, пока кислотность высокая.</p>
+      <img src="deg/vv_table.png" alt="Таблица стилей Винью Верде" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:8px 0 16px">
+      <img src="deg/vv_scheme.png" alt="Схема стилей Винью Верде" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 16px">
+      <p>Внутри DOC девять субрегионов: Монсан-и-Мелгасу, Лима, Каваду, Аве, Амаранте, Байан, Соза, Пайва и Башту. Самый знаменитый — Монсан-и-Мелгасу, родина Альваринью: там теплее, склоны из гранита над рекой, и вино получается плотнее и ароматнее.</p>
+      <h2>Главные сорта</h2>
+      <div class="grapes">
+        <div class="g"><b>Альваринью</b><div class="gg">персик, цитрус, белые цветы, плотное тело, 12–13%</div><div class="gg">главный дом — Монсан-и-Мелгасу, где его больше всего и где оно даёт максимум; основа твоей Adega de Monção</div></div>
+        <div class="g"><b>Лоурейру</b><div class="gg">лавр, белые цветы, мягкая кислотность, 9–11%</div><div class="gg">самый ароматный из «лёгких»; ищи слово Loureiro на этикетке</div></div>
+        <div class="g"><b>Аринту</b><div class="gg">цитрус, зелёное яблоко, свежесть, чуть больше кислоты</div><div class="gg">часто в купаже с Лоурейру — даёт «скелет»</div></div>
+        <div class="g"><b>Тражадура</b><div class="gg">груша, мягкость, невысокая кислотность</div><div class="gg">смягчает купаж, редко идёт одна</div></div>
+        <div class="g"><b>Авессу и Паде</b><div class="gg">травянистые, простые, для базовых купажей</div><div class="gg">в спиртных и самых дешёвых винах региона</div></div>
+      </div>
+      <p><b>Остальные сорта</b> DOC — местные и редкие, всего их около сорока пяти. Проверил по российской рознице: из них реально встречаются только два. <b>Виняу</b> (Vinhão) — красный сорт, из него делают красное Винью Верде, есть в «Красном и Белом», «Ароматном мире» и Decanter. <b>Бага</b> (Baga) — красный сорт из Байру, бывает в «Ароматном мире» (Marques de Marialva Baga Reserva). А вот Азал, Эшпадейру, Боррасал, Каиньо и Паде в России практически не найти — только в Португалии.</p>
+
+      <h2>Стили, которые встречаются на полке</h2>
+      <div class="grapes">
+        <div class="g"><b>Branco</b><div class="gg">белое, обычно полусухое или сухое, с лёгкими пузырьками</div><div class="gg">самый частый вариант, 8–11%</div></div>
+        <div class="g"><b>Alvarinho</b><div class="gg">моносорт из Монсана, 12–13%, самое плотное</div><div class="gg">дороже остальных, и это оправдано</div></div>
+        <div class="g"><b>Loureiro</b><div class="gg">моносорт, лавр и цветы, 9–11%</div><div class="gg">если любишь ароматное, но лёгкое — твой выбор</div></div>
+        <div class="g"><b>Rosé</b><div class="gg">розовое, свежее, клубника и цитрус</div><div class="gg">пить молодым, в год покупки</div></div>
+        <div class="g"><b>Espumante / Frisante</b><div class="gg">игристое и «жемчужное» — с пузырьками</div><div class="gg">Frisante — лёгкое, Espumante — полноценное игристое</div></div>
+        <div class="g"><b>Tinto</b><div class="gg">красное Винью Верде — редкость, лёгкое и терпкое</div><div class="gg">пьют охлаждённым, к мясу на гриле</div></div>
+      </div>
+      <h2>Что искать на этикетке и как пить</h2>
+      <p><b>DOC Vinho Verde</b> — значит вино сертифицировано в регионе. Плюс на горле должна быть пломба <b>Selo de Garantia</b> комиссии CVRVV: она подтверждает, что это настоящий Винью Верде, а не просто название. Смотри дату розлива: для этого вина год в бутылке уже много, идеал — последние 6–12 месяцев.</p>
+      <p><b>Пить</b> при 8–10 °C, молодым, в обычном винном бокале. Лёгкие пузырьки — не брак: углекислота остаётся естественно, потому что вино не выбраживает до конца.</p>
+      <p><b>С чем:</b> рыба, морепродукты, устрицы, мидии, креветки, сардины, суши, салаты, козий сыр, аперитив. Не с мясом, не с шоколадом.</p>
+      <p><b>Хранить:</b> лёжа, 8–12 °C, темно, и не дольше года — это вино не для выдержки.</p>
+
+      <h2>15. Винью Верде на уровне кависта</h2>
+      <p><b>Статус.</b> Região Demarcada dos Vinhos Verdes — одна из старейших контролируемых зон Европы: границы установлены 18 сентября 1908 года, регламент производства и торговли — в 1926-м. Сертифицирует комиссия CVRVV, она же выдаёт пломбы. Первое письменное упоминание термина «Vinho Verde» — 1606 год.</p>
+      <p><b>География.</b> Весь северо-запад Португалии, от реки Минью на границе с Галисией до Атлантики. Климат атлантический: мягкая зима, дождливое лето, 1500–2000 мм осадков в год — одно из самых влажных мест Европы. Почвы в основном гранитные, ближе к океану песчаные. Лозы растут на шпалерах и террасах, часто высоко над землёй, чтобы проветривать от сырости.</p>
+      <p><b>Девять субрегионов и их характер:</b> Монсан-и-Мелгасу — тепло и сухо, закрыт горами от океана, дом Альваринью, самые плотные вина; Лима — свежие и ароматные, Лоурейру; Каваду — сбалансированные; Аве — лёгкие, много красных сортов; Амаранте — прохладнее, кислотные; Байан — террасы над Дору, плотнее; Соза — мягкие, простые; Пайва — лёгкие; Башту — высокогорные, самые кислые.</p>
+      <p><b>Сорта.</b> Разрешено около 45 сортов. Белые: Альваринью (персик, цитрус, тело), Лоурейру (лавр, цветы, мягкость), Аринту (цитрус, кислотный «скелет»), Тражадура (груша, мягкость), Авессу (травянистый, кислотный), Азал (яблоко, прохлада), Паде (нейтральный, для базовых купажей), Боррасал. Красные: Виняу (тёмный сок, кислотность и терпкость — основа красного Винью Верде), Эшпадейру (лёгкий, клубника), Падейру (рано созревает, даёт цвет и мягкость).</p>
+      <p><b>Как делают.</b> Сбор ранний, чтобы сохранить кислотность. Брожение в стали при 15–18 °C, без бочки. Малоактическое брожение обычно блокируют — иначе уйдёт та самая свежесть. Часть CO2 сохраняют или добавляют микродозой: отсюда «agulha», лёгкая игристость, которая для этого вина норма, а не брак. Фильтруют рано, в продажу выпускают через 3–6 месяцев после урожая — вино должно быть молодым.</p>
+      <p><b>Категории.</b> Branco (белое тихое), Rosé (розовое), Tinto (красное), Espumante (игристое, классика или шарма), Frisante (лёгкое «жемчужное»), плюс пометки: Colheita — год урожая, Reserva — вино одного урожая с более высоким алкоголем (минимум на 0,5% выше базового) и лучшей дегустационной оценкой, моносорт — если сорт указан, его должно быть не меньше 85%.</p>
+      <p><b>Алкоголь и сахар.</b> По регламенту тихие вина DOC — от 8,5% до 14%. На практике базовые белые 9–11%, Альваринью 12–13%, красные 10–12%. Большая часть экспорта идёт полусухой (4–18 г/дм³), потому что так проще пить без еды; в Португалии чаще пьют сухие версии.</p>
+      <p><b>Дегустация: словарь кависта.</b> «Agulha» — лёгкие пузырьки на языке. «Aço» — стальная, хрустящая кислотность. «Mineral» — каменистый, солоноватый оттенок от гранита. Ароматы: лавр и белый перец (Лоурейру), персик и абрикос (Альваринью), зелёное яблоко и лайм (Аринту), груша (Тражадура).</p>
+      <p><b>Сервис.</b> Белые и розовые 8–10 °C, красное 12–14 °C, игристое 6–8 °C. Бокал обычный белый, для Альваринью — тюльпан, чтобы собрать аромат. Не взбалтывать: пузырьки — часть стиля.</p>
+      <p><b>Гастрономия: принцип.</b> Работает связка «высокая кислотность режет жир и соль»: морепродукты, устрицы, мидии, сардины, рыба в кляре, суши, салаты, козий сыр, оливки, бакальяу. Не идёт с мясом, шоколадом и сладкими десертами — вино станет казаться кислым.</p>
+      <p><b>Старение.</b> Базовое белое — 1–2 года, розовое — до года, красное — 2–3. Только топовое Альваринью (Soalheiro, Anselmo Mendes, Aphros) держит 5–10 лет и раскрывается мёдом и воском — исключение из правила «пить молодым».</p>
+      <p><b>Производители-ориентиры.</b> Quinta de Soalheiro и Anselmo Mendes — эталон Альваринью; Aphros — биодинамика; Quinta do Ameal — специалист по Лоурейру; Aveleda (марка Casal Garcia) — массовый, но честный; Quinta da Lixa — доступное Альваринью; Adega de Monção (Muralhas, Deu la Deu) и Adega de Ponte da Barca (Lindeza) — кооперативы с историей.</p>
+      <p><b>Частые заблуждения.</b> Что Винью Верде всегда с газами — нет, тихих версий больше. Что оно всегда сладкое — нет, полусухие делают в основном на экспорт. Что оно бывает только белым — есть розовое, красное и игристое. Что «пить в год покупки» абсолютное правило — для базовых да, для топ-Альваринью нет.</p>
+      <p><b>Цены.</b> В России базовые 500–1200 ₽, Альваринью 1500–2500, топовые 3000–6000. В Португалии в магазине дешевле втрое, поэтому цена в РФ — про импорт, а не про качество.</p>
+
+      <h2>16. Словарик: что значат слова про вино</h2>
+      <p>Это те слова, которыми описывают вино в магазине, в ресторане и в отзывах. Понимать их буквально не надо — надо знать, что искать во рту.</p>
+
+      <h2>Тело и плотность</h2>
+      <div class="grapes">
+        <div class="g"><b>Тело</b><div class="gg">общее ощущение «веса» вина во рту</div><div class="gg">лёгкое — как вода с соком; полное — как сливки</div></div>
+        <div class="g"><b>Плотное, полное</b><div class="gg">много вкуса, оно обволакивает рот и долго не уходит</div><div class="gg">обычно 13%+ и с выдержкой в дубе; Альваринью, Мальбек, Примитиво</div></div>
+        <div class="g"><b>Лёгкое, тонкое</b><div class="gg">почти прозрачное во рту, быстро исчезает</div><div class="gg">Винью Верде, Пино Гриджио, молодые белые</div></div>
+        <div class="g"><b>Водянистое</b><div class="gg">плотности нет совсем, как подкрашенная вода</div><div class="gg">это уже недостаток — вино разбавлено или переросло себя</div></div>
+        <div class="g"><b>Мощное</b><div class="gg">много алкоголя, вкуса и танинов одновременно</div><div class="gg">Амароне, Зинфандель, Бароло</div></div>
+      </div>
+
+      <h2>Кислота</h2>
+      <div class="grapes">
+        <div class="g"><b>Кислотность</b><div class="gg">слюна во рту, ощущение свежести по краям языка</div><div class="gg">высокая — Винью Верде, Рислинг, Совиньон; низкая — многие красные</div></div>
+        <div class="g"><b>Свежее</b><div class="gg">кислотность чувствуется, но приятно</div><div class="gg">похвала, а не недостаток</div></div>
+        <div class="g"><b>Кислое, резкое</b><div class="gg">кислота выпирает, хочется поморщиться</div><div class="gg">так бывает у недозрелого винограда</div></div>
+        <div class="g"><b>Плоское</b><div class="gg">кислоты нет, вкус «никакой»</div><div class="gg">часто у дешёвых полусладких</div></div>
+      </div>
+
+      <h2>Танины и сладость</h2>
+      <div class="grapes">
+        <div class="g"><b>Танины</b><div class="gg">вяжущее ощущение на дёснах, как от крепкого чая</div><div class="gg">есть только в красных и розовых; из кожицы и косточек</div></div>
+        <div class="g"><b>Вяжет, терпкое</b><div class="gg">сушит рот и дёсны</div><div class="gg">молодое Каберне, Саперави; со временем танины смягчаются</div></div>
+        <div class="g"><b>Бархатное, мягкое</b><div class="gg">танины есть, но не сушат</div><div class="gg">Мерло, Пинотаж, выдержанная Риоха</div></div>
+        <div class="g"><b>Сухое</b><div class="gg">сахара почти нет (до 4 г/л)</div><div class="gg">это не «кислое» и не «без вкуса»</div></div>
+        <div class="g"><b>Полусухое / полусладкое</b><div class="gg">сахар 4–18 и 18–45 г/л</div><div class="gg">ощущается как мягкость и округлость, а не как сироп</div></div>
+        <div class="g"><b>Брют</b><div class="gg">для игристого: сахара почти нет, до 12 г/л</div><div class="gg">Экстра брют — ещё суше</div></div>
+      </div>
+
+      <h2>Аромат, вкус, финиш</h2>
+      <div class="grapes">
+        <div class="g"><b>Аромат</b><div class="gg">то, что пахнет из бокала до глотка</div><div class="gg">у молодого вина — фрукты, цветы</div></div>
+        <div class="g"><b>Букет</b><div class="gg">сложный запах выдержанного вина</div><div class="gg">кожа, табак, грибы, сушёные фрукты</div></div>
+        <div class="g"><b>Минеральность</b><div class="gg">каменистый, солоноватый, «мокрый камень»</div><div class="gg">не реальный вкус камня, а ощущение сухости и свежести</div></div>
+        <div class="g"><b>Округлое</b><div class="gg">нет углов: кислотность, танины и сахар уравновешены</div><div class="gg">обычно похвала</div></div>
+        <div class="g"><b>Финиш, послевкусие</b><div class="gg">сколько вкус остаётся после глотка</div><div class="gg">короткий — 2–3 секунды, долгий — 10+; долгий = хороший знак</div></div>
+        <div class="g"><b>Баланс</b><div class="gg">ничто не выпирает: ни кислота, ни сахар, ни алкоголь</div><div class="gg">главный критерий качества</div></div>
+        <div class="g"><b>Структура</b><div class="gg">«скелет» вина: кислотность, танины, алкоголь</div><div class="gg">чем он крепче, тем дольше вино живёт</div></div>
+      </div>
+
+      <h2>Процессы и дефекты</h2>
+      <div class="grapes">
+        <div class="g"><b>Выдержка</b><div class="gg">время в бочке и/или бутылке до продажи</div><div class="gg">меняет фрукт на кожу, табак, орех</div></div>
+        <div class="g"><b>Декантация</b><div class="gg">перелить в графин, чтобы вино подышало</div><div class="gg">нужна молодым танинным красным, не нужна белым</div></div>
+        <div class="g"><b>Аэрация</b><div class="gg">контакт с воздухом</div><div class="gg">бокал-«крутить» — то же самое, но мягче</div></div>
+        <div class="g"><b>Окисленное</b><div class="gg">цвет потемнел, запах яблочного сока и уксуса</div><div class="gg">вино слишком долго стояло открытым</div></div>
+        <div class="g"><b>Пробковое</b><div class="gg">запах мокрого картона и плесени</div><div class="gg">дефект пробки, вино не пить — в ресторане меняют без вопросов</div></div>
+        <div class="g"><b>Варёное</b><div class="gg">запах джема и компота у вина, которое перегрели</div><div class="gg">типично для бутылок, стоявших у батареи или в машине летом</div></div>
+      </div>
+
+      <h2>Почему вино красит губы</h2>
+      <p>Это не краситель, а натуральные пигменты — <b>антоцианы</b> из кожицы винограда. Те же, что красят вишню, чернику и свёклу.</p>
+      <div class="grapes">
+        <div class="g"><b>Сильнее красят</b><div class="gg">Молодые вина (урожай этого и прошлого года), плотные сорта — Примитиво, Неро д’Авола, Шираз, Мальбек, Каберне</div><div class="gg">И всё, что долго стояло на кожице: аппассименто, рипассо, выдержанные красные</div></div>
+        <div class="g"><b>Слабее</b><div class="gg">Выдержанные и старые вина: пигмент уже осел, цвет ушёл в кирпичный</div><div class="gg">Белые и розовые почти не красят</div></div>
+        <div class="g"><b>Отчего заметнее</b><div class="gg">Сухие губы и сухая полость рта, сухое вино, помада</div><div class="gg">Слюна разбавляет пигмент — прополоскать рот водой, и след уходит</div></div>
+        <div class="g"><b>Про красители</b><div class="gg">Синтетических красителей в вине быть не должно — их находят только лабораторно в подделках</div><div class="gg">Разрешённый E163 — это те же антоцианы, вытяжка из кожицы винограда</div></div>
+      </div>
+      <p><b>Если капнуло на вещь:</b> смыть сразу холодной водой, не горячей; застарелое пятно — пятновыводитель с перекисью или кислородный, а не хлорка.</p>
+      <h2>Про твой вкус</h2>
+      <p>Тебе ближе не кислотные сухие, а вина с мягкой сладостью: полусухие и полусладкие, лёгкие, 10–12 градусов. Поэтому смотри на сладость и градус, а «сухое» бери там, где в описании есть «мягкое», «фруктовое», «округлое».</p>
+      <h2>17. Как научиться распознавать запахи и вкусы в вине</h2>
+      <p>«Я чувствую только вишню, а кожу и ваниль — нет» — это нормальный старт, а не отсутствие способностей. Вишня в Риохе громкая, а кожа и ваниль — тон, они тише, приходят позже и прячутся, если вино холодное или молодое. Нос настраивается за пару вечеров, если сравнивать с эталонами.</p>
+
+      <h2>Эталоны из дома</h2>
+      <div class="grapes">
+        <div class="g"><b>Ваниль</b><div class="gg">чайная ложка ванильного экстракта или ванильный сахар</div><div class="gg">это запах дубовой бочки — оттуда и «сладко, хотя сухое»</div></div>
+        <div class="g"><b>Кожа</b><div class="gg">ремень, сумка, перчатки — понюхать изнутри</div><div class="gg">приходит с выдержкой, в молодом вине её почти нет</div></div>
+        <div class="g"><b>Табак</b><div class="gg">лист табака, коробка сигар, трубочный табак</div><div class="gg">частый спутник кожи в Reserva</div></div>
+        <div class="g"><b>Сушёная вишня</b><div class="gg">сушёная вишня, чернослив, изюм</div><div class="gg">тот же вишнёвый тон, но «вареньевый», а не свежий</div></div>
+        <div class="g"><b>Джем</b><div class="gg">вишнёвое варенье, джем из чёрной смородины</div><div class="gg">объясняет, почему сухое вино кажется сладковатым</div></div>
+      </div>
+      <p><b>Как делать.</b> Понюхать вино → понюхать эталон → снова вино. Мозг сам соединит запах и слово, через два-три повтора. Запах держится в памяти дольше, чем вкус.</p>
+
+      <h2>Три правила для носа</h2>
+      <div class="grapes">
+        <div class="g"><b>Температура</b><div class="gg">16–18 °C, чуть прохладнее комнаты</div><div class="gg">из холодильника тонкие запахи не слышны вообще — остаётся только фрукт</div></div>
+        <div class="g"><b>Воздух</b><div class="gg">открыть за 15–20 минут до питья, дать постоять в бокале</div><div class="gg">кожа, табак и ваниль выходят, когда вино согреется и подышит</div></div>
+        <div class="g"><b>Как нюхать</b><div class="gg">короткий вдох, не втягивать изо всех сил</div><div class="gg">и обязательно понюхать ещё раз через полчаса — букет меняется</div></div>
+      </div>
+
+      <h2>Про терпкость</h2>
+      <p>Лёгкое пощипывание во рту — это танины. «Немного вяжет» — хороший знак: вино мягкое, а не грубое. Неприятно, когда вяжет как хурма; лёгкая терпкость — то, что многие как раз и любят.</p>
+
+      <h2>Как тренироваться</h2>
+      <p>Писать своими словами: «компот», «варенье», «кожа», «дерево», «шоколад», «свежая вишня» — без правильных терминов. Через неделю своих слов накопится десяток, и начнёшь узнавать сама. Сравнивать два вина рядом всегда легче, чем одно: разница в запахе заметна сразу.</p>
+    </div>
+  </section>
+
+
+  <!-- Карта Риохи -->
+  <div id="mapModal" hidden style="position:fixed;inset:0;background:rgba(30,26,20,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px">
+    <div style="background:#faf7f0;border-radius:16px;padding:10px;max-width:min(96vw,720px);max-height:94vh;display:flex;flex-direction:column;gap:8px">
+      <button type="button" id="mapModalClose" style="align-self:flex-end;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">‹ Назад</button>
+      <img src="deg/rioja_map.jpg" alt="Где находится Риоха" style="width:100%;max-height:80vh;object-fit:contain;border-radius:10px;border:1px solid var(--line)">
+    </div>
+  </div>
+
+  <section id="tab-export" hidden>
+    <div class="sec">
+      <label>Что выгрузить</label>
+      <select id="exScope">
+        <option value="all">Все фото</option>
+        <option value="group">Только одна группа</option>
+        <option value="shop">Только один магазин</option>
+        <option value="month">Только один месяц</option>
+      </select>
+      <select id="exGroup" hidden></select>
+      <select id="exShop" hidden></select>
+      <select id="exMonth" hidden></select>
+
+      <label style="margin-top:14px">В каком виде</label>
+      <select id="exFmt">
+        <option value="zip">ZIP — папки по группам, фото файлами</option>
+        <option value="docx">Word — фото и подпись под каждым</option>
+      </select>
+    </div>
+    <button class="btn big" id="exGo">Скачать файл</button>
+    <div class="muted" id="exInfo"></div>
+    <div class="sec" style="margin-top:14px">
+      <label>Защита</label>
+      <div id="persistInfo" style="font-size:14px;line-height:1.45">Проверяю…</div>
+      <button class="btn ghost" id="persistBtn" style="width:100%;margin-top:10px" hidden>Защитить хранилище</button>
+    </div>
+    <div class="muted" style="margin-top:14px"><b>Как это работает.</b> Фото лежат в памяти этого телефона, а не в интернете: так они быстрее и никуда не уходят. Защита от автоматической очистки включается один раз. Но стереть их может ты сама — «очистка данных» браузера, удаление приложения, сброс телефона. Поэтому раз в месяц делай выгрузку и держи файл не только в телефоне (в облаке, в Telegram «Избранное», на флешке) — это единственная копия, которая переживёт и поломку, и новый телефон.</div>
+    <div class="muted" style="margin-top:10px"><b>Важно:</b> открывай приложение только через иконку на экране. Если открыть адрес в другом браузере — там будет пусто, это не потеря, а другое хранилище.</div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="feed" class="on">Лента</button>
+  <button data-tab="groups">Группы</button>
+  <button data-tab="export">Скачать</button>
+  <button data-tab="deg">🥂 Дегустация</button>
+  <button data-tab="info">Инфо</button>
+</nav>
+
+<button class="fab" id="fab" aria-label="Добавить фото">+</button>
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+
+<div class="sheet" id="catSheet" hidden>
+  <div class="panel" style="height:auto">
+    <h3>Раздел</h3>
+    <div id="catPick" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button class="btn ghost" id="catCancel" style="width:100%;margin-top:12px">Отмена</button>
+  </div>
+</div>
+
+<div class="sheet" id="dlSheet" hidden>
+  <div class="panel" style="height:auto">
+    <h3>Скачать</h3>
+    <button class="btn" id="dlDocx" style="width:100%;padding:16px;font-size:16px">Каталог Word — всё с фото и описаниями</button>
+    <button class="btn ghost" id="dlApp" style="width:100%;margin-top:10px;padding:16px;font-size:16px">Приложение и данные — для восстановления</button>
+    <div class="muted" id="dlInfo" style="margin-top:10px"></div>
+    <button class="btn ghost" id="dlOld" style="width:100%;margin-top:10px;font-size:14px">Старая выгрузка: папки ZIP и Word по группе</button>
+    <button class="btn ghost" id="dlClose" style="width:100%;margin-top:10px">Закрыть</button>
+  </div>
+</div>
+
+<div class="sheet" id="whereSheet" hidden>
+  <div class="panel" style="height:auto">
+    <h3>Где купить</h3>
+    <div class="muted" id="whereHint" style="margin:0 0 10px"></div>
+    <div id="whereLinks" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button class="btn ghost" id="whereClose" style="width:100%;margin-top:12px">Закрыть</button>
+  </div>
+</div>
+
+<div class="sheet" id="edSheet" hidden>
+  <div class="panel">
+    <h3 id="edTitle">Новое фото</h3>
+    <img class="pv" id="edPrev" alt="">
+    <div class="lbl">Название — коротко, в одну строку</div>
+    <input class="inp" id="edName" placeholder="Например: Вино Prio">
+    <div id="edWine1">
+    <div class="lbl">Тип</div>
+    <div class="two">
+      <select class="inp" id="ed-kind"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option></select>
+      <select class="inp" id="ed-sweet"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
+    </div>
+    <div class="two" style="margin-top:8px">
+      <input class="inp" id="ed-country" placeholder="Страна">
+      <input class="inp" id="ed-abv" inputmode="decimal" placeholder="Крепость, %">
+    </div>
+    <textarea class="inp auto" id="ed-grape" rows="1" placeholder="Сорт / купаж" style="margin-top:8px"></textarea>
+    </div>
+    <div class="lbl">Вкус и аромат, заметки</div>
+    <textarea id="edDesc" placeholder="Например: вино Prio, сухое красное, понравилось — искать в Перекрёстке. Или: тряпка из микрофибры для полок, брать такую."></textarea>
+    <div id="edWine2">
+    <div class="lbl">Медаль — лучшее в магазине</div>
+    <select class="inp" id="ed-medal"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
+    <div class="lbl">Почему это стоит взять</div>
+    <textarea class="inp auto" id="ed-why" rows="2" placeholder="Коротко: почему именно это лучшее"></textarea>
+    <div class="lbl">Награды и с чем пить — не обязательно</div>
+    <textarea class="inp auto" id="ed-awards" rows="2" placeholder="Награды, рейтинг в прессе"></textarea>
+    <input class="inp" id="ed-pair" placeholder="С чем пить / к чему" style="margin-top:8px">
+    </div>
+    <div class="lbl">Группа</div>
+    <select id="edGroup" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff"></select>
+    <div class="lbl">Цена и магазин — не обязательно</div>
+    <div class="two">
+      <input id="edPrice" inputmode="decimal" placeholder="Цена, ₽">
+      <input id="edRate" inputmode="decimal" placeholder="Оценка 0–5">
+    </div>
+    <input class="inp" id="edShop" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="margin-top:8px">
+    <input class="inp" id="edAddr" placeholder="Адрес магазина — улица, дом" style="margin-top:8px">
+    <div class="row">
+      <button class="btn ghost" id="edSkip">Пропустить</button>
+      <button class="btn" id="edSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="storyWrap" hidden style="position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)">
+    <button id="storyBack" type="button" style="border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600">‹ Назад</button>
+    <div id="storyTitle" style="font-weight:700;font-size:15px;line-height:1.2"></div>
+  </div>
+  <div id="storyBody" style="flex:1;overflow-y:auto;padding:16px 16px 40px;font-size:15.5px;line-height:1.55;color:#3a362f;white-space:pre-wrap"></div>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="top">
+    <button class="btn ghost small" id="vwClose" style="visibility:hidden">‹ Назад</button>
+    <div id="vwMeta"></div>
+  </div>
+  <div class="img"><img id="vwImg" alt=""></div>
+  <button id="vwBack" class="vwback">‹ Назад</button>
+  <div class="bot">
+    <input id="vwName" class="inp" placeholder="Название" style="background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;margin-bottom:8px">
+    <div class="two" style="margin-bottom:8px">
+      <select class="inp" id="vw-kind" style="background:#fff;border:1px solid var(--line);color:var(--ink)"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option></select>
+      <select class="inp" id="vw-sweet" style="background:#fff;border:1px solid var(--line);color:var(--ink)"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
+    </div>
+    <div class="two" style="margin-bottom:8px">
+      <input class="inp" id="vw-country" placeholder="Страна" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+      <input class="inp" id="vw-abv" inputmode="decimal" placeholder="Крепость, %" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+    </div>
+    <textarea class="inp auto" id="vw-grape" rows="1" placeholder="Сорт / купаж" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-bottom:8px"></textarea>
+    <textarea id="vwDesc" placeholder="Описание"></textarea>
+    <div id="vwLinks" style="display:none;margin:8px 0 4px"></div>
+    <textarea id="vwRed" placeholder="Красная строка — выводится красным" style="margin-top:8px;min-height:34px;color:#c0392b;font-weight:600"></textarea>
+    <div class="two" style="margin-top:8px">
+      <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+      <input id="vwRate" inputmode="decimal" placeholder="Оценка 0–5" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+    </div>
+    <div class="two" style="margin-top:8px">
+      <input id="vwMyRate" inputmode="decimal" placeholder="Моя оценка 0–5" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+      <input id="vwAwd" class="inp" placeholder="Признание: конкурс, баллы" style="background:#fff;border:1px solid var(--line);color:var(--ink)">
+    </div>
+    <button id="vwStoryBtn" type="button" style="display:none;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid #2f6d4f;background:#fff;color:#2f6d4f;font-size:15px;font-weight:600">📖 История винодельни</button>
+    <div id="vwStore" style="margin-top:10px;padding:10px 12px;background:#f6f3ec;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.45;color:#4a463f"></div>
+    <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
+    <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:15px;font-weight:700">Где купить</button>
+    <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#2f6d4f"> Уже покупала / пробовала</label>
+    <input id="vwShop" class="inp" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
+    <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
+    <select id="vw-medal" class="inp" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
+    <textarea id="vw-why" class="inp auto" rows="2" placeholder="Почему стоит взять" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"></textarea>
+    <textarea id="vw-awards" class="inp auto" rows="2" placeholder="Награды" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px"></textarea>
+    <input id="vw-pair" class="inp" placeholder="С чем пить" style="background:#fff;border:1px solid var(--line);color:var(--ink);margin-top:8px">
+    <div class="acts">
+      <button id="vwGroup">Группа</button>
+      <button id="vwSave">Сохранить</button>
+      <button class="del" id="vwDel">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<div class="busy" id="busy" hidden>Собираю файл…</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var el=function(id){return document.getElementById(id)};
+
+// ==== BUILDERS START ====
+var CRC_T=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+function crc32(u8){var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function buildZip(files){
+  var enc=new TextEncoder();
+  var chunks=[],central=[],offset=0,total=0;
+  var now=new Date();
+  var dosTime=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF;
+  var dosDate=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    var name=enc.encode(f.name);
+    var data=f.data;
+    if(!(data instanceof Uint8Array))data=new Uint8Array(data);
+    var crc=crc32(data);
+    var lh=new Uint8Array(30+name.length);
+    var dv=new DataView(lh.buffer);
+    dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0x0800,true);
+    dv.setUint16(8,0,true);dv.setUint16(10,dosTime,true);dv.setUint16(12,dosDate,true);
+    dv.setUint32(14,crc,true);dv.setUint32(18,data.length,true);dv.setUint32(22,data.length,true);
+    dv.setUint16(26,name.length,true);dv.setUint16(28,0,true);
+    lh.set(name,30);
+    chunks.push(lh,data);
+    var cd=new Uint8Array(46+name.length);
+    var cv=new DataView(cd.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+    cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,dosTime,true);cv.setUint16(14,dosDate,true);
+    cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+    cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+    cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+    cd.set(name,46);
+    central.push(cd);
+    offset+=lh.length+data.length;
+    total++;
+  }
+  var cdSize=0;
+  for(var j=0;j<central.length;j++)cdSize+=central[j].length;
+  var eocd=new Uint8Array(22);
+  var ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);
+  ev.setUint16(8,total,true);ev.setUint16(10,total,true);
+  ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+  var all=chunks.concat(central,[eocd]);
+  return new Blob(all,{type:"application/zip"});
+}
+function xesc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");}
+function wP(text,o){
+  o=o||{};
+  var rPr=(o.bold?"<w:b/>":"")+(o.size?"<w:sz w:val=\""+o.size+"\"/><w:szCs w:val=\""+o.size+"\"/>":"")+(o.color?"<w:color w:val=\""+o.color+"\"/>":"");
+  var pPr=o.spaceBefore?"<w:spacing w:before=\""+o.spaceBefore+"\" w:after=\"80\"/>":"";
+  var pPrXml=(pPr||rPr)?"<w:pPr>"+pPr+(rPr?"<w:rPr>"+rPr+"</w:rPr>":"")+"</w:pPr>":"";
+  var runXml=(rPr?"<w:rPr>"+rPr+"</w:rPr>":"")+"<w:t xml:space=\"preserve\">";
+  var parts=String(text==null?"":text).split("\n");
+  var inner="";
+  for(var i=0;i<parts.length;i++){
+    if(i>0)inner+="</w:t><w:br/><w:t xml:space=\"preserve\">";
+    inner+=xesc(parts[i]);
+  }
+  return "<w:p>"+pPrXml+"<w:r>"+runXml+inner+"</w:t></w:r></w:p>";
+}
+function wPic(rid,pid,w,h){
+  var EMU=9525,MAXW=5900000;
+  var cx=Math.round(w*EMU),cy=Math.round(h*EMU);
+  if(cx>MAXW){var k=MAXW/cx;cx=Math.round(cx*k);cy=Math.round(cy*k);}
+  return "<w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"40\"/></w:pPr><w:r><w:drawing>"
+   +"<wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\">"
+   +"<wp:extent cx=\""+cx+"\" cy=\""+cy+"\"/>"
+   +"<wp:docPr id=\""+pid+"\" name=\"Picture "+pid+"\"/>"
+   +"<a:graphic><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">"
+   +"<pic:pic><pic:nvPicPr><pic:cNvPr id=\""+pid+"\" name=\"image"+pid+".jpeg\"/><pic:cNvPicPr/></pic:nvPicPr>"
+   +"<pic:blipFill><a:blip r:embed=\""+rid+"\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>"
+   +"<pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\""+cx+"\" cy=\""+cy+"\"/></a:xfrm>"
+   +"<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>"
+   +"</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>";
+}
+function buildDocxBlob(entries){
+  var body="",media=[],rels="",cur=null;
+  for(var i=0;i<entries.length;i++){
+    var e=entries[i];
+    var g=e.group||"Без группы";
+    if(g!==cur){body+=wP(g,{bold:true,size:32,spaceBefore:260});cur=g;}
+    var n=i+1;
+    var name="image"+n+".jpeg";
+    media.push({name:"word/media/"+name,data:e.data});
+    rels+="<Relationship Id=\"rId"+n+"\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/image\" Target=\"media/"+name+"\"/>";
+    if(e.name)body+=wP(e.name,{bold:true,size:28,spaceBefore:120});
+    body+=wPic("rId"+n,n,e.w||1000,e.h||1000);
+    body+=wP(e.desc||"(без описания)",{size:24});
+    body+=wP(e.meta||e.date||"",{size:18,color:"8B857A"});
+  }
+  if(!entries.length)body+=wP("Пусто",{});
+  body+="<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/></w:sectPr>";
+  var doc="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\""
+   +" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\""
+   +" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\""
+   +" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\""
+   +" xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\">"
+   +"<w:body>"+body+"</w:body></w:document>";
+  var ct="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">"
+   +"<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"
+   +"<Default Extension=\"xml\" ContentType=\"application/xml\"/>"
+   +"<Default Extension=\"jpeg\" ContentType=\"image/jpeg\"/>"
+   +"<Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>"
+   +"</Types>";
+  var rootRels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
+   +"<Relationship Id=\"rId0\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>"
+   +"</Relationships>";
+  var docRels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
+   +"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"+rels+"</Relationships>";
+  var enc=new TextEncoder();
+  var files=[
+    {name:"[Content_Types].xml",data:enc.encode(ct)},
+    {name:"_rels/.rels",data:enc.encode(rootRels)},
+    {name:"word/document.xml",data:enc.encode(doc)},
+    {name:"word/_rels/document.xml.rels",data:enc.encode(docRels)}
+  ].concat(media);
+  return new Blob([buildZipData(files)],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function buildZipData(files){
+  var blob=buildZip(files);
+  return blob;
+}
+// ==== BUILDERS END ====
+
+if(typeof module!=="undefined"&&module.exports){module.exports={buildZip:buildZip,buildDocxBlob:buildDocxBlob,crc32:crc32};}
+</script>
+
+<script>
+"use strict";
+var el=function(id){return document.getElementById(id)};
+
+// ---------- хранилище ----------
+var DBNAME="vino", db=null;
+function openDB(){
+  return new Promise(function(res,rej){
+    var r=indexedDB.open(DBNAME,1);
+    r.onupgradeneeded=function(e){
+      var d=e.target.result;
+      if(!d.objectStoreNames.contains("items"))d.createObjectStore("items",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("groups"))d.createObjectStore("groups",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("meta"))d.createObjectStore("meta",{keyPath:"k"});
+    };
+    r.onsuccess=function(){db=r.result;res(db)};
+    r.onerror=function(){rej(r.error)};
+  });
+}
+function idbAll(store){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readonly"),rq=tx.objectStore(store).getAll();
+    rq.onsuccess=function(){res(rq.result||[])};
+    rq.onerror=function(){rej(rq.error)};
+  });
+}
+function idbPut(store,val){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readwrite");tx.objectStore(store).put(val);
+    tx.oncomplete=function(){res(true)};tx.onerror=function(){rej(tx.error)};
+  });
+}
+function saveItem(it){
+  var copy={};
+  for(var k in it){if(k!=="url"&&k!=="urlFull")copy[k]=it[k];}
+  return idbPut("items",copy);
+}
+function idbDel(store,key){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(key);
+    tx.oncomplete=function(){res(true)};tx.onerror=function(){rej(tx.error)};
+  });
+}
+function idbGet(store,key){
+  return new Promise(function(res,rej){
+    var tx=db.transaction(store,"readonly"),rq=tx.objectStore(store).get(key);
+    rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){rej(rq.error)};
+  });
+}
+
+var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",filterGrape="",filterBought="",top10=false,query="",tab="feed",filterCat="";
+var CATS=[["alcohol","Алкоголь"],["beauty","Красота"],["health","Здоровье"],["things","Вещи"],["other","Прочее"]];
+var CATMAP={"вино":"alcohol","портвейн":"alcohol","дегустация":"alcohol","неподтвержденное":"alcohol","разное":"alcohol",
+  "косметика":"beauty","мыло":"beauty","красота":"beauty","уход":"beauty","крем":"beauty",
+  "лекарства":"health","аптека":"health","здоровье":"health","витамины":"health",
+  "термокружки":"things","термосы":"things","дом":"things","вещи":"things","быт":"things","техника":"things","подарки":"things","информация":"other"};
+function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1];return "Прочее";}
+function catOf(gid){for(var i=0;i<groups.length;i++)if(groups[i].id===gid)return groups[i].cat||"other";return "other";}
+var VW_WINE_BOX=["vw-kind","vw-sweet","vw-country","vw-abv","vwMyRate","vwAwd"];
+var VW_WINE_EL=["vw-grape","vwRate","vw-medal","vw-awards","vw-pair","vwStoryBtn","vwStore"];
+function applyViewerCat(cat){
+  var alc=(cat==="alcohol");
+  VW_WINE_BOX.forEach(function(id){var n=el(id);if(!n)return;var b=n.closest?n.closest(".two"):null;(b||n).style.display=alc?"":"none";});
+  VW_WINE_EL.forEach(function(id){var n=el(id);if(n)n.style.display=alc?"":"none";});
+}
+function applyEditorCat(cat){
+  var alc=(cat==="alcohol");
+  if(el("edWine1"))el("edWine1").style.display=alc?"":"none";
+  if(el("edWine2"))el("edWine2").style.display=alc?"":"none";
+}
+function isAlcoholView(){if(filterCat)return filterCat==="alcohol";if(filterGid!=="__all")return catOf(filterGid)==="alcohol";return false;}
+var curView=null, pendingQ=[], pendingPos=0, pendingTotal=0, pendingCur=null;
+
+// ---------- утилиты ----------
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function pad2(n){return n<10?"0"+n:""+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+function fmtDate(s){
+  if(!s)return "";
+  var a=s.split("-");
+  if(a.length!==3)return s;
+  return a[2]+"."+a[1]+"."+a[0];
+}
+function san(s){
+  return String(s||"").replace(/[\\\/:*?"<>|\n\r\t]+/g," ").replace(/\s+/g," ").trim().slice(0,60)||"фото";
+}
+function groupName(gid){
+  for(var i=0;i<groups.length;i++)if(groups[i].id===gid)return groups[i].name;
+  return "Без группы";
+}
+function priceStr(p){
+  p=String(p==null?"":p).trim();
+  if(!p)return "";
+  if(/^\d+([.,]\d{1,2})?$/.test(p))return p.replace(",",".")+" ₽";
+  return p;
+}
+// фото может лежать как Blob или как байты — приводим к обоим видам
+function isBlob(x){return typeof Blob!=="undefined"&&x instanceof Blob;}
+function blobOf(x){
+  if(!x)return null;
+  if(isBlob(x))return x;
+  if(x instanceof ArrayBuffer)return new Blob([x],{type:"image/jpeg"});
+  if(x&&x.buffer)return new Blob([x],{type:"image/jpeg"});
+  return null;
+}
+function rateNum(x){var v=parseFloat(String((x&&x.rate)||"").replace(",","."));return isNaN(v)?-1:v;}
+function priceNum(x){var v=parseFloat(String((x&&x.price)||"").replace(/[^\d,.]/g,"").replace(",","."));return isNaN(v)?1e12:v;}
+function sizeOf(x){
+  if(!x)return 0;
+  if(isBlob(x))return x.size||0;
+  if(x.byteLength!=null)return x.byteLength;
+  if(x.length!=null)return x.length;
+  return 0;
+}
+async function bytesOf(x){
+  if(!x)return new Uint8Array(0);
+  if(isBlob(x))return new Uint8Array(await x.arrayBuffer());
+  if(x instanceof Uint8Array)return x;
+  if(x instanceof ArrayBuffer)return new Uint8Array(x);
+  if(x.buffer)return new Uint8Array(x.buffer,x.byteOffset||0,x.byteLength||x.length);
+  return new Uint8Array(0);
+}
+var XF=["kind","sweet","country","grape","abv","medal","why","awards","pair"];
+function grab(p){var o={};for(var i=0;i<XF.length;i++){var n=el(p+XF[i]);o[XF[i]]=n?String(n.value||"").trim():"";}return o;}
+function fillX(p,it){for(var i=0;i<XF.length;i++){var n=el(p+XF[i]);if(n)n.value=(it&&it[XF[i]])||"";}}
+function xshort(it){var a=[];["kind","sweet","country","abv"].forEach(function(f){if(it[f])a.push(it[f]);});return a.join(" · ");}
+function xline(it){var a=[];for(var i=0;i<XF.length;i++){var f=XF[i];if(f!=="awards"&&f!=="pair"&&f!=="medal"&&f!=="why"&&it[f])a.push(it[f]);}return a.join(" · ");}
+var vwUrl=null;
+function toast(txt){
+  var t=el("toast");t.textContent=txt;t.className="toast on";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.className="toast";},1800);
+}
+function busy(on,txt){
+  var b=el("busy");
+  if(on){b.textContent=txt||"Собираю файл…";b.hidden=false;}else{b.hidden=true;}
+}
+function download(blob,filename){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove();},15000);
+}
+
+// ---------- сжатие фото ----------
+function bitmapOf(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file,{imageOrientation:"from-image"}).catch(function(){
+      return createImageBitmap(file);
+    }).catch(function(){return imgEl(file);});
+  }
+  return imgEl(file);
+}
+function imgEl(file){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){URL.revokeObjectURL(u);res(im);};
+    im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("fail"));};
+    im.src=u;
+  });
+}
+function dataUrlBlob(u){
+  var parts=u.split(","),mime=parts[0].match(/:(.*?);/)[1];
+  var bin=atob(parts[1]),n=bin.length,u8=new Uint8Array(n);
+  for(var i=0;i<n;i++)u8[i]=bin.charCodeAt(i);
+  return new Blob([u8],{type:mime});
+}
+function drawTo(bmp,maxSide,q){
+  return new Promise(function(res,rej){
+    var w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+    var k=Math.min(1,maxSide/Math.max(w,h));
+    var cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k));
+    var c=document.createElement("canvas");c.width=cw;c.height=ch;
+    var ctx=c.getContext("2d");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch);
+    ctx.drawImage(bmp,0,0,cw,ch);
+    if(!c.toBlob){
+      try{
+        var d=c.toDataURL("image/jpeg",q);
+        return res({blob:dataUrlBlob(d),w:cw,h:ch});
+      }catch(e){return rej(e);}
+    }
+    c.toBlob(function(b){
+      if(!b)return rej(new Error("no blob"));
+      res({blob:b,w:cw,h:ch});
+    },"image/jpeg",q);
+  });
+}
+async function compress(file){
+  var bmp=await bitmapOf(file);
+  var full=await drawTo(bmp,1600,0.8);
+  var thumb=await drawTo(bmp,420,0.62);
+  return {thumb:thumb.blob,full:full.blob,w:full.w,h:full.h};
+}
+
+// ---------- загрузка ----------
+async function backfillCats(){
+  var changed=false;
+  for(var i=0;i<groups.length;i++){
+    if(!groups[i].cat){
+      groups[i].cat=CATMAP[String(groups[i].name||"").trim().toLowerCase()]||"other";
+      await idbPut("groups",groups[i]);changed=true;
+    }
+  }
+  return changed;
+}
+async function loadAll(){
+  for(var i=0;i<items.length;i++){
+    if(items[i].url){URL.revokeObjectURL(items[i].url);items[i].url=null;}
+    if(items[i].urlFull){URL.revokeObjectURL(items[i].urlFull);items[i].urlFull=null;}
+  }
+  groups=await idbAll("groups");
+  var allItems=await idbAll("items");
+  for(var q0=0;q0<allItems.length;q0++){allItems[q0].url=null;allItems[q0].urlFull=null;}
+  trash=allItems.filter(function(x){return !!x.del;}).sort(function(a,b){return (b.del||0)-(a.del||0);});
+  items=allItems.filter(function(x){return !x.del;});
+  groups.sort(function(a,b){return a.name.localeCompare(b.name,"ru");});
+  items.sort(function(a,b){
+    if(a.date!==b.date)return a.date<b.date?1:-1;
+    return (b.ts||0)-(a.ts||0);
+  });
+}
+
+// ---------- приём заметок из чата (inbox.json) ----------
+var _gpend={};
+async function groupIdByName(name){
+  name=String(name||"").trim();
+  if(!name)return "";
+  for(var i=0;i<groups.length;i++)if(groups[i].name.toLowerCase()===name.toLowerCase())return groups[i].id;
+  var k=name.toLowerCase();
+  if(_gpend[k])return _gpend[k];
+  var g={id:uid(),name:name,ts:Date.now()};
+  _gpend[k]=(async function(){await idbPut("groups",g);groups.push(g);return g.id;})();
+  var id=await _gpend[k];
+  delete _gpend[k];
+  return id;
+}
+var inboxBusy=false;
+async function pullInbox(){
+  if(inboxBusy)return 0;
+  inboxBusy=true;
+  if(!window.fetch)return 0;
+  var meta=null;
+  try{meta=await idbGet("meta","inbox");}catch(e){}
+  var seen=(meta&&meta.ids)||{};
+  var data=null;
+  try{
+    var r=await fetch("inbox.json?cb="+Date.now(),{cache:"no-store"});
+    if(!r.ok)return 0;
+    data=await r.json();
+  }catch(e){return 0;}
+  var list=(data&&data.items)||[];
+  try{var cl0=el("countLine");if(cl0)cl0.textContent="Загружаю карточки… "+list.length+" шт., подожди";}catch(e){}
+  var added=0,changed=false,idx=0,doneN=0;
+  async function one(x){
+    if(!x||!x.id)return;
+    var ver=String(x.upd||"1");
+    if(seen[x.id]===ver)return;
+    if(x.gone){try{await idbDel("items",String(x.id));}catch(e){}seen[x.id]=ver;changed=true;return;}
+    try{
+      var bytes=new Uint8Array(0),thumbB=bytes;
+      if(x.img){
+        var ir=null;
+        for(var tr=0;tr<3;tr++){
+          try{ir=await fetch(x.img,{cache:"no-store"});if(ir.ok)break;}catch(e){}
+          await new Promise(function(r){setTimeout(r,1500);});
+        }
+        if(!ir||!ir.ok)return;
+        bytes=new Uint8Array(await ir.arrayBuffer());
+        thumbB=bytes;
+        try{
+          var bmp=await createImageBitmap(new Blob([bytes],{type:"image/jpeg"}));
+          var th=await drawTo(bmp,420,0.62);
+          thumbB=await bytesOf(th.blob);
+          if(!x.w||!x.h){x.w=bmp.width;x.h=bmp.height;}
+        }catch(e){}
+      }
+      var gid=await groupIdByName(x.group||"");
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      seen[x.id]=ver;added++;changed=true;doneN++;
+      if(doneN%5===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю карточки: "+added+" из "+list.length+" — подожди, это один раз";}catch(e){}}
+    }catch(e){}
+  }
+  async function worker(){ while(idx<list.length){ await one(list[idx++]); } }
+  var ws=[]; for(var wi=0;wi<6;wi++) ws.push(worker());
+  await Promise.all(ws);
+  if(changed){try{await idbPut("meta",{k:"inbox",ids:seen});}catch(e){}}
+  if(changed){try{await loadAll();render();}catch(e){}}
+  inboxBusy=false;
+  return added;
+}
+
+async function mergeGroups(){
+  var seen={},dups={};
+  for(var i=0;i<groups.length;i++){
+    var k=groups[i].name.trim().toLowerCase();
+    if(seen[k]&&seen[k]!==groups[i].id)dups[groups[i].id]=seen[k];
+    else seen[k]=groups[i].id;
+  }
+  var ids=Object.keys(dups);
+  if(!ids.length)return 0;
+  for(var j=0;j<items.length;j++){if(dups[items[j].gid]){items[j].gid=dups[items[j].gid];await saveItem(items[j]);}}
+  for(var t=0;t<trash.length;t++){if(dups[trash[t].gid]){trash[t].gid=dups[trash[t].gid];await saveItem(trash[t]);}}
+  for(var d=0;d<ids.length;d++)await idbDel("groups",ids[d]);
+  return ids.length;
+}
+
+function ensureCatUI(){
+  if(el("catChips"))return;
+  var cats=document.createElement("div");
+  cats.className="chips";cats.id="catChips";
+  var chips=el("chips");
+  chips.parentNode.insertBefore(cats,chips);
+  var wr=document.createElement("div");
+  wr.className="shoprow";wr.id="wineRow";
+  var anchor=el("sortSel")?el("sortSel").parentNode:null;
+  if(anchor)anchor.parentNode.insertBefore(wr,anchor.nextSibling);
+  ["kindSel","sweetSel","grapeSel","foodSel","occSel","tagSel","top10Btn"].forEach(function(id){
+    var n=el(id);if(n&&wr)wr.appendChild(n);
+  });
+}
+
+// ---------- отрисовка ----------
+function render(){
+  ensureCatUI();
+  // чипы категорий
+  var catCounts={};
+  for(var ci=0;ci<items.length;ci++){var ck=catOf(items[ci].gid);catCounts[ck]=(catCounts[ck]||0)+1;}
+  var cc='<button class="chip '+(filterCat===""?"on":"")+'" data-c="__all">Всё · '+items.length+'</button>';
+  for(var cj=0;cj<CATS.length;cj++){
+    var kk=CATS[cj][0];
+    if(!catCounts[kk])continue;
+    cc+='<button class="chip '+(filterCat===kk?"on":"")+'" data-c="'+kk+'">'+CATS[cj][1]+' · '+catCounts[kk]+'</button>';
+  }
+  el("catChips").innerHTML=cc;
+  el("catChips").scrollLeft=0;
+
+  // чипы групп
+  var chips=el("chips");
+  var baseCount=filterCat?catCounts[filterCat]||0:items.length;
+  var h='<button class="chip '+(filterGid==="__all"?"on":"")+'" data-g="__all">Все · '+baseCount+'</button>';
+  for(var i=0;i<groups.length;i++){
+    var g=groups[i];
+    if(filterCat&&(g.cat||"other")!==filterCat)continue;
+    var n=items.filter(function(x){return x.gid===g.id;}).length;
+    h+='<button class="chip '+(filterGid===g.id?"on":"")+'" data-g="'+g.id+'">'+xesc(g.name)+' · '+n+'</button>';
+  }
+  h+='<button class="chip plus" data-g="__new">+ группа</button>';
+  chips.innerHTML=h;
+
+  // магазины (фильтр)
+  var shops={};
+  for(var s0=0;s0<items.length;s0++){
+    String(items[s0].shop||"").split(",").forEach(function(sh){sh=sh.trim();if(sh)shops[sh]=(shops[sh]||0)+1;});
+  }
+  var shopKeys=Object.keys(shops).sort(function(a,b){return a.localeCompare(b,"ru");});
+  if(filterShop&&!shops[filterShop])filterShop="";
+  var gsel=el("grapeSel");
+  if(gsel){
+    var gc={};
+    for(var gi=0;gi<items.length;gi++){
+      String(items[gi].grape||"").split(",").forEach(function(g){g=g.trim();if(g)gc[g]=(gc[g]||0)+1;});
+    }
+    var gk=Object.keys(gc).sort(function(a,b){return gc[b]-gc[a];}).slice(0,20);
+    var gh='<option value="">Сорт</option>';
+    for(var gj=0;gj<gk.length;gj++)gh+='<option value="'+xesc(gk[gj])+'">'+xesc(gk[gj])+' · '+gc[gk[gj]]+'</option>';
+    gsel.innerHTML=gh;gsel.value=filterGrape;
+  }
+  var ss=el("shopSel");
+  var ssh='<option value="">Все магазины · '+items.length+'</option>';
+  for(var s1=0;s1<shopKeys.length;s1++)ssh+='<option value="'+xesc(shopKeys[s1])+'">'+xesc(shopKeys[s1])+' · '+shops[shopKeys[s1]]+'</option>';
+  ss.innerHTML=ssh;ss.value=filterShop;
+  el("shopSel").hidden=shopKeys.length===0;
+
+  var _alcView=isAlcoholView();
+  var _rows=document.querySelectorAll(".shoprow");
+  for(var _ri=0;_ri<_rows.length;_ri++)_rows[_ri].hidden=!_alcView;
+
+  // лента
+  var list=items.filter(function(x){
+    if(filterGid!=="__all"&&x.gid!==filterGid)return false;
+    if(filterCat&&catOf(x.gid)!==filterCat)return false;
+    if(filterShop&&String(x.shop||"").split(",").map(function(s){return s.trim();}).indexOf(filterShop)<0)return false;
+    if(filterMedal&&x.medal!==filterMedal)return false;
+    if(filterKind&&x.kind!==filterKind)return false;
+    if(filterSweet&&x.sweet!==filterSweet)return false;
+    if(filterPrice){
+      var px=priceNum(x);
+      if(filterPrice==="p1"&&!(px>0&&px<700))return false;
+      if(filterPrice==="p2"&&!(px>=700&&px<1200))return false;
+      if(filterPrice==="p3"&&!(px>=1200&&px<2000))return false;
+      if(filterPrice==="p4"&&!(px>=2000))return false;
+    }
+    if(filterBought==="yes"&&!x.bought)return false;
+    if(filterBought==="no"&&x.bought)return false;
+    if(filterGrape&&((x.grape||"")+" "+(x.name||"")).toLowerCase().indexOf(filterGrape.toLowerCase())<0)return false;
+    if(filterFood&&(String(x.food||"")+" "+String(x.pair||"")).toLowerCase().indexOf(filterFood)<0)return false;
+    if(filterOcc&&String(x.occ||"").toLowerCase().indexOf(filterOcc)<0)return false;
+    if(filterTag==="top"){var rn=parseFloat(String(x.rate||"").replace(",","."));if(!(rn>=4.2))return false;}
+    if(filterTag==="int"&&x.tag!=="int")return false;
+    if(filterTag==="cup"&&!x.medal)return false;
+    if(filterTag==="viv"&&!x.rate)return false;
+    if(query){
+      var hay=(String(x.name||"")+" "+String(x.desc||"")+" "+String(x.shop||"")+" "+String(x.addr||"")+" "+String(x.price||"")+" "+String(x.rate||"")+" "+xline(x)+" "+String(x.awards||"")+" "+String(x.pair||"")).toLowerCase();
+      if(hay.indexOf(query)<0)return false;
+    }
+    return true;
+  });
+  var sm=el("sortSel")?el("sortSel").value:"new";
+  var MR={"Золото":3,"Серебро":2,"Бронза":1};
+  if(sm==="medal")list.sort(function(a,b){return ((MR[b.medal]||0)-(MR[a.medal]||0))||(rateNum(b)-rateNum(a));});
+  else if(sm==="rate")list.sort(function(a,b){return (rateNum(b)-rateNum(a))||((b.ts||0)-(a.ts||0));});
+  else if(sm==="price")list.sort(function(a,b){return (priceNum(a)-priceNum(b))||((b.ts||0)-(a.ts||0));});
+  else if(sm==="priceDesc")list.sort(function(a,b){return (priceNum(b)-priceNum(a))||((b.ts||0)-(a.ts||0));});
+  else if(sm==="value")list.sort(function(a,b){
+    var va=rateNum(a)/(priceNum(a)||99999), vb=rateNum(b)/(priceNum(b)||99999);
+    return (vb-va)||(rateNum(b)-rateNum(a));
+  });
+  if(top10)list=list.slice(0,10);
+  var grid=el("grid");
+  var out="";
+  for(var j=0;j<list.length;j++){
+    var it=list[j];
+    var tb=blobOf(it.thumb)||blobOf(it.full);
+    if(tb&&!it.url)it.url=URL.createObjectURL(tb);
+    var hasName=!!(it.name&&it.name.trim());
+    var hasDesc=!!(it.desc&&it.desc.trim());
+    var d=hasDesc?xesc(it.desc):"без описания";
+    var extra=[];
+    if(it.rate)extra.push("★ "+xesc(it.rate));
+    if(it.myrate)extra.push("моя "+xesc(it.myrate));
+    if(it.occ)extra.push(xesc(it.occ));
+    if(it.shop)extra.push(xesc(it.shop));
+    if(it.addr)extra.push(xesc(it.addr));
+    if(it.price)extra.push(xesc(priceStr(it.price)));
+    out+='<div class="card" data-id="'+it.id+'">'
+      +'<img class="ph" loading="lazy" src="'+it.url+'" alt="">'
+      +'<div class="tx">'
+      +(hasName?'<div class="t">'+xesc(it.name)+'</div>':'')
+      +((it.rate||it.medal||it.awd||it.tag==="int"||it.bought)?'<div class="badges">'
+          +(it.bought?'<span class="badge b-my">✓ пробовала</span>':'')
+          +(it.rate?'<span class="badge b-viv">★ '+xesc(it.rate)+'</span>':'')
+          +((it.medal||it.awd)?'<span class="badge b-cup" title="'+xesc(it.awards||it.awd||it.medal)+'">🏆 '+xesc(it.medal||it.awd)+'</span>':'')
+          +(it.tag==="int"?'<span class="badge b-int">✨ интересное</span>':'')
+        +'</div>':'')
+      +(xshort(it)?'<div class="m"><span>'+xesc(xshort(it))+'</span></div>':'')
+      +((hasName||hasDesc)?'<div class="d'+(hasDesc?"":" none")+'">'+d+'</div>':'')
+      +(it.red?'<div class="dred">'+xesc(it.red)+'</div>':'')
+      +(it.why?'<div class="why">'+xesc(it.why)+'</div>':'')
+      +(extra.length?'<div class="m"><span>'+extra.join(" · ")+'</span></div>':'')
+      +'<div class="m"><b>'+xesc(groupName(it.gid))+'</b><span>'+fmtDate(it.date)+'</span></div></div></div>';
+  }
+  grid.innerHTML=out;
+  el("feedEmpty").hidden=list.length>0;
+  if(!items.length)el("feedEmpty").innerHTML="Пока пусто.<br>Нажми «+ Фото» — снимок и подпись, в какую группу положить.";
+  else if(!list.length)el("feedEmpty").innerHTML="По этому запросу ничего нет.";
+
+  el("countLine").textContent=items.length+" фото · "+groups.length+" групп";
+
+  // группы
+  var gl=el("glist"),gh="";
+  if(!groups.length)gh='<div class="empty">Групп пока нет. Придумай полки: «Вино», «Косметика», «Дом».</div>';
+  for(var m=0;m<groups.length;m++){
+    var gg=groups[m];
+    var nn=items.filter(function(x){return x.gid===gg.id;}).length;
+    gh+='<div class="grow" data-gid="'+gg.id+'"><div class="nm">'+xesc(gg.name)+'</div>'
+      +'<div class="cnt">'+nn+'</div>'
+      +'<button class="btn ghost small" data-act="cat" style="font-size:12px;padding:5px 8px">'+catName(gg.cat||"other")+'</button>'
+      +'<button class="iconbtn" data-act="ren">✎</button>'
+      +'<button class="iconbtn" data-act="del">✕</button></div>';
+  }
+  gl.innerHTML=gh;
+
+  // корзина
+  var tw=el("trashWrap");
+  if(trash.length){
+    tw.hidden=false;
+    el("trashCount").textContent=trash.length;
+    var th="";
+    for(var t0=0;t0<trash.length;t0++){
+      var ti=trash[t0];
+      var tlabel=ti.name||ti.desc||ti.shop||"без описания";
+      th+='<div class="grow" data-tid="'+ti.id+'"><div class="nm" style="font-weight:600">'+xesc(tlabel)+'</div>'
+        +'<button class="btn ghost small" data-act="back">Вернуть</button>'
+        +'<button class="iconbtn" data-act="hard">✕</button></div>';
+    }
+    el("trashList").innerHTML=th;
+  }else{
+    tw.hidden=true;
+    el("trashList").innerHTML="";
+  }
+
+  // селекты экспорта
+  var eg=el("exGroup");
+  var egh='<option value="">— выбери группу —</option>';
+  for(var p2=0;p2<groups.length;p2++)egh+='<option value="'+groups[p2].id+'">'+xesc(groups[p2].name)+'</option>';
+  eg.innerHTML=egh;
+
+  var es=el("exShop");
+  var esh='<option value="">— выбери магазин —</option>';
+  for(var p3=0;p3<shopKeys.length;p3++)esh+='<option value="'+xesc(shopKeys[p3])+'">'+xesc(shopKeys[p3])+' · '+shops[shopKeys[p3]]+'</option>';
+  es.innerHTML=esh;
+
+  var months={};
+  for(var q=0;q<items.length;q++){var mm=items[q].date.slice(0,7);months[mm]=(months[mm]||0)+1;}
+  var keys=Object.keys(months).sort().reverse();
+  var em=el("exMonth");
+  var emh="";
+  for(var r=0;r<keys.length;r++)emh+='<option value="'+keys[r]+'">'+monthName(keys[r])+" · "+months[keys[r]]+'</option>';
+  em.innerHTML=emh||'<option value="">— нет фото —</option>';
+
+  updateExInfo();
+}
+var MONTHS=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+var MONTHS_NOM=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+function monthName(ym){
+  var a=ym.split("-");
+  var mi=parseInt(a[1],10)-1;
+  return (MONTHS_NOM[mi]||a[1])+" "+a[0];
+}
+
+function updateExInfo(){
+  var scope=el("exScope").value;
+  el("exGroup").hidden=scope!=="group";
+  el("exShop").hidden=scope!=="shop";
+  el("exMonth").hidden=scope!=="month";
+  var n=items.length;
+  if(scope==="group"&&el("exGroup").value)n=items.filter(function(x){return x.gid===el("exGroup").value;}).length;
+  if(scope==="shop"&&el("exShop").value)n=items.filter(function(x){return String(x.shop||"").split(",").map(function(s){return s.trim();}).indexOf(el("exShop").value)>=0;}).length;
+  if(scope==="month"&&el("exMonth").value)n=items.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;}).length;
+  var mb=0;
+  for(var i=0;i<items.length;i++)mb+=sizeOf(items[i].full);
+  el("exInfo").innerHTML="К выгрузке: <b>"+n+"</b> фото. В памяти телефона сейчас занято <b>"+(Math.round(mb/1048576*10)/10)+" МБ</b>. Файл появится в «Загрузках» телефона.";
+}
+
+// ---------- вкладки ----------
+function setTab(t){
+  tab=t;
+  el("tab-feed").hidden=t!=="feed";
+  el("tab-groups").hidden=t!=="groups";
+  el("tab-export").hidden=t!=="export";
+  el("tab-deg").hidden=t!=="deg";
+  el("tab-info").hidden=t!=="info";
+  var b=document.querySelectorAll("nav button");
+  for(var i=0;i<b.length;i++)b[i].className=(b[i].getAttribute("data-tab")===t?"on":"");
+  el("fab").hidden=t!=="feed";
+  window.scrollTo(0,0);
+}
+
+// ---------- добавление ----------
+function fillGroupSelect(sel,selGid){
+  var h='<option value="">Без группы</option>';
+  for(var i=0;i<groups.length;i++)h+='<option value="'+groups[i].id+'">'+xesc(groups[i].name)+'</option>';
+  sel.innerHTML=h;
+  sel.value=selGid||"";
+}
+
+function askDesc(compressed,pos,total){
+  return new Promise(function(res){
+    pendingCur={res:res};
+    el("edTitle").textContent=total>1?("Фото "+pos+" из "+total):"Новое фото";
+    el("edPrev").src=URL.createObjectURL(compressed.full);
+    el("edName").value="";
+    el("edDesc").value="";
+    el("edDesc").style.height="";
+    el("edPrice").value="";
+    el("edShop").value="";
+    el("edAddr").value="";
+    el("edRate").value="";
+    fillX("ed-",null);
+    fillGroupSelect(el("edGroup"),filterGid!=="__all"&&filterGid!=="__new"?filterGid:"");
+    applyEditorCat(catOf(el("edGroup").value));
+    el("edSheet").hidden=false;
+    setTimeout(function(){el("edDesc").focus();},150);
+  });
+}
+el("edSave").onclick=function(){
+  if(!pendingCur)return;
+  var r=grab("ed-");
+  r.name=el("edName").value.trim();
+  r.desc=el("edDesc").value.trim();
+  r.gid=el("edGroup").value;
+  r.price=el("edPrice").value.trim();
+  r.shop=el("edShop").value.trim();
+  r.addr=el("edAddr").value.trim();
+  r.rate=el("edRate").value.trim();
+  el("edSheet").hidden=true;
+  var f=pendingCur.res;pendingCur=null;f(r);
+};
+el("edSkip").onclick=function(){
+  el("edSheet").hidden=true;
+  if(!pendingCur)return;
+  var f=pendingCur.res;pendingCur=null;f(null);
+};
+
+// высота окна с учётом клавиатуры и рост поля описания
+function fixVH(){
+  var h=(window.visualViewport&&window.visualViewport.height)?window.visualViewport.height:window.innerHeight;
+  if(h)document.documentElement.style.setProperty("--vh",Math.round(h)+"px");
+}
+function growTA(t,minPx,maxFrac){
+  if(!t)return;
+  t.style.height="auto";
+  var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight||600;
+  var max=Math.max(minPx+40,Math.round(vh*maxFrac));
+  t.style.height=Math.min(Math.max(t.scrollHeight+6,minPx),max)+"px";
+}
+function growDesc(){growTA(el("edDesc"),150,0.5);}
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",fixVH);
+  window.visualViewport.addEventListener("scroll",fixVH);
+}
+window.addEventListener("resize",fixVH);
+window.addEventListener("orientationchange",function(){setTimeout(fixVH,300);});
+fixVH();
+el("edDesc").addEventListener("input",growDesc);
+["ed-grape","ed-awards","vw-grape","vw-awards"].forEach(function(id){
+  var n=el(id);
+  if(!n)return;
+  n.addEventListener("input",function(){growTA(n,34,0.2);});
+});
+el("edDesc").addEventListener("focus",function(){
+  fixVH();
+  var t=this;
+  setTimeout(function(){
+    growDesc();
+    if(t.scrollIntoView)try{t.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){t.scrollIntoView();}
+  },280);
+});
+
+el("vwDesc").addEventListener("input",function(){growTA(el("vwDesc"),92,0.42);drawLinks(el("vwDesc").value);});
+el("vwRed").addEventListener("input",function(){growTA(el("vwRed"),34,0.42);});
+el("vwDesc").addEventListener("focus",function(){
+  fixVH();
+  var t=this;
+  setTimeout(function(){growTA(t,92,0.42);},260);
+});
+async function onFiles(files){
+  var arr=Array.prototype.slice.call(files||[]);
+  if(!arr.length){toast("Фото не выбралось — нажми «+ Фото» ещё раз");return;}
+  var saved=0,failed=0,lastErr="";
+  for(var i=0;i<arr.length;i++){
+    var c=null;
+    try{c=await compress(arr[i]);}
+    catch(e){
+      // не смогли пережать — сохраняем как есть, лишь бы фото попало в копилку
+      try{
+        c={thumb:arr[i],full:arr[i],w:1200,h:900};
+        if(!arr[i].type||arr[i].type.indexOf("image/")!==0){throw new Error("это не картинка");}
+      }catch(e2){failed++;lastErr=String((e2&&e2.message)||e2);c=null;}
+    }
+    if(!c)continue;
+    var r=await askDesc(c,i+1,arr.length);
+    if(!r)continue;
+    try{
+      var fullB=await bytesOf(c.full),thumbB=await bytesOf(c.thumb);
+      await idbPut("items",{id:uid(),gid:r.gid,name:r.name,desc:r.desc,price:r.price,shop:r.shop,addr:r.addr,rate:r.rate,kind:r.kind,sweet:r.sweet,country:r.country,grape:r.grape,abv:r.abv,medal:r.medal,why:r.why,awards:r.awards,pair:r.pair,date:todayStr(),ts:Date.now(),w:c.w,h:c.h,thumb:thumbB,full:fullB});
+      saved++;
+    }catch(e3){failed++;lastErr=String((e3&&e3.message)||e3);}
+  }
+  if(saved){
+    await loadAll();render();
+    toast(saved===1?"Сохранено":"Сохранено: "+saved);
+  }else if(failed){
+    alert("Не получилось сохранить фото: "+lastErr+"\nПопробуй ещё раз или выбери другой снимок.");
+  }
+}
+
+// ---------- просмотр ----------
+function linkLabel(u){
+  try{
+    var d=decodeURIComponent(u);
+    if(d.indexOf("chromewebstore.google.com")>=0){
+      var seg=(d.split("/detail/")[1]||"").split("/")[0].replace(/-/g," ").trim();
+      seg=seg.replace(/\s+/g," ");
+      return "Chrome Web Store — "+(seg.length>34?seg.slice(0,34)+"…":seg);
+    }
+    if(d.indexOf("pypi.org")>=0) return "PyPI — "+d.split("/project/")[1].replace(/\/+$/,"");
+    if(d.indexOf("github.com")>=0) return "GitHub — "+d.split("github.com/")[1].replace(/\/+$/,"");
+    if(d.indexOf("shortlst.xyz")>=0) return "Сайт shortlst.xyz";
+    if(d.indexOf("jobun.ru")>=0) return "Сайт jobun.ru";
+    return d.replace(/^https?:\/\//,"").replace(/^www\./,"").split("/")[0];
+  }catch(e){return u;}
+}
+function drawLinks(txt){
+  var box=el("vwLinks");if(!box)return;
+  var m=String(txt||"").match(/https?:\/\/[^\s<>"']+/g)||[];
+  var seen={},out=[];
+  m.forEach(function(u){u=u.replace(/[).,;!]+$/,"");if(!seen[u]){seen[u]=1;out.push(u);}});
+  if(!out.length){box.innerHTML="";box.style.display="none";return;}
+  box.innerHTML=out.map(function(u){
+    var h=u.replace(/"/g,"%22");
+    return '<a class="btn" href="'+h+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:8px;background:#fff;border:1px solid var(--acc);color:var(--acc);border-radius:12px;padding:11px 12px;font-size:14px;font-weight:700">\uD83D\uDD17 '+linkLabel(u)+'</a>';
+  }).join("");
+  box.style.display="block";
+}
+function openView(id){
+  var it=null;
+  for(var i=0;i<items.length;i++)if(items[i].id===id)it=items[i];
+  if(!it)return;
+  curView=it;
+  if(vwUrl){URL.revokeObjectURL(vwUrl);vwUrl=null;}
+  var img=el("vwImg");
+  img.dataset.stage="1";
+  img.onerror=function(){
+    if(img.dataset.stage==="2"){toast("Фото не открылось");return;}
+    img.dataset.stage="2";
+    var b2=blobOf(curView&&curView.thumb);
+    if(b2){if(vwUrl)URL.revokeObjectURL(vwUrl);vwUrl=URL.createObjectURL(b2);img.src=vwUrl;}
+  };
+  var bigB=blobOf(it.full)||blobOf(it.thumb);
+  if(bigB){vwUrl=URL.createObjectURL(bigB);img.src=vwUrl;}else{img.removeAttribute("src");}
+  el("vwName").value=it.name||"";
+  el("vwDesc").value=it.desc||"";
+  drawLinks(it.desc||"");
+  el("vwDesc").style.height="";
+  growTA(el("vwDesc"),92,0.42);
+  el("vwRed").value=it.red||"";
+  el("vwRed").style.height="";
+  growTA(el("vwRed"),34,0.42);
+  el("vwPrice").value=it.price||"";
+  el("vwShop").value=it.shop||"";
+  el("vwAddr").value=it.addr||"";
+  el("vwRate").value=it.rate||"";
+  el("vwMyRate").value=it.myrate||"";
+  el("vwMyNote").value=it.mynote||"";
+  el("vwAwd").value=it.awd||"";
+  el("vwBought").checked=!!it.bought;
+  (function(){
+    var k=(it.kind||"").toLowerCase(), s=(it.sweet||"").toLowerCase(), t="";
+    if(k.indexOf("игрист")>=0||k.indexOf("шампан")>=0) t="Хранение: лёжа, 10–13 °C, темно, без тряски. Пить в течение 1–2 лет от покупки — пузырьки не вечные. Открытую — пробка-заглушка и в холодильник, выпить за сутки.";
+    else if(k.indexOf("красн")>=0) t="Хранение: лёжа, 12–16 °C, темно, без вибрации и запахов. Простое красное — 2–4 года, Reserva — до 6–8 лет. Открытую — 2–3 дня в прохладе, красное можно просто в шкафу.";
+    else if(k.indexOf("бел")>=0||k.indexOf("розов")>=0) t="Хранение: лёжа, 8–12 °C, темно. Белое и розовое пить молодыми: 1–2 года, кроме сладких и выдержанных. Открытую — в холодильник, 2–3 дня.";
+    else if(s.indexOf("слад")>=0||s.indexOf("полуслад")>=0) t="Хранение: лёжа, 10–14 °C, темно. Полусладкое держится 3–4 года за счёт сахара. Открытую — в холодильник, до недели.";
+    else t="Хранение: лёжа, 10–16 °C, темно, без вибрации. Открытую — в холодильник, выпить за 2–3 дня.";
+    el("vwStore").textContent=t;
+  })();
+  (function(){
+    var sb=el("vwStoryBtn");
+    if(it.story){
+      sb.style.display="block";
+      sb.onclick=function(){
+        el("storyTitle").textContent=it.name;
+        el("storyBody").textContent=it.story;
+        el("storyWrap").hidden=false;
+        el("storyBody").scrollTop=0;
+      };
+    } else { sb.style.display="none"; }
+  })();
+  fillX("vw-",it);
+  applyViewerCat(catOf(it.gid));
+  el("vwMeta").textContent=groupName(it.gid)+" · "+fmtDate(it.date);
+    setZoom(false);
+  ["vw-grape","vw-awards"].forEach(function(id){var n=el(id);if(n){n.style.height="";}});
+  el("viewer").hidden=false;
+  if(!vwPushed){ try{ history.pushState({vw:1},""); vwPushed=true; }catch(e){} }
+  document.body.style.overflow="hidden";
+  setTimeout(function(){growTA(el("vwDesc"),92,0.42);growTA(el("vwRed"),34,0.42);["vw-grape","vw-awards"].forEach(function(id){growTA(el(id),34,0.2);});},40);
+}
+var vwPushed=false;
+window.addEventListener("popstate",function(){
+  if(!el("viewer").hidden){ el("viewer").hidden=true;curView=null;setZoom(false);document.body.style.overflow="";vwPushed=false; return; }
+  if(!el("storyWrap").hidden){ el("storyWrap").hidden=true; return; }
+});
+function closeView(){
+  el("viewer").hidden=true;curView=null;setZoom(false);
+  if(vwUrl){URL.revokeObjectURL(vwUrl);vwUrl=null;}
+  document.body.style.overflow="";
+}
+el("storyBack").onclick=function(){el("storyWrap").hidden=true;};
+el("vwClose").onclick=closeView;
+function openWhere(){
+  if(!curView)return;
+  var q=encodeURIComponent(curView.name||"");
+  var list=[
+    ["Яндекс Маркет","https://market.yandex.ru/search?text="+q],
+    ["Ozon","https://www.ozon.ru/search/?text="+q],
+    ["Wildberries","https://www.wildberries.ru/catalog/0/search.aspx?search="+q],
+    ["Авито — объявления","https://www.avito.ru/all?q="+q],
+    ["Яндекс — поиск и отзывы","https://yandex.ru/search/?text="+q+"%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C"]
+  ];
+  var box=el("whereLinks");
+  box.innerHTML=list.map(function(x){return '<a class="btn" style="text-align:center;text-decoration:none;display:block" target="_blank" rel="noopener" href="'+x[1]+'">'+x[0]+'</a>';}).join("");
+  el("whereHint").textContent=(curView.name||"")+" — откроется поиск по названию. Если хочешь, пришли мне ссылку или название, и я сама сравню цены с доставкой, включая Авито.";
+  el("whereSheet").hidden=false;
+}
+el("vwWhere").onclick=openWhere;
+el("whereClose").onclick=function(){el("whereSheet").hidden=true;};
+el("vwBack").onclick=closeView;
+var vwZoom=false;
+function setZoom(on){
+  vwZoom=!!on;
+  el("viewer").classList.toggle("zoom",vwZoom);
+}
+el("vwImg").addEventListener("click",function(){setZoom(!vwZoom);});
+// чтобы клавиатура не съедала поле: на время ввода фото сжимается
+["vwName","vwDesc","vwRed","vwPrice","vwShop"].forEach(function(id){
+  var node=el(id);
+  if(!node)return;
+  node.addEventListener("focus",function(){el("viewer").className="viewer key";fixVH();});
+  node.addEventListener("blur",function(){
+    setTimeout(function(){
+      var a=document.activeElement;
+      if(!a||!a.closest||!a.closest(".bot"))el("viewer").className="viewer";
+    },150);
+  });
+});
+el("vwSave").onclick=async function(){
+  if(!curView)return;
+  curView.name=el("vwName").value.trim();
+  curView.desc=el("vwDesc").value.trim();
+  curView.red=el("vwRed").value.trim();
+  curView.price=el("vwPrice").value.trim();
+  curView.shop=el("vwShop").value.trim();
+  curView.addr=el("vwAddr").value.trim();
+  curView.rate=el("vwRate").value.trim();
+  curView.myrate=el("vwMyRate").value.trim().replace(".",",");
+  curView.mynote=el("vwMyNote").value.trim();
+  curView.awd=el("vwAwd").value.trim();
+  curView.bought=el("vwBought").checked?"1":"";
+  var xv=grab("vw-");
+  for(var xk in xv)curView[xk]=xv[xk];
+  await saveItem(curView);
+  await loadAll();render();toast("Подпись сохранена");
+};
+el("vwGroup").onclick=async function(){
+  if(!curView)return;
+  var names=groups.map(function(g){return g.name;});
+  var cur=names.indexOf(groupName(curView.gid));
+  var list=names.concat(["Без группы"]);
+  var pick=prompt("В какую группу? Напиши название (или оставь как есть):\n"+list.join(", "),cur>=0?names[cur]:"Без группы");
+  if(pick===null)return;
+  pick=pick.trim();
+  if(!pick)return;
+  if(pick==="Без группы"){curView.gid="";}
+  else{
+    var found=groups.filter(function(g){return g.name.toLowerCase()===pick.toLowerCase();})[0];
+    if(!found){
+      var ng={id:uid(),name:pick,ts:Date.now()};
+      await idbPut("groups",ng);groups.push(ng);
+      curView.gid=ng.id;
+    }else curView.gid=found.id;
+  }
+  await saveItem(curView);
+  await loadAll();render();
+  el("vwMeta").textContent=groupName(curView.gid)+" · "+fmtDate(curView.date);
+  toast("Группа изменена");
+};
+el("vwDel").onclick=async function(){
+  if(!curView)return;
+  if(!confirm("Убрать фото в корзину?\nИз корзины его можно вернуть."))return;
+  curView.del=Date.now();
+  await saveItem(curView);
+  closeView();
+  await loadAll();render();toast("В корзине — можно вернуть");
+};
+
+// ---------- экспорт ----------
+function pickList(scope){
+  var list=items.slice();
+  if(scope==="group"&&el("exGroup").value){
+    list=list.filter(function(x){return x.gid===el("exGroup").value;});
+  }
+  if(scope==="shop"&&el("exShop").value){
+    list=list.filter(function(x){return String(x.shop||"").trim()===el("exShop").value;});
+  }
+  if(scope==="month"&&el("exMonth").value){
+    list=list.filter(function(x){return x.date.slice(0,7)===el("exMonth").value;});
+  }
+  list.sort(function(a,b){
+    var ga=groupName(a.gid),gb=groupName(b.gid);
+    if(ga!==gb)return ga.localeCompare(gb,"ru");
+    if(a.date!==b.date)return a.date<b.date?-1:1;
+    return (a.ts||0)-(b.ts||0);
+  });
+  return list;
+}
+
+async function exportZip(list,label){
+  var files=[],byGroup={},order=[];
+  for(var i=0;i<list.length;i++){
+    var g=groupName(list[i].gid);
+    if(!byGroup[g]){byGroup[g]=[];order.push(g);}
+    byGroup[g].push(list[i]);
+  }
+  var enc=new TextEncoder();
+  for(var k=0;k<order.length;k++){
+    var gn=order[k],arr=byGroup[gn],lines=[];
+    for(var j=0;j<arr.length;j++){
+      var it=arr[j],num=("00"+(j+1)).slice(-2);
+      var base=num+(it.name?" "+san(it.name):(it.desc?" "+san(it.desc.split("\n")[0]):(it.shop?" "+san(it.shop):"")));
+      var buf=await bytesOf(it.full);
+      files.push({name:san(gn)+"/"+base+".jpg",data:buf});
+      var bits=[];
+      if(it.shop)bits.push(it.shop);
+      if(it.addr)bits.push(it.addr);
+      if(it.price)bits.push(priceStr(it.price));
+      if(it.rate)bits.push("★ "+it.rate);
+    if(it.medal)bits.unshift("МЕДАЛЬ: "+it.medal);
+      if(it.medal)bits.unshift("МЕДАЛЬ: "+it.medal);
+      if(it.why)bits.push("Почему: "+it.why);
+      bits.push(fmtDate(it.date));
+      var line=num+". ";
+      if(it.name)line+=it.name+" — ";
+      var xl=xline(it);
+      if(xl)line+=xl+" — ";
+      line+=(it.desc||"(без описания)").replace(/\n/g," ")+(it.red?" "+it.red:"")+" — "+bits.join(", ");
+      lines.push(line);
+    }
+    files.push({name:san(gn)+"/описания.txt",data:enc.encode(gn+"\n\n"+lines.join("\n")+"\n")});
+  }
+  var head="Копилка — фото с описанием\n"+label+"\nВсего фото: "+list.length+"\n\nПапки — по группам. В каждой папке лежит файл «описания.txt»: подписи по порядку номеров.\n";
+  files.push({name:"Читай меня.txt",data:enc.encode(head)});
+  download(buildZip(files),"Копилка_"+san(label)+"_"+todayStr()+".zip");
+}
+
+async function exportDocx(list,label){
+  var entries=[];
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    var buf=await bytesOf(it.full);
+    var bits=[];
+    if(it.shop)bits.push(it.shop);
+    if(it.addr)bits.push(it.addr);
+    if(it.price)bits.push(priceStr(it.price));
+    if(it.rate)bits.push("★ "+it.rate);
+    bits.push(fmtDate(it.date));
+    var fullDesc=it.desc||"";
+    var xl2=xline(it);
+    if(xl2)fullDesc=xl2+(fullDesc?"\n\n"+fullDesc:"");
+    if(it.awards)fullDesc+="\n\nНаграды: "+it.awards;
+    if(it.pair)fullDesc+="\nС чем: "+it.pair;
+    if(it.red)fullDesc+=(fullDesc?"\n\n":"")+it.red;
+    entries.push({group:groupName(it.gid),name:it.name||"",desc:fullDesc,date:fmtDate(it.date),meta:bits.join(" · "),data:buf,w:it.w||1000,h:it.h||1000});
+  }
+  download(buildDocxBlob(entries),"Копилка_"+san(label)+"_"+todayStr()+".docx");
+}
+
+el("exGo").onclick=async function(){
+  var scope=el("exScope").value;
+  var fmt=el("exFmt").value;
+  var list=pickList(scope);
+  if(!list.length){alert("Под эти условия фото нет.");return;}
+  var label="все";
+  if(scope==="group")label=groupName(el("exGroup").value);
+  if(scope==="shop")label=el("exShop").value||"магазин";
+  if(scope==="month")label=monthName(el("exMonth").value);
+  busy(true,"Собираю файл… "+list.length+" фото");
+  try{
+    if(fmt==="zip")await exportZip(list,label);
+    else await exportDocx(list,label);
+    busy(false);
+    toast("Файл скачивается — смотри «Загрузки»");
+  }catch(e){
+    busy(false);
+    alert("Не получилось собрать файл: "+e.message);
+  }
+};
+
+// ---------- группы ----------
+el("newGroup").onclick=async function(){
+  var n=prompt("Название группы:","");
+  if(n===null)return;
+  n=n.trim();
+  if(!n)return;
+  if(groups.some(function(g){return g.name.toLowerCase()===n.toLowerCase();})){alert("Такая группа уже есть.");return;}
+  var cat=await pickCat(CATMAP[n.toLowerCase()]||"other");
+  if(cat===null)return;
+  await idbPut("groups",{id:uid(),name:n,ts:Date.now(),cat:cat});
+  await loadAll();render();toast("Группа создана: "+catName(cat));
+};
+el("glist").onclick=async function(ev){
+  var row=ev.target.closest?ev.target.closest(".grow"):null;
+  if(!row)return;
+  var act=ev.target.getAttribute("data-act");
+  var gid=row.getAttribute("data-gid");
+  var g=groups.filter(function(x){return x.id===gid;})[0];
+  if(!g)return;
+  if(act==="ren"){
+    var n=prompt("Новое название группы:",g.name);
+    if(n===null)return;
+    n=n.trim();if(!n)return;
+    g.name=n;await idbPut("groups",g);await loadAll();render();
+  }
+  if(act==="cat"){
+    var c=await pickCat(g.cat||"other");
+    if(c===null)return;
+    g.cat=c;await idbPut("groups",g);await loadAll();render();toast("Раздел: "+catName(c));
+  }
+  if(act==="del"){
+    var cnt=items.filter(function(x){return x.gid===gid;}).length;
+    var ok=confirm("Удалить группу «"+g.name+"»?"+(cnt?"\nФото ("+cnt+") останутся, попадут в «Без группы».":""));
+    if(!ok)return;
+    for(var i=0;i<items.length;i++){if(items[i].gid===gid){items[i].gid="";await idbPut("items",items[i]);}}
+    await idbDel("groups",gid);
+    await loadAll();render();
+  }
+};
+
+// ---------- обработчики ----------
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest?ev.target.closest("#catChips .chip"):null;
+  if(!b)return;
+  var c=b.getAttribute("data-c");
+  filterCat=(c==="__all")?"":c;
+  filterGid="__all";
+  render();
+});
+el("chips").onclick=function(ev){
+  var b=ev.target.closest?ev.target.closest(".chip"):null;
+  if(!b)return;
+  var g=b.getAttribute("data-g");
+  if(g==="__new"){el("newGroup").click();return;}
+  filterGid=g;render();
+};
+el("grid").onclick=function(ev){
+  var c=ev.target.closest?ev.target.closest(".card"):null;
+  if(!c)return;
+  openView(c.getAttribute("data-id"));
+};
+el("q").oninput=function(){
+  query=el("q").value.trim().toLowerCase();
+  render();
+};
+el("addBtn").onclick=function(){el("fileIn").click();};
+el("fab").onclick=function(){el("fileIn").click();};
+el("fileIn").onchange=function(e){
+  var arr=Array.prototype.slice.call((e.target.files)||[]);
+  try{e.target.value="";}catch(err){}
+  onFiles(arr);
+};
+el("camIn").onchange=function(e){
+  var arr=Array.prototype.slice.call((e.target.files)||[]);
+  try{e.target.value="";}catch(err){}
+  onFiles(arr);
+};
+el("exScope").onchange=updateExInfo;
+el("exGroup").onchange=updateExInfo;
+el("exShop").onchange=updateExInfo;
+el("exMonth").onchange=updateExInfo;
+el("shopSel").onchange=function(){filterShop=el("shopSel").value;render();};
+el("sortSel").onchange=function(){render();};
+el("medalSel").onchange=function(){filterMedal=el("medalSel").value;render();};
+el("kindSel").onchange=function(){filterKind=el("kindSel").value;render();};
+el("sweetSel").onchange=function(){filterSweet=el("sweetSel").value;render();};
+el("priceSel").onchange=function(){filterPrice=el("priceSel").value;render();};
+el("boughtSel").onchange=function(){filterBought=el("boughtSel").value;render();};
+el("grapeSel").onchange=function(){filterGrape=el("grapeSel").value;render();};
+el("foodSel").onchange=function(){filterFood=el("foodSel").value;render();};
+el("occSel").onchange=function(){filterOcc=el("occSel").value;render();};
+
+/* ---------- дегустация ---------- */
+var degPeople=[];
+function degEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function degRender(){
+  var box=el("vino_degPeople"); if(!box)return;
+  box.innerHTML=degPeople.map(function(p,i){
+    return '<div class="degrow">'
+      + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
+      + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
+      + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
+      + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
+      + '</div>';
+  }).join("");
+}
+function degLoad(){
+  try{degPeople=JSON.parse(localStorage.getItem("vino_degPeople")||"[]");}catch(e){degPeople=[];}
+  if(!Array.isArray(degPeople))degPeople=[];
+  var d=localStorage.getItem("vino_degDate"); if(d)el("vino_degDate").value=d;
+  degRender(); degListRender();
+}
+function degListRender(){
+  var arr=[]; try{arr=JSON.parse(localStorage.getItem("vino_tastings")||"[]");}catch(e){arr=[];}
+  arr=degUniq(arr);
+  var box=el("degList"); if(!box)return;
+  if(!arr.length){box.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций пока нет.</p>';return;}
+  box.innerHTML=arr.map(function(t,i){
+    var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
+    var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
+    return '<div class="degsaved"><b>'+(t.date||"без даты")+'</b> · участников: '+(t.people||[]).length
+      + '<div style="margin-top:4px">'+degEsc(pp)+'</div>'
+      + '<div style="margin-top:6px"><button type="button" class="rm" data-del="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
+  }).join("");
+}
+el("degAddPerson").onclick=function(){degPeople.push({name:"",score:"",note:""});degRender();};
+el("vino_degPeople").oninput=function(e){
+  var t=e.target; if(!t||!t.dataset||t.dataset.i===undefined)return;
+  var i=parseInt(t.dataset.i,10); if(!degPeople[i])return;
+  degPeople[i][t.dataset.f]=t.value;
+  localStorage.setItem("vino_degPeople",JSON.stringify(degPeople));
+};
+el("vino_degPeople").onclick=function(e){
+  var t=e.target; if(!t||!t.dataset||t.dataset.rm===undefined)return;
+  degPeople.splice(parseInt(t.dataset.rm,10),1);
+  localStorage.setItem("vino_degPeople",JSON.stringify(degPeople));
+  degRender();
+};
+el("vino_degDate").onchange=function(){localStorage.setItem("vino_degDate",el("vino_degDate").value);};
+el("degSave").onclick=function(){
+  var arr=[]; try{arr=JSON.parse(localStorage.getItem("vino_tastings")||"[]");}catch(e){arr=[];}
+  arr.unshift({date:el("vino_degDate").value,people:degPeople.slice(),ts:Date.now()});
+  localStorage.setItem("vino_tastings",JSON.stringify(arr));
+  degListRender(); toast("Дегустация сохранена");
+};
+el("degList").onclick=function(e){
+  var t=e.target; if(!t||!t.dataset||t.dataset.del===undefined)return;
+  var arr=[]; try{arr=JSON.parse(localStorage.getItem("vino_tastings")||"[]");}catch(e){arr=[];}
+  arr.splice(parseInt(t.dataset.del,10),1);
+  localStorage.setItem("vino_tastings",JSON.stringify(arr));
+  degListRender();
+};
+degLoad();
+
+// --- блокировка полей дегустации: править только по кнопке ---
+(function(){
+  function setup(p){
+    var box=document.getElementById(p+"People");
+    var add=document.getElementById(p+"AddPerson");
+    var date=document.getElementById(p+"Date");
+    if(!box||!add)return;
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="lockbtn"; btn.textContent="✎ Редактировать";
+    var host = date ? date.closest("label") : box;
+    host.parentNode.insertBefore(btn, host);
+
+    var editing=false;
+    function apply(){
+      box.classList.toggle("locked", !editing);
+      box.querySelectorAll("input,textarea").forEach(function(el){ el.readOnly=!editing; });
+      if(date){
+        date.readOnly=!editing;
+        var lbl=date.closest("label"); if(lbl) lbl.classList.toggle("locked", !editing);
+      }
+      add.style.display = editing ? "" : "none";
+      btn.textContent = editing ? "Готово — закрыть редактирование" : "✎ Редактировать";
+      btn.classList.toggle("lockbtn-on", editing);
+    }
+    btn.onclick=function(){ editing=!editing; apply(); if(editing){ var i=box.querySelector("input,textarea"); if(i) try{i.focus();}catch(e){} } };
+    new MutationObserver(function(){
+      if(!editing){ box.querySelectorAll("input,textarea").forEach(function(el){ el.readOnly=true; }); add.style.display="none"; }
+    }).observe(box,{childList:true,subtree:true});
+    apply();
+  }
+  setup("deg");
+  setup("degR");
+
+  // удаление сохранённой дегустации — только с подтверждением
+  document.addEventListener("click", function(e){
+    var t=e.target;
+    if(t && t.dataset && t.dataset.del!==undefined){
+      if(!window.confirm("Удалить сохранённую дегустацию? Это навсегда.")){
+        e.stopPropagation(); e.preventDefault();
+      }
+    }
+  }, true);
+})();
+
+// --- список дегустаций вместо сразу содержимого ---
+(function(){
+  var sec=document.getElementById("tab-deg"); if(!sec)return;
+  var info=sec.querySelector(".info"); if(!info)return;
+  var kids=Array.prototype.slice.call(info.children);
+  var hr=kids.filter(function(n){return n.tagName==="HR";})[0];
+  if(!hr)return;
+  var hi=kids.indexOf(hr);
+  var vvNodes=kids.slice(0,hi), rjNodes=kids.slice(hi+1);
+  info.innerHTML="";
+
+  var idx=document.createElement("div"); idx.id="degIndex";
+  idx.innerHTML='<h2>Дегустации</h2>'
+   +'<p>Две дегустации. Свежие сверху: белая ещё не проводилась, красная уже прошла.</p>'
+   +'<div class="degcard" data-k="vv"><b>Выбор Вино Верде</b>'
+   +'<div class="sub2">белое · Винью Верде · пять бутылок</div>'
+   +'<span class="degtag soon">ещё не проводилась</span></div>'
+   +'<div class="degcard" data-k="rj"><b>Тоби свободен!</b>'
+   +'<div class="sub2">красное сухое · Armentia y Madrazo Reserva 2018 · повод — увольнение</div>'
+   +'<span class="degtag">проведена</span></div>';
+
+  function makeView(id, nodes, title){
+    var v=document.createElement("div"); v.id=id; v.hidden=true;
+    var back=document.createElement("button"); back.type="button"; back.className="degback"; back.textContent="‹ Все дегустации";
+    back.onclick=function(){ v.hidden=true; idx.hidden=false; window.scrollTo(0,0); };
+    v.appendChild(back);
+    nodes.forEach(function(n){ v.appendChild(n); });
+    var h=v.querySelector("h2"); if(h) h.textContent=title;
+    return v;
+  }
+  var vv=makeView("degVV", vvNodes, "Выбор Вино Верде");
+  var rj=makeView("degRJ", rjNodes, "Тоби свободен!");
+
+  info.appendChild(idx); info.appendChild(vv); info.appendChild(rj);
+
+  idx.onclick=function(e){
+    var c=e.target.closest ? e.target.closest(".degcard") : null;
+    if(!c)return;
+    idx.hidden=true;
+    if(c.dataset.k==="vv"){ vv.hidden=false; } else { rj.hidden=false; }
+    window.scrollTo(0,0);
+  };
+
+  // при входе во вкладку — всегда сначала список
+  var tabBtn=document.querySelector('button[data-tab="deg"]');
+  if(tabBtn){ tabBtn.addEventListener("click", function(){
+    setTimeout(function(){ vv.hidden=true; rj.hidden=true; idx.hidden=false; },0);
+  }); }
+})();
+
+// --- кнопка «Карта» на схеме Риохи ---
+(function(){
+  var b=el("riojaMapBtn"), m=el("mapModal"), c=el("mapModalClose");
+  if(!b||!m)return;
+  b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); m.hidden=false; document.body.style.overflow="hidden"; };
+  function closeMap(){ m.hidden=true; document.body.style.overflow=""; }
+  if(c)c.onclick=closeMap;
+  m.addEventListener("click", function(e){ if(e.target===m) closeMap(); });
+})();
+
+// --- поля комментариев в дегустациях растут под текст ---
+(function(){
+  function grow(t){ if(!t)return; t.style.height="auto"; var h=Math.max(90, t.scrollHeight+4); t.style.height=h+"px"; }
+  function growAll(){ document.querySelectorAll(".degrow textarea").forEach(grow); }
+  document.addEventListener("input", function(e){
+    var t=e.target;
+    if(t && t.tagName==="TEXTAREA" && t.closest && t.closest(".degrow")) grow(t);
+  });
+  var tm=null;
+  function later(){ clearTimeout(tm); tm=setTimeout(growAll,80); }
+  try{
+    new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+  }catch(e){}
+  setTimeout(growAll,400);
+  setTimeout(growAll,1200);
+  window.addEventListener("resize", growAll);
+})();
+
+// --- вторая дегустация: Риоха ---
+(function(){
+  var people=[], P="vino_degR_people", D="vino_degR_date", L="vino_tastings_red";
+  var box=el("degRPeople"), list=el("degRList"), date=el("degRDate");
+  function render(){
+    if(!box)return;
+    box.innerHTML=people.map(function(p,i){
+      return '<div class="degrow">'
+        + '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:14px">Участник '+(i+1)+'</b><button type="button" class="rm" data-rm="'+i+'">×</button></div>'
+        + '<input placeholder="Имя" value="'+degEsc(p.name)+'" data-f="name" data-i="'+i+'">'
+        + '<div class="row2"><input placeholder="Оценка 0–5 (например 4,2)" value="'+degEsc(p.score)+'" data-f="score" data-i="'+i+'"></div>'
+        + '<textarea rows="2" placeholder="Что почувствовал: аромат, вкус, с чем понравилось" data-f="note" data-i="'+i+'">'+degEsc(p.note)+'</textarea>'
+        + '</div>';
+    }).join("");
+  }
+  function renderList(){
+    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
+    arr=degUniq(arr);
+    if(!list)return;
+    if(!arr.length){list.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций Риохи пока нет.</p>';return;}
+    list.innerHTML=arr.map(function(t,i){
+      var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
+      var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
+      return '<div class="degsaved"><b>'+(t.date||"без даты")+'</b> · участников: '+(t.people||[]).length
+        + '<div style="margin-top:4px">'+degEsc(pp)+'</div>'
+          + '<div style="margin-top:6px"><button type="button" class="rm" data-del="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
+    }).join("");
+  }
+  try{people=JSON.parse(localStorage.getItem(P)||"[]");}catch(e){people=[];}
+  if(!Array.isArray(people))people=[];
+  var d=localStorage.getItem(D); if(d&&date)date.value=d;
+  render(); renderList();
+  el("degRAddPerson").onclick=function(){people.push({name:"",score:"",note:""});render();};
+  box.oninput=function(e){
+    var t=e.target; if(!t||!t.dataset||t.dataset.i===undefined)return;
+    var i=parseInt(t.dataset.i,10); if(!people[i])return;
+    people[i][t.dataset.f]=t.value; localStorage.setItem(P,JSON.stringify(people));
+  };
+  box.onclick=function(e){
+    var t=e.target; if(!t||!t.dataset||t.dataset.rm===undefined)return;
+    people.splice(parseInt(t.dataset.rm,10),1); localStorage.setItem(P,JSON.stringify(people)); render();
+  };
+  date.onchange=function(){localStorage.setItem(D,date.value);};
+  el("degRSave").onclick=function(){
+    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
+    arr.unshift({date:date.value,people:people.slice(),ts:Date.now()});
+    localStorage.setItem(L,JSON.stringify(arr)); renderList(); toast("Дегустация Риохи сохранена");
+  };
+  list.onclick=function(e){
+    var t=e.target; if(!t||!t.dataset||t.dataset.del===undefined)return;
+    var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
+    arr.splice(parseInt(t.dataset.del,10),1); localStorage.setItem(L,JSON.stringify(arr)); renderList();
+  };
+})();
+
+el("refreshBtn").onclick=async function(){
+  var b=el("refreshBtn"); if(!b)return;
+  b.disabled=true; b.textContent="Обновляю…";
+  try{
+    if("serviceWorker" in navigator){
+      var reg=await navigator.serviceWorker.getRegistration();
+      if(reg){ try{ await reg.update(); }catch(e){} }
+    }
+    await fetch("inbox.json?cb="+Date.now(),{cache:"no-store"});
+  }catch(e){}
+  location.replace(location.pathname+"?u="+Date.now());
+};
+el("tagSel").onchange=function(){filterTag=el("tagSel").value;if(filterTag==="viv"&&el("sortSel").value==="medal")el("sortSel").value="rate";render();};
+el("top10Btn").onclick=function(){top10=!top10;this.classList.toggle("on",top10);if(top10)el("sortSel").value="rate";render();};
+var bigMode=false;
+try{bigMode=localStorage.getItem("vino_big")==="1";}catch(e){}
+function applyBig(){
+  document.body.classList.toggle("big",bigMode);
+  var b=el("bigBtn");
+  if(b){b.className="chip"+(bigMode?" on":"");b.textContent=bigMode?"Две в ряд":"Крупно";}
+}
+el("bigBtn").onclick=function(){
+  bigMode=!bigMode;
+  try{localStorage.setItem("vino_big",bigMode?"1":"0");}catch(e){}
+  applyBig();
+};
+applyBig();
+
+document.querySelector("nav").onclick=function(ev){
+  var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
+  if(b)setTab(b.getAttribute("data-tab"));
+};
+
+el("trashList").onclick=async function(ev){
+  var row=ev.target.closest?ev.target.closest(".grow"):null;
+  if(!row)return;
+  var act=ev.target.getAttribute("data-act");
+  var tid=row.getAttribute("data-tid");
+  var it=null;
+  for(var i=0;i<trash.length;i++)if(trash[i].id===tid)it=trash[i];
+  if(!it)return;
+  if(act==="back"){
+    delete it.del;
+    await saveItem(it);
+    await loadAll();render();toast("Вернула из корзины");
+  }
+  if(act==="hard"){
+    if(!confirm("Удалить навсегда? Восстановить будет нельзя."))return;
+    await idbDel("items",tid);
+    await loadAll();render();toast("Удалено навсегда");
+  }
+};
+
+// ---------- защита хранилища ----------
+async function checkPersist(){
+  var info=el("persistInfo"),btn=el("persistBtn");
+  if(!info)return;
+  if(!(navigator.storage&&navigator.storage.persisted)){
+    info.innerHTML="Этот браузер не умеет защищать хранилище. Фото будут жить, пока ты сама не почистишь данные браузера.";
+    btn.hidden=true;return;
+  }
+  var ok=false;
+  try{ok=await navigator.storage.persisted();}catch(e){}
+  if(ok){
+    info.innerHTML="<b>Защищено.</b> Браузер не удалит фото сам, даже если на телефоне кончится место.";
+    btn.hidden=true;
+  }else{
+    info.innerHTML="<b>Пока не защищено.</b> Браузер может стереть фото, если ему не хватит места.";
+    btn.hidden=false;
+  }
+  try{
+    if(navigator.storage.estimate){
+      var est=await navigator.storage.estimate();
+      if(est&&est.quota)info.innerHTML+="<br>Всего под фото доступно около "+Math.round(est.quota/1048576)+" МБ.";
+    }
+  }catch(e){}
+}
+el("persistBtn").onclick=async function(){
+  try{await navigator.storage.persist();}catch(e){}
+  await checkPersist();
+  var ok=false;try{ok=await navigator.storage.persisted();}catch(e){}
+  toast(ok?"Хранилище защищено":"Браузер не дал защиту — попробуй после установки иконкой");
+};
+
+function pickCat(current){
+  return new Promise(function(res){
+    var box=el("catPick");
+    box.innerHTML=CATS.map(function(c){return '<button class="btn '+(c[0]===current?'':'ghost')+'" data-c="'+c[0]+'" style="width:100%">'+c[1]+'</button>';}).join("");
+    el("catSheet").hidden=false;
+    function done(v){el("catSheet").hidden=true;box.onclick=null;el("catCancel").onclick=null;res(v);}
+    box.onclick=function(ev){var b=ev.target.closest?ev.target.closest("button[data-c]"):null;if(!b)return;done(b.getAttribute("data-c"));};
+    el("catCancel").onclick=function(){done(null);};
+  });
+}
+
+// ---------- старт ----------
+(async function(){
+  try{
+    if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();
+  }catch(e){}
+  try{
+    await openDB();
+    await loadAll();
+  }catch(e){
+    document.body.innerHTML='<div style="padding:40px;font:16px -apple-system,sans-serif">Не удалось открыть хранилище. Обнови страницу.</div>';
+    return;
+  }
+  render();
+  setTab("feed");
+  checkPersist();
+  try{
+    var merged=await mergeGroups();
+    if(merged){await loadAll();render();}
+    var addedIn=await pullInbox();
+    if(addedIn){await loadAll();render();toast("Из чата добавлено: "+addedIn);}
+    await backfillCats();render();
+  }catch(e){}
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+
+// --- блок Vivino сворачивается по кнопке ---
+(function(){
+  function wrapViv(view){
+    if(!view)return;
+    var hs=Array.prototype.slice.call(view.querySelectorAll("h2"));
+    var h=hs.filter(function(x){return /^Vivino:/.test(x.textContent.trim());})[0];
+    if(!h)return;
+    var nodes=[], n=h;
+    while(n){ nodes.push(n); n=n.nextElementSibling; if(n && n.tagName==="H2") break; }
+    var btn=document.createElement("button"); btn.type="button"; btn.className="lockbtn vivbtn";
+    btn.textContent="Оценки на Vivino ▾";
+    var wrap=document.createElement("div"); wrap.className="vivwrap"; wrap.hidden=true;
+    var parent=h.parentNode;
+    parent.insertBefore(btn, h);
+    nodes.forEach(function(x){ wrap.appendChild(x); });
+    parent.insertBefore(wrap, btn.nextSibling);
+    btn.onclick=function(){
+      wrap.hidden=!wrap.hidden;
+      btn.textContent = wrap.hidden ? "Оценки на Vivino ▾" : "Оценки на Vivino ▴";
+    };
+  }
+  wrapViv(document.getElementById("degVV"));
+  wrapViv(document.getElementById("degRJ"));
+})();
+
+// --- кнопка «Сохранить» скрыта (поля и так сохраняются), дубли в списке убираем ---
+(function(){
+  function key(t){ return (t.date||"")+"|"+JSON.stringify((t.people||[]).map(function(p){return [p.name||"",p.score||"",p.note||""];})); }
+  ["vino_tastings","vino_tastings_red"].forEach(function(k){
+    try{
+      var arr=JSON.parse(localStorage.getItem(k)||"[]"); if(!Array.isArray(arr))return;
+      var seen={}, out=[];
+      arr.forEach(function(t){ var kk=key(t); if(seen[kk])return; seen[kk]=1; out.push(t); });
+      if(out.length!==arr.length){ localStorage.setItem(k, JSON.stringify(out)); }
+    }catch(e){}
+  });
+})();
+
+function degUniq(arr){
+  var seen={}, out=[];
+  (arr||[]).forEach(function(t){
+    var kk=(t.date||"")+"|"+JSON.stringify((t.people||[]).map(function(p){return [p.name||"",p.score||"",p.note||""];}));
+    if(seen[kk])return; seen[kk]=1; out.push(t);
+  });
+  return out;
+}
+</script>
+<script>
+(function(){
+"use strict";
+var MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+function pad2(n){return n<10?"0"+n:""+n;}
+function appVer(){var m=document.documentElement.innerHTML.match(/версия (v[0-9]+)/);return m?m[1]:"";}
+function nowStr(){var d=new Date();return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+", "+pad2(d.getHours())+":"+pad2(d.getMinutes());}
+function ymd(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());}
+
+function wp(text,style,opts){
+  opts=opts||{};
+  var pPr='<w:pPr><w:pStyle w:val="'+style+'"/>'+(opts.ind?('<w:ind w:left="'+opts.ind+'"/>'):'')+'</w:pPr>';
+  var bm=opts.bm?('<w:bookmarkStart w:id="'+opts.bmId+'" w:name="'+opts.bm+'"/>'):'';
+  var bme=opts.bm?('<w:bookmarkEnd w:id="'+opts.bmId+'"/>'):'';
+  var parts=String(text==null?"":text).split("\n"), inner="";
+  for(var i=0;i<parts.length;i++){ if(i>0)inner+='</w:t><w:br/><w:t xml:space="preserve">'; inner+=xesc(parts[i]); }
+  return '<w:p>'+pPr+bm+'<w:r><w:t xml:space="preserve">'+inner+'</w:t></w:r>'+bme+'</w:p>';
+}
+function wpr(text){
+  var parts=String(text==null?"":text).split("\n"), inner="";
+  for(var i=0;i<parts.length;i++){ if(i>0)inner+='</w:t><w:br/><w:t xml:space="preserve">'; inner+=xesc(parts[i]); }
+  return '<w:p><w:pPr><w:pStyle w:val="Normal"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="C0392B"/></w:rPr><w:t xml:space="preserve">'+inner+'</w:t></w:r></w:p>';
+}
+function wtoc(anchor,text,lvl){
+  return '<w:p><w:pPr><w:spacing w:after="40"/><w:ind w:left="'+((lvl-1)*360)+'"/></w:pPr>'+
+    '<w:hyperlink w:anchor="'+anchor+'" w:history="1"><w:r><w:rPr><w:rStyle w:val="Hyperlink"/></w:rPr><w:t xml:space="preserve">'+xesc(text)+'</w:t></w:r></w:hyperlink></w:p>';
+}
+function wkv(label,val){
+  return '<w:p><w:pPr><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="6b665c"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">'+xesc(label)+': </w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">'+xesc(val)+'</w:t></w:r></w:p>';
+}
+
+var STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+
+'<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:color w:val="23211d"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="0" w:after="60"/></w:pPr><w:rPr><w:b/><w:sz w:val="56"/><w:color w:val="2f6d4f"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Subtitle"><w:name w:val="Subtitle"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="22"/><w:color w:val="6b665c"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="380" w:after="160"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="40"/><w:color w:val="2f6d4f"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="280" w:after="120"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="30"/><w:color w:val="8a5a2b"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="260" w:after="70"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:sz w:val="26"/><w:color w:val="23211d"/></w:rPr></w:style>'+
+'<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:rPr><w:i/><w:color w:val="2f6d4f"/><w:sz w:val="21"/></w:rPr></w:style>'+
+'<w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="1f5c3a"/><w:u w:val="single"/></w:rPr></w:style>'+
+'</w:styles>';
+
+function medalRank(m){return m==="Золото"?3:m==="Серебро"?2:m==="Бронза"?1:0;}
+
+function wPicW(rid,pid,w,h,maxW){
+  var EMU=9525;var cx=Math.round(w*EMU),cy=Math.round(h*EMU);
+  if(cx>maxW){var k=maxW/cx;cx=Math.round(cx*k);cy=Math.round(cy*k);}
+  return '<w:p><w:pPr><w:spacing w:before="0" w:after="80"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+pid+'" name="Picture '+pid+'"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+pid+'" name="image'+pid+'.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rid+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+}
+async function buildCatalog(){
+  var all=window.items||[];
+  var tree={};
+  var catOrder=["alcohol","beauty","health","things","other"];
+  var catTitles={alcohol:"Алкоголь",beauty:"Красота",health:"Здоровье",things:"Вещи",other:"Прочее"};
+  all.forEach(function(it){
+    var cat=catOf(it.gid)||"other";
+    var g=groupName(it.gid);
+    if(!tree[cat])tree[cat]={};
+    if(!tree[cat][g])tree[cat][g]=[];
+    tree[cat][g].push(it);
+  });
+  var struct=[],secNo=0;
+  catOrder.forEach(function(c){
+    if(!tree[c])return;
+    var gs=Object.keys(tree[c]).sort(function(a,b){return a.localeCompare(b,"ru");});
+    var groups=[];
+    gs.forEach(function(g){
+      var arr=tree[c][g].slice().sort(function(a,b){
+        var d=medalRank(b.medal)-medalRank(a.medal); if(d)return d;
+        var r=rateNum(b)-rateNum(a); if(r)return r;
+        return String(a.name||"").localeCompare(String(b.name||""),"ru");
+      });
+      groups.push({name:g,items:arr});
+    });
+    secNo++;
+    struct.push({cat:c,title:catTitles[c]||"Прочее",no:secNo,groups:groups});
+  });
+
+  var body="";
+  var toc="";
+  var bmId=1;
+
+  body+=wp("Копилка — каталог","Title",{});
+  body+=wp("Все карточки с фото, описаниями и характеристиками","Subtitle",{});
+  body+=wp("Скачано: "+nowStr(),"Subtitle",{});
+  body+=wp("Версия приложения: "+appVer()+" · позиций: "+all.length+" · разделов: "+struct.length,"Subtitle",{});
+  body+=wp("Содержание ниже нажимается и переносит в нужный раздел. Файл один, без разрывов на страницы.","Subtitle",{});
+  body+=wp("Содержание","Heading1",{});
+
+  var gi=0, anchors=[];
+  struct.forEach(function(s){
+    var a="sec"+s.no;
+    toc+=wtoc(a,s.no+". "+s.title,1);
+    s.groups.forEach(function(g,k){
+      gi++;
+      var ag="sec"+s.no+"g"+k;
+      toc+=wtoc(ag,s.no+"."+(k+1)+". "+g.name+" ("+g.items.length+")",2);
+      g._anchor=ag;
+    });
+    s._anchor=a;
+  });
+  body+=toc;
+  body+=wp("","Normal",{});
+
+  var media=[],rels="",imgN=0;
+  async function addImg(bytes,w,h){
+    imgN++;
+    var name="image"+imgN+".jpeg";
+    media.push({name:"word/media/"+name,data:bytes});
+    rels+='<Relationship Id="rId'+imgN+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/'+name+'"/>';
+    return wPicW("rId"+imgN,imgN,w||1000,h||1000,3100000);
+  }
+
+  for(var si=0;si<struct.length;si++){
+    var s=struct[si];
+    body+=wp(s.no+". "+s.title,"Heading1",{bm:s._anchor,bmId:bmId++});
+    for(var k=0;k<s.groups.length;k++){
+      var g=s.groups[k];
+      body+=wp(s.no+"."+(k+1)+". "+g.name+" · "+g.items.length,"Heading2",{bm:g._anchor,bmId:bmId++});
+      for(var i=0;i<g.items.length;i++){
+        var it=g.items[i];
+        var idx=(i+1)+".";
+        body+=wp(idx+" "+(it.name||"Без названия"),"Heading3",{});
+        if(it.why) body+=wp(it.why,"Quote",{});
+        var bytes=await bytesOf(it.full);
+        if(bytes&&bytes.length>0) body+=await addImg(bytes,it.w||1000,it.h||1000);
+        if(it.desc) body+=wp(it.desc,"Normal",{});
+        if(it.red) body+=wpr(it.red);
+        var xl=xline(it); if(xl) body+=wkv("Характеристики",xl);
+        var loc=[]; if(it.price)loc.push(priceStr(it.price)); if(it.shop)loc.push(it.shop); if(it.addr)loc.push(it.addr);
+        if(loc.length) body+=wkv("Цена и где",loc.join(" · "));
+        if(it.rate) body+=wkv("Оценка Vivino",it.rate);
+        if(it.medal) body+=wkv("Медаль",it.medal);
+        if(it.awards) body+=wkv("Награды",it.awards);
+        if(it.pair) body+=wkv("С чем",it.pair);
+        if(it.myrate) body+=wkv("Моя оценка",it.myrate);
+        if(it.mynote) body+=wkv("Моя заметка",it.mynote);
+        if(it.bought) body+=wkv("Куплено","да");
+
+        body+=wp("","Normal",{});
+        if(i%12===11){ if(window.busy)busy(true,"Каталог: "+Math.min(i+1,g.items.length)+" из "+g.items.length); await new Promise(function(r){setTimeout(r,0);}); }
+      }
+    }
+  }
+  body+='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+
+  var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'+
+   ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'+
+   ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'+
+   ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'+
+   ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'+
+   '<w:body>'+body+'</w:body></w:document>';
+
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+   '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+   '<Default Extension="xml" ContentType="application/xml"/>'+
+   '<Default Extension="jpeg" ContentType="image/jpeg"/>'+
+   '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'+
+   '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'+
+   '</Types>';
+
+  var rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+   '<Relationship Id="rId0" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'+
+   '</Relationships>';
+
+  var docRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+   '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+
+   rels+'</Relationships>';
+
+  var enc=new TextEncoder();
+  var files=[
+    {name:"[Content_Types].xml",data:enc.encode(ct)},
+    {name:"_rels/.rels",data:enc.encode(rootRels)},
+    {name:"word/document.xml",data:enc.encode(doc)},
+    {name:"word/styles.xml",data:enc.encode(STYLES)},
+    {name:"word/_rels/document.xml.rels",data:enc.encode(docRels)}
+  ].concat(media);
+  return buildZip(files);
+}
+
+async function buildBackup(){
+  var enc=new TextEncoder();
+  var files=[],idxText="";
+  var names=["index.html","sw.js","manifest.json","icon-192.png","icon-512.png","icon.svg","robots.txt"];
+  for(var i=0;i<names.length;i++){
+    try{
+      var r=await fetch(names[i]+"?cb="+Date.now());
+      if(!r.ok)continue;
+      var buf=new Uint8Array(await r.arrayBuffer());
+      files.push({name:names[i],data:buf});
+      if(names[i]==="index.html")idxText=new TextDecoder().decode(buf);
+    }catch(e){}
+  }
+  var degs={};
+  (idxText.match(/deg\/[A-Za-z0-9_\-\.]+\.(jpg|jpeg|png)/g)||[]).forEach(function(p){degs[p]=1;});
+  var degList=Object.keys(degs);
+  for(var d=0;d<degList.length;d++){
+    try{var r2=await fetch(degList[d]+"?cb="+Date.now());if(r2.ok)files.push({name:degList[d],data:new Uint8Array(await r2.arrayBuffer())});}catch(e){}
+  }
+  var all=(window.items||[]).concat(window.trash||[]);
+  var out=[];
+  for(var k=0;k<all.length;k++){
+    var it=all[k],copy={};
+    for(var key in it){ if(key==="url"||key==="urlFull"||key==="thumb"||key==="full")continue; copy[key]=it[key]; }
+    var bytes=await bytesOf(it.full);
+    if(bytes&&bytes.length>0){ copy.img="inbox/"+it.id+".jpg"; files.push({name:"inbox/"+it.id+".jpg",data:bytes}); }
+    out.push(copy);
+  }
+  files.push({name:"inbox.json",data:enc.encode(JSON.stringify({items:out},null,1))});
+  var readme=[
+   "КОПИЛКА — резервная копия приложения и всех данных",
+   "===================================================",
+   "",
+   "Скачано: "+nowStr(),
+   "Версия приложения: "+appVer(),
+   "Позиций: "+all.length+" (включая корзину)",
+   "",
+   "ЧТО В АРХИВЕ",
+   "- index.html   — всё приложение целиком: интерфейс, логика, стили. Один файл.",
+   "- sw.js        — service worker (офлайн-режим).",
+   "- manifest.json, icon*.png/svg, robots.txt — иконки и настройки установки.",
+   "- deg/*.jpg    — картинки вкладки «Дегустация».",
+   "- inbox.json   — ВСЕ карточки: названия, описания, цены, магазины, оценки, медали, группы.",
+   "- inbox/*.jpg  — фото карточек.",
+   "",
+   "КАК ВОССТАНОВИТЬ",
+   "1. Распаковать архив в папку.",
+   "2. Выложить папку на любой статический хостинг (GitHub Pages) — адрес заработает сразу.",
+   "   При первом открытии приложение само подтянет inbox.json и покажет все карточки.",
+   "3. Если хостинга нет — открыть index.html локально: карточки тоже подтянутся из inbox.json.",
+   "",
+   "КАК ПОПРОСИТЬ АГЕНТА СОБРАТЬ ЗАНОВО",
+   "«Вот архив приложения Копилка (версия "+appVer()+"). Восстанови его: index.html, sw.js,",
+   "manifest.json, inbox.json и папки inbox/ и deg/. Затем опубликуй на GitHub Pages» — этого достаточно.",
+   "",
+   "ЕСЛИ ЧТО-ТО ПОТЕРЯЛОСЬ",
+   "Все данные — в inbox.json (текст) и inbox/*.jpg (фото). Ничего не сокращено и не удалено.",
+   ""
+  ].join("\n");
+  files.push({name:"ЧИТАЙ МЕНЯ.txt",data:enc.encode(readme)});
+  return buildZip(files);
+}
+
+function dl(blob,name){download(blob,name);}
+
+var sheet=document.getElementById("dlSheet");
+function openDl(){
+  el("dlInfo").textContent="Позиций: "+(window.items||[]).length+" · версия "+appVer()+" · "+nowStr();
+  sheet.hidden=false;
+}
+el("dlClose").onclick=function(){sheet.hidden=true;};
+el("dlDocx").onclick=async function(){
+  sheet.hidden=true;
+  busy(true,"Собираю каталог…");
+  try{
+    var z=await buildCatalog();
+    dl(z,"Копилка_каталог_"+ymd()+".docx");
+    toast("Каталог скачивается");
+  }catch(e){ alert("Не получилось собрать каталог: "+e.message); }
+  busy(false);
+};
+el("dlApp").onclick=async function(){
+  sheet.hidden=true;
+  busy(true,"Собираю архив приложения…");
+  try{
+    var z=await buildBackup();
+    dl(z,"Копилка_приложение_v"+appVer().replace("v","")+"_"+ymd()+".zip");
+    toast("Архив скачивается");
+  }catch(e){ alert("Не получилось собрать архив: "+e.message); }
+  busy(false);
+};
+el("dlOld").onclick=function(){sheet.hidden=true;setTab("export");};
+
+var nav=document.querySelector("nav");
+if(nav){
+  nav.addEventListener("click",function(ev){
+    var b=ev.target.closest?ev.target.closest("button[data-tab]"):null;
+    if(b&&b.getAttribute("data-tab")==="export"){ev.stopImmediatePropagation();openDl();}
+  },true);
+}
+})();
+</script>
+
+</body>
+</html>
