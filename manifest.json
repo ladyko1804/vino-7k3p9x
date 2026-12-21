@@ -1,7 +1,7 @@
 {
-  "name": "Вино — карточки и оценки",
-  "short_name": "Вино",
-  "description": "Вино: карточки с фото, оценками, медалями и фильтрами",
+  "name": "VinoMatch — карточки и оценки",
+  "short_name": "VinoMatch",
+  "description": "VinoMatch: вино — карточки с фото, оценками, медалями и фильтрами",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
