@@ -1,7 +1,7 @@
 {
-  "name": "VinoMatch — карточки и оценки",
-  "short_name": "VinoMatch",
-  "description": "VinoMatch: вино — карточки с фото, оценками, медалями и фильтрами",
+  "name": "VinoTuo — карточки и оценки",
+  "short_name": "VinoTuo",
+  "description": "VinoTuo: вино — карточки с фото, оценками, медалями и фильтрами",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -15,16 +15,22 @@
   "lang": "ru",
   "icons": [
     {
-      "src": "icon-192.png?v=1",
+      "src": "icon-192.png?v=3",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png?v=1",
+      "src": "icon-512.png?v=3",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png?v=3",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
