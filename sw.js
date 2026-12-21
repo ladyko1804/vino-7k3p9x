@@ -1,4 +1,4 @@
-var CACHE = "vino-v3";
+var CACHE = "vino-v4";
 var ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png?v=3", "./icon-512.png?v=3"];
 
 self.addEventListener("install", function (e) {
