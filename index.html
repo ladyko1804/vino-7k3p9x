@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v6 -->
+<!-- версия v7 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" content="#0e1510">
 <title>VinoTuo — карточки и оценки</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png?v=111">
 <link rel="apple-touch-icon" href="icon-192.png?v=111">
 <style>
-:root{--bg:#0e1124;--card:#191c38;--ink:#f3eddb;--muted:#9ba1c2;--line:#2b2f57;--acc:#d9a93c;--acc2:#252a4f;--warn:#e0674f;--gold:#e6b84a;--teal:#2f8f8a}
+:root{--bg:#0e1510;--card:#1a221a;--ink:#f4f0dc;--muted:#95a68d;--line:#2c3a2c;--acc:#9dbb93;--acc2:#22301f;--warn:#d2584c;--gold:#dcc383;--teal:#7c9a6f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body.big .grid{grid-template-columns:1fr}
@@ -35,45 +35,45 @@ section[hidden]{display:none}
 select.shop{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--ink);flex:1 1 calc(50% - 8px);min-width:0}
 .shoprow{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}
 .shoprow select{width:100%}
-.btn{border:0;background:var(--acc);color:#14172e;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:700;white-space:nowrap}
+.btn{border:0;background:var(--acc);color:#12200f;border-radius:14px;padding:12px 16px;font-size:16px;font-weight:700;white-space:nowrap}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn.small{padding:8px 12px;font-size:14px;border-radius:11px}
 .btn.red{background:var(--card);color:var(--warn);border:1px solid #e8cfc7}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#14172e}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#12200f}
 .chip.plus{color:var(--acc);border-style:dashed}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:110px}
 .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column}
 .card .ph{width:100%;aspect-ratio:3/4;background:var(--card);object-fit:contain;display:block}
 .card .tx{padding:9px 10px 11px}
 .card .t{font-size:15px;font-weight:700;line-height:1.25;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.card .d{font-size:13px;line-height:1.3;color:#cfc9b7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.card .d{font-size:13px;line-height:1.3;color:#c9d0bc;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .inp{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:var(--card);outline:none;font-family:inherit}
 .inp:focus{border-color:var(--acc)}
 textarea.inp{resize:none;line-height:1.35;overflow-y:auto;font-family:inherit}
 .panel textarea.auto,.viewer .bot textarea.auto{min-height:34px}
 .card .m{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:6px;align-items:center}
 .card .m b{font-weight:600;color:var(--acc);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.medal{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#14172e;letter-spacing:.2px}
+.medal{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#12200f;letter-spacing:.2px}
 .medal.Золото{background:#c19a2e}.medal.Серебро{background:#8f99a3}.medal.Бронза{background:#a56a41}
 .card .d.none{color:var(--muted);font-style:italic}
-.card .dred{font-size:13px;line-height:1.3;color:#c0392b;font-weight:600;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.card .dred{font-size:13px;line-height:1.3;color:#b0403f;font-weight:600;margin-top:5px;white-space:pre-wrap;word-break:break-word}
 .card .why{font-size:12px;line-height:1.3;color:#245640;background:var(--acc2);border-radius:9px;padding:6px 8px;margin-top:6px}
 .badges{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 6px}
 .badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;line-height:1.5}
-.b-viv{background:#efe6ff;color:#5b2a86}
+.b-viv{background:#2a2138;color:#c9a9ec}
 .b-cup{background:var(--card)2d1;color:#875500}
-.b-int{background:#e4f3e8;color:#c39433}
-.b-my{background:#e8eefb;color:#26417f}
-.lnk{display:inline-block;margin-top:7px;padding:7px 11px;border-radius:10px;background:#c39433;color:#14172e!important;font-size:13px;font-weight:600;text-decoration:none}
-.lnk:hover{background:#25824f}
+.b-int{background:#22301f;color:#9dbb93}
+.b-my{background:#1e2a3f;color:#9db9e8}
+.lnk{display:inline-block;margin-top:7px;padding:7px 11px;border-radius:10px;background:#7fa277;color:#12200f!important;font-size:13px;font-weight:600;text-decoration:none}
+.lnk:hover{background:#6c8f63}
 .empty{color:var(--muted);font-size:15px;text-align:center;padding:36px 20px;line-height:1.5}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30}
 nav button{flex:1;border:0;background:none;padding:9px 4px;font-size:13px;font-weight:600;color:var(--muted);border-radius:12px}
 nav button.on{color:var(--acc);background:var(--acc2)}
-.fab{position:fixed;right:16px;bottom:96px;z-index:31;border:0;background:var(--acc);color:#14172e;border-radius:50%;width:58px;height:58px;font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(217,169,60,.35)}
+.fab{position:fixed;right:16px;bottom:96px;z-index:31;border:0;background:var(--acc);color:#12200f;border-radius:50%;width:58px;height:58px;font-size:30px;line-height:1;box-shadow:0 6px 18px rgba(217,169,60,.35)}
 .glist{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}
 .grow{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid var(--line)}
 .grow .nm{flex:1;font-weight:700;font-size:16px;word-break:break-word}
@@ -115,7 +115,7 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .viewer.zoom .vwback{display:none}
 .viewer .acts{display:flex;gap:8px;margin-top:10px}
 .viewer .acts button{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-weight:700;background:var(--card);color:var(--ink)}
-.viewer .acts .del{background:#fdeeE9;color:#a4422a}
+.viewer .acts .del{background:#3a201c;color:#e08a72}
 
 /* --- десктоп: фото слева, поля справа --- */
 @media (min-width: 900px){
@@ -131,24 +131,24 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .info{padding:4px 4px 30px}
 .info h2{font-size:19px;margin:18px 0 8px;letter-spacing:-.2px}
 [hidden]{display:none !important}
-.deglab{display:block;font-size:14px;font-weight:600;color:#3a362f}
+.deglab{display:block;font-size:14px;font-weight:600;color:#ece8d6}
 .degrow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
 .degrow input,.degrow textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:var(--card);color:var(--ink)}
 .degrow .row2{display:flex;gap:8px;margin-top:6px}
 .degrow .row2 input{flex:1}
-.degrow .rm{border:0;background:#fbeaea;color:#a33;border-radius:10px;padding:0 12px;font-size:16px}
-.degsaved{background:#121530;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.degrow .rm{border:0;background:#3a201c;color:#e08a72;border-radius:10px;padding:0 12px;font-size:16px}
+.degsaved{background:#141c15;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
 .grapes{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 18px}
 .g{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .g b{font-size:16px;color:var(--ink)}
-.gg{font-size:14px;line-height:1.45;color:#cfc9b7;margin-top:4px}
-.gn{color:#7c7668}
+.gg{font-size:14px;line-height:1.45;color:#c9d0bc;margin-top:4px}
+.gn{color:#93a58a}
 .info p{font-size:15px;line-height:1.55;color:#3a362e;margin:0 0 10px}
 .info .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
 .info .box b{color:var(--acc)}
 .info ul{margin:6px 0 10px 18px;padding:0}
 .info li{font-size:15px;line-height:1.5;margin-bottom:6px;color:#3a362e}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#23211d;color:#14172e;padding:11px 18px;border-radius:999px;font-size:14px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#22301f;color:#f4f0dc;padding:11px 18px;border-radius:999px;font-size:14px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:.95}
 .busy{position:fixed;inset:0;background:rgba(247,245,240,.9);z-index:70;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--acc)}
 .busy[hidden]{display:none}
@@ -156,15 +156,15 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .degcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;cursor:pointer}
 .degcard b{display:block;font-size:17px;letter-spacing:-.2px}
 .degcard .sub2{font-size:13px;color:var(--muted);margin-top:3px}
-.degcard .degtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f2ecdf;color:#7c7668}
-.degcard .degtag.soon{background:#e8f1eb;color:#d9a93c}
+.degcard .degtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#22301f;color:#93a58a}
+.degcard .degtag.soon{background:#22301f;color:#d9a93c}
 .degback{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
 
 .lockbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
-.lockbtn-on{background:#d9a93c;color:#14172e;border-color:#d9a93c}
-.locked .degrow input,.locked .degrow textarea{pointer-events:none;background:#121530}
+.lockbtn-on{background:#d9a93c;color:#12200f;border-color:#d9a93c}
+.locked .degrow input,.locked .degrow textarea{pointer-events:none;background:#141c15}
 .locked .degrow .rm{display:none}
-label.locked input{pointer-events:none;background:#121530}
+label.locked input{pointer-events:none;background:#141c15}
 #degSave,#degRSave{display:none}
 
 /* === VinoTuo: тема по логотипу (тёмно-синий + золото, шрифт с засечками) === */
@@ -180,24 +180,24 @@ nav button.on{color:#e6b84a;background:var(--acc2)}
 .card .t{font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
 .card .d{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .card .ph{background:#12152c}
-.btn{color:#14172e;font-family:Georgia,"Times New Roman",serif}
+.btn{color:#12200f;font-family:Georgia,"Times New Roman",serif}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .chip{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--card);color:var(--ink)}
-.chip.on{background:var(--acc);color:#14172e;border-color:var(--acc)}
+.chip.on{background:var(--acc);color:#12200f;border-color:var(--acc)}
 input,textarea,select{color:var(--ink)!important;background:var(--card)!important;border-color:var(--line)!important}
 input::placeholder,textarea::placeholder{color:#7f86ad}
 select option{background:#191c38;color:#f3eddb}
 .viewer .bot{background:var(--card);box-shadow:0 -8px 24px rgba(0,0,0,.5)}
 .vwback{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
 .viewer .top button{background:var(--card);color:var(--ink);border-color:var(--line)}
-.toast{background:#2a2f5a;color:#fff}
-.lockbtn-on{background:var(--acc);color:#14172e;border-color:var(--acc)}
+.toast{background:#22301f;color:#f4f0dc}
+.lockbtn-on{background:var(--acc);color:#12200f;border-color:var(--acc)}
 .g b{color:var(--ink)}
-.degsaved{background:#14172e}
-.b-cup{background:#3a2f12;color:#f0cf7a}
-.lnk{background:var(--acc);color:#14172e!important}
-.medal{color:#14172e}
-.fab{background:var(--acc);color:#14172e;box-shadow:0 6px 18px rgba(217,169,60,.35)}
+.degsaved{background:#12200f}
+.b-cup{background:#2a2a16;color:#e6d9a3}
+.lnk{background:var(--acc);color:#12200f!important}
+.medal{color:#12200f}
+.fab{background:var(--acc);color:#12200f;box-shadow:0 6px 18px rgba(217,169,60,.35)}
 .sheet{background:rgba(6,8,20,.72)}
 </style>
 </head>
@@ -399,7 +399,7 @@ select option{background:#191c38;color:#f3eddb}
       <div id="vino_degPeople" style="margin-top:12px"></div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
         <button type="button" id="degAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #d9a93c;background:var(--card);color:#d9a93c;font-size:15px;font-weight:600">+ участник</button>
-        <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#d9a93c;color:#14172e;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+        <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#d9a93c;color:#12200f;font-size:15px;font-weight:600">Сохранить дегустацию</button>
       </div>
       <div id="degList" style="margin-top:16px"></div>
 
@@ -428,7 +428,7 @@ select option{background:#191c38;color:#f3eddb}
       <div id="degRPeople" style="margin-top:12px"></div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
         <button type="button" id="degRAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #d9a93c;background:var(--card);color:#d9a93c;font-size:15px;font-weight:600">+ участник</button>
-        <button type="button" id="degRSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#d9a93c;color:#14172e;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+        <button type="button" id="degRSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#d9a93c;color:#12200f;font-size:15px;font-weight:600">Сохранить дегустацию</button>
       </div>
       <div id="degRList" style="margin-top:16px"></div>
 
@@ -524,13 +524,13 @@ select option{background:#191c38;color:#f3eddb}
 
       <h2>8. Риоха простыми словами</h2>
       <img src="deg/rioja_map.jpg" alt="Где находится Риоха на карте Испании" style="width:100%;border-radius:14px;border:1px solid var(--line);margin:6px 0 12px">
-      <p style="font-size:13px;color:#7c7668;margin:-4px 0 12px">Красным — Ла-Риоха, крошечная область между Кастилией, Наваррой и Страной Басков. Точка — Аро, где стоит бодега твоей Armentia y Madrazo.</p>
+      <p style="font-size:13px;color:#93a58a;margin:-4px 0 12px">Красным — Ла-Риоха, крошечная область между Кастилией, Наваррой и Страной Басков. Точка — Аро, где стоит бодега твоей Armentia y Madrazo.</p>
       <h2>Схема: Испания → Риоха → сорта винограда</h2>
       <p>Пока два сорта — Темпранильо и Гарнача. Дальше дорисуем: Масуэло, Грасиано, белые сорта Риохи, потом другие регионы.</p>
       <p><b>Темпранильо — «испанский Пино Нуар»:</b> тонкий на вкус, с вишней. В Риохе это основа, к ней почти всегда подмешивают Гарначу — она даёт больше фрукта и тепла.</p>
       <div style="position:relative;margin:6px 0 12px">
         <img src="deg/rioja_grapes.jpg" alt="Схема: Испания — Риоха — сорта винограда" style="width:100%;display:block;border-radius:14px;border:1px solid var(--line);margin:0">
-        <button type="button" id="riojaMapBtn" style="position:absolute;left:26%;top:35.2%;width:48%;height:5.4%;padding:0;border:0;border-radius:12px;background:#d9a93c;color:#14172e;font-size:14px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(0,0,0,.18)">🗺 Карта</button>
+        <button type="button" id="riojaMapBtn" style="position:absolute;left:26%;top:35.2%;width:48%;height:5.4%;padding:0;border:0;border-radius:12px;background:#d9a93c;color:#12200f;font-size:14px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(0,0,0,.18)">🗺 Карта</button>
       </div>
       <p>Риоха — регион на севере Испании, столица красных вин страны. Основа — сорт <b>Темпранильо</b>. Если на этикетке написано «Темпранильо с добавкой Гарначи и Масуэло», это значит: основное вино из Темпранильо, а Гарнача и Масуэло — два «помощника» в небольшой доле. Гарнача даёт мягкость и сладковатый фрукт, Масуэло — кислотность и свежесть. Смысл один: вкус получается полнее и мягче, чем из одного Темпранильо.</p>
       <p>Вкус Риохи: вишня, кожа, табак, ваниль от бочки. Молодое — сочное и фруктовое, выдержанное — мягкое, с сушёной вишней и табаком. Лучшие хозяйства помечены <b>DOCa</b>.</p>
@@ -765,7 +765,7 @@ select option{background:#191c38;color:#f3eddb}
 
   <!-- Карта Риохи -->
   <div id="mapModal" hidden style="position:fixed;inset:0;background:rgba(30,26,20,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px">
-    <div style="background:#faf7f0;border-radius:16px;padding:10px;max-width:min(96vw,720px);max-height:94vh;display:flex;flex-direction:column;gap:8px">
+    <div style="background:#1a221a;border-radius:16px;padding:10px;max-width:min(96vw,720px);max-height:94vh;display:flex;flex-direction:column;gap:8px">
       <button type="button" id="mapModalClose" style="align-self:flex-end;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700">‹ Назад</button>
       <img src="deg/rioja_map.jpg" alt="Где находится Риоха" style="width:100%;max-height:80vh;object-fit:contain;border-radius:10px;border:1px solid var(--line)">
     </div>
@@ -892,7 +892,7 @@ select option{background:#191c38;color:#f3eddb}
     <button id="storyBack" type="button" style="border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600">‹ Назад</button>
     <div id="storyTitle" style="font-weight:700;font-size:15px;line-height:1.2"></div>
   </div>
-  <div id="storyBody" style="flex:1;overflow-y:auto;padding:16px 16px 40px;font-size:15.5px;line-height:1.55;color:#3a362f;white-space:pre-wrap"></div>
+  <div id="storyBody" style="flex:1;overflow-y:auto;padding:16px 16px 40px;font-size:15.5px;line-height:1.55;color:#ece8d6;white-space:pre-wrap"></div>
 </div>
 
 <div class="viewer" id="viewer" hidden>
@@ -915,7 +915,7 @@ select option{background:#191c38;color:#f3eddb}
     <textarea class="inp auto" id="vw-grape" rows="1" placeholder="Сорт / купаж" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-bottom:8px"></textarea>
     <textarea id="vwDesc" placeholder="Описание"></textarea>
     <div id="vwLinks" style="display:none;margin:8px 0 4px"></div>
-    <textarea id="vwRed" placeholder="Красная строка — выводится красным" style="margin-top:8px;min-height:34px;color:#c0392b;font-weight:600"></textarea>
+    <textarea id="vwRed" placeholder="Красная строка — выводится красным" style="margin-top:8px;min-height:34px;color:#b0403f;font-weight:600"></textarea>
     <div class="two" style="margin-top:8px">
       <input id="vwPrice" inputmode="decimal" placeholder="Цена, ₽" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">
       <input id="vwRate" inputmode="decimal" placeholder="Оценка 0–5" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">
@@ -925,9 +925,9 @@ select option{background:#191c38;color:#f3eddb}
       <input id="vwAwd" class="inp" placeholder="Признание: конкурс, баллы" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">
     </div>
     <button id="vwStoryBtn" type="button" style="display:none;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid #d9a93c;background:var(--card);color:#d9a93c;font-size:15px;font-weight:600">📖 История винодельни</button>
-    <div id="vwStore" style="margin-top:10px;padding:10px 12px;background:#121530;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.45;color:#cfc9b7"></div>
+    <div id="vwStore" style="margin-top:10px;padding:10px 12px;background:#141c15;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.45;color:#c9d0bc"></div>
     <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
-    <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#14172e;font-size:15px;font-weight:700">Где купить</button>
+    <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#12200f;font-size:15px;font-weight:700">Где купить</button>
     <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#d9a93c"> Уже покупала / пробовала</label>
     <input id="vwShop" class="inp" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
@@ -2154,7 +2154,7 @@ function degListRender(){
   var arr=[]; try{arr=JSON.parse(localStorage.getItem("vino_tastings")||"[]");}catch(e){arr=[];}
   arr=degUniq(arr);
   var box=el("degList"); if(!box)return;
-  if(!arr.length){box.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций пока нет.</p>';return;}
+  if(!arr.length){box.innerHTML='<p style="font-size:14px;color:#93a58a">Сохранённых дегустаций пока нет.</p>';return;}
   box.innerHTML=arr.map(function(t,i){
     var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
     var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
@@ -2333,7 +2333,7 @@ degLoad();
     var arr=[]; try{arr=JSON.parse(localStorage.getItem(L)||"[]");}catch(e){arr=[];}
     arr=degUniq(arr);
     if(!list)return;
-    if(!arr.length){list.innerHTML='<p style="font-size:14px;color:#7c7668">Сохранённых дегустаций Риохи пока нет.</p>';return;}
+    if(!arr.length){list.innerHTML='<p style="font-size:14px;color:#93a58a">Сохранённых дегустаций Риохи пока нет.</p>';return;}
     list.innerHTML=arr.map(function(t,i){
       var pp=(t.people||[]).map(function(p){return (p.name||"без имени")+(p.score?" — "+p.score:"");}).join("; ");
       var notes=(t.people||[]).filter(function(p){return p.note;}).map(function(p){return (p.name||"без имени")+": "+p.note;}).join("\n");
