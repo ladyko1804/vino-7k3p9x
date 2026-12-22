@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v7 -->
+<!-- версия v8 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -157,11 +157,11 @@ nav button.on{color:var(--acc);background:var(--acc2)}
 .degcard b{display:block;font-size:17px;letter-spacing:-.2px}
 .degcard .sub2{font-size:13px;color:var(--muted);margin-top:3px}
 .degcard .degtag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#22301f;color:#93a58a}
-.degcard .degtag.soon{background:#22301f;color:#d9a93c}
+.degcard .degtag.soon{background:#22301f;color:#9dbb93}
 .degback{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
 
 .lockbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 10px}
-.lockbtn-on{background:#d9a93c;color:#12200f;border-color:#d9a93c}
+.lockbtn-on{background:#9dbb93;color:#12200f;border-color:#9dbb93}
 .locked .degrow input,.locked .degrow textarea{pointer-events:none;background:#141c15}
 .locked .degrow .rm{display:none}
 label.locked input{pointer-events:none;background:#141c15}
@@ -169,24 +169,24 @@ label.locked input{pointer-events:none;background:#141c15}
 
 /* === VinoTuo: тема по логотипу (тёмно-синий + золото, шрифт с засечками) === */
 body{font-family:Georgia,"Times New Roman",serif;letter-spacing:.1px}
-.h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:1.2px;color:#e6b84a;font-size:28px}
+.h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:1.2px;color:#dcc383;font-size:28px}
 .sub{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--muted)}
 header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}
-#refreshBtn{background:var(--card)!important;color:#e6b84a!important;border-color:var(--line)!important;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-nav{background:#0b0e1f;border-top:1px solid var(--line)}
+#refreshBtn{background:var(--card)!important;color:#dcc383!important;border-color:var(--line)!important;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+nav{background:#10180f;border-top:1px solid var(--line)}
 nav button{color:var(--muted);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-nav button.on{color:#e6b84a;background:var(--acc2)}
+nav button.on{color:#dcc383;background:var(--acc2)}
 .card{border:1px solid var(--line);box-shadow:none}
 .card .t{font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
 .card .d{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.card .ph{background:#12152c}
+.card .ph{background:#1a221a}
 .btn{color:#12200f;font-family:Georgia,"Times New Roman",serif}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .chip{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--card);color:var(--ink)}
 .chip.on{background:var(--acc);color:#12200f;border-color:var(--acc)}
 input,textarea,select{color:var(--ink)!important;background:var(--card)!important;border-color:var(--line)!important}
 input::placeholder,textarea::placeholder{color:#7f86ad}
-select option{background:#191c38;color:#f3eddb}
+select option{background:#1a221a;color:#f4f0dc}
 .viewer .bot{background:var(--card);box-shadow:0 -8px 24px rgba(0,0,0,.5)}
 .vwback{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
 .viewer .top button{background:var(--card);color:var(--ink);border-color:var(--line)}
@@ -398,8 +398,8 @@ select option{background:#191c38;color:#f3eddb}
       <label class="deglab">Дата<input type="date" id="vino_degDate" class="inp" style="margin-top:6px"></label>
       <div id="vino_degPeople" style="margin-top:12px"></div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button type="button" id="degAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #d9a93c;background:var(--card);color:#d9a93c;font-size:15px;font-weight:600">+ участник</button>
-        <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#d9a93c;color:#12200f;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+        <button type="button" id="degAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #9dbb93;background:var(--card);color:#9dbb93;font-size:15px;font-weight:600">+ участник</button>
+        <button type="button" id="degSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#9dbb93;color:#12200f;font-size:15px;font-weight:600">Сохранить дегустацию</button>
       </div>
       <div id="degList" style="margin-top:16px"></div>
 
@@ -427,8 +427,8 @@ select option{background:#191c38;color:#f3eddb}
       <label class="deglab">Дата<input type="date" id="degRDate" class="inp" style="margin-top:6px"></label>
       <div id="degRPeople" style="margin-top:12px"></div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button type="button" id="degRAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #d9a93c;background:var(--card);color:#d9a93c;font-size:15px;font-weight:600">+ участник</button>
-        <button type="button" id="degRSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#d9a93c;color:#12200f;font-size:15px;font-weight:600">Сохранить дегустацию</button>
+        <button type="button" id="degRAddPerson" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:1px dashed #9dbb93;background:var(--card);color:#9dbb93;font-size:15px;font-weight:600">+ участник</button>
+        <button type="button" id="degRSave" style="flex:1 1 auto;padding:11px 14px;border-radius:12px;border:0;background:#9dbb93;color:#12200f;font-size:15px;font-weight:600">Сохранить дегустацию</button>
       </div>
       <div id="degRList" style="margin-top:16px"></div>
 
@@ -530,7 +530,7 @@ select option{background:#191c38;color:#f3eddb}
       <p><b>Темпранильо — «испанский Пино Нуар»:</b> тонкий на вкус, с вишней. В Риохе это основа, к ней почти всегда подмешивают Гарначу — она даёт больше фрукта и тепла.</p>
       <div style="position:relative;margin:6px 0 12px">
         <img src="deg/rioja_grapes.jpg" alt="Схема: Испания — Риоха — сорта винограда" style="width:100%;display:block;border-radius:14px;border:1px solid var(--line);margin:0">
-        <button type="button" id="riojaMapBtn" style="position:absolute;left:26%;top:35.2%;width:48%;height:5.4%;padding:0;border:0;border-radius:12px;background:#d9a93c;color:#12200f;font-size:14px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(0,0,0,.18)">🗺 Карта</button>
+        <button type="button" id="riojaMapBtn" style="position:absolute;left:26%;top:35.2%;width:48%;height:5.4%;padding:0;border:0;border-radius:12px;background:#9dbb93;color:#12200f;font-size:14px;font-weight:700;letter-spacing:.2px;box-shadow:0 2px 6px rgba(0,0,0,.18)">🗺 Карта</button>
       </div>
       <p>Риоха — регион на севере Испании, столица красных вин страны. Основа — сорт <b>Темпранильо</b>. Если на этикетке написано «Темпранильо с добавкой Гарначи и Масуэло», это значит: основное вино из Темпранильо, а Гарнача и Масуэло — два «помощника» в небольшой доле. Гарнача даёт мягкость и сладковатый фрукт, Масуэло — кислотность и свежесть. Смысл один: вкус получается полнее и мягче, чем из одного Темпранильо.</p>
       <p>Вкус Риохи: вишня, кожа, табак, ваниль от бочки. Молодое — сочное и фруктовое, выдержанное — мягкое, с сушёной вишней и табаком. Лучшие хозяйства помечены <b>DOCa</b>.</p>
@@ -924,11 +924,11 @@ select option{background:#191c38;color:#f3eddb}
       <input id="vwMyRate" inputmode="decimal" placeholder="Моя оценка 0–5" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">
       <input id="vwAwd" class="inp" placeholder="Признание: конкурс, баллы" style="background:var(--card);border:1px solid var(--line);color:var(--ink)">
     </div>
-    <button id="vwStoryBtn" type="button" style="display:none;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid #d9a93c;background:var(--card);color:#d9a93c;font-size:15px;font-weight:600">📖 История винодельни</button>
+    <button id="vwStoryBtn" type="button" style="display:none;width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid #9dbb93;background:var(--card);color:#9dbb93;font-size:15px;font-weight:600">📖 История винодельни</button>
     <div id="vwStore" style="margin-top:10px;padding:10px 12px;background:#141c15;border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.45;color:#c9d0bc"></div>
     <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#12200f;font-size:15px;font-weight:700">Где купить</button>
-    <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#d9a93c"> Уже покупала / пробовала</label>
+    <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#9dbb93"> Уже покупала / пробовала</label>
     <input id="vwShop" class="inp" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <select id="vw-medal" class="inp" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
