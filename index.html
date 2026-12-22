@@ -199,6 +199,7 @@ select option{background:#1a221a;color:#f4f0dc}
 .medal{color:#12200f}
 .fab{background:var(--acc);color:#12200f;box-shadow:0 6px 18px rgba(217,169,60,.35)}
 .sheet{background:rgba(6,8,20,.72)}
+#catChips{display:none!important}
 </style>
 </head>
 <body>
@@ -233,7 +234,7 @@ select option{background:#1a221a;color:#f4f0dc}
         <option>Белое</option>
         <option>Красное</option>
         <option>Розовое</option>
-        <option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option>
+        <option>Игристое</option><option>Портвейн</option>
       </select>
       <select class="shop" id="sweetSel">
         <option value="">Сладость</option>
@@ -304,7 +305,7 @@ select option{background:#1a221a;color:#f4f0dc}
   <section id="tab-groups" hidden>
     <div class="glist" id="glist"></div>
     <button class="btn big" id="newGroup">+ Новая группа</button>
-    <div class="muted">Группы — это полки: «Вино», «Косметика», «Дом», «Подарки». В выгрузке каждая группа станет отдельной папкой.</div>
+    <div class="muted">Группы — это полки вина: «Вино», «Неподтверждённое», «Портвейн», «Дегустация». В выгрузке каждая группа станет отдельной папкой.</div>
     <div id="trashWrap" hidden style="margin-top:18px">
       <div class="lbl" style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px">Корзина · <span id="trashCount">0</span></div>
       <div class="muted" style="margin:0 0 10px">Удалённое лежит здесь и не пропадает. Можно вернуть.</div>
@@ -854,7 +855,7 @@ select option{background:#1a221a;color:#f4f0dc}
     <div id="edWine1">
     <div class="lbl">Тип</div>
     <div class="two">
-      <select class="inp" id="ed-kind"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option></select>
+      <select class="inp" id="ed-kind"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option></select>
       <select class="inp" id="ed-sweet"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
     </div>
     <div class="two" style="margin-top:8px">
@@ -908,7 +909,7 @@ select option{background:#1a221a;color:#f4f0dc}
   <div class="bot">
     <input id="vwName" class="inp" placeholder="Название" style="background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:700;margin-bottom:8px">
     <div class="two" style="margin-bottom:8px">
-      <select class="inp" id="vw-kind" style="background:var(--card);border:1px solid var(--line);color:var(--ink)"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option><option>Лекарство</option><option>Термокружка</option></select>
+      <select class="inp" id="vw-kind" style="background:var(--card);border:1px solid var(--line);color:var(--ink)"><option value="">Цвет</option><option>Белое</option><option>Красное</option><option>Розовое</option><option>Игристое</option><option>Портвейн</option></select>
       <select class="inp" id="vw-sweet" style="background:var(--card);border:1px solid var(--line);color:var(--ink)"><option value="">Сладость</option><option>Брют</option><option>Экстра брют</option><option>Сухое</option><option>Полусухое</option><option>Полусладкое</option><option>Сладкое</option></select>
     </div>
     <div class="two" style="margin-bottom:8px">
@@ -1134,12 +1135,12 @@ function idbGet(store,key){
 }
 
 var groups=[],items=[],trash=[],filterGid="__all",filterShop="",filterMedal="",filterKind="",filterSweet="",filterPrice="",filterTag="",filterOcc="",filterFood="",filterGrape="",filterBought="",top10=false,query="",tab="feed",filterCat="";
-var CATS=[["alcohol","Алкоголь"],["beauty","Красота"],["health","Здоровье"],["things","Вещи"],["other","Прочее"]];
+var CATS=[["alcohol","Вино"]];
 var CATMAP={"вино":"alcohol","портвейн":"alcohol","дегустация":"alcohol","неподтвержденное":"alcohol","разное":"alcohol",
   "косметика":"beauty","мыло":"beauty","красота":"beauty","уход":"beauty","крем":"beauty",
   "лекарства":"health","аптека":"health","здоровье":"health","витамины":"health",
   "термокружки":"things","термосы":"things","дом":"things","вещи":"things","быт":"things","техника":"things","подарки":"things","информация":"other"};
-function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1];return "Прочее";}
+function catName(k){return "Вино";}
 function catOf(gid){for(var i=0;i<groups.length;i++)if(groups[i].id===gid)return groups[i].cat||"other";return "other";}
 var VW_WINE_BOX=["vw-kind","vw-sweet","vw-country","vw-abv","vwMyRate","vwAwd"];
 var VW_WINE_EL=["vw-grape","vwRate","vw-medal","vw-awards","vw-pair","vwStoryBtn","vwStore"];
@@ -1565,13 +1566,12 @@ function render(){
 
   // группы
   var gl=el("glist"),gh="";
-  if(!groups.length)gh='<div class="empty">Групп пока нет. Придумай полки: «Вино», «Косметика», «Дом».</div>';
+  if(!groups.length)gh='<div class="empty">Групп пока нет. Придумай полки: «Вино», «Неподтверждённое», «Портвейн».</div>';
   for(var m=0;m<groups.length;m++){
     var gg=groups[m];
     var nn=items.filter(function(x){return x.gid===gg.id;}).length;
     gh+='<div class="grow" data-gid="'+gg.id+'"><div class="nm">'+xesc(gg.name)+'</div>'
       +'<div class="cnt">'+nn+'</div>'
-      +'<button class="btn ghost small" data-act="cat" style="font-size:12px;padding:5px 8px">'+catName(gg.cat||"other")+'</button>'
       +'<button class="iconbtn" data-act="ren">✎</button>'
       +'<button class="iconbtn" data-act="del">✕</button></div>';
   }
@@ -2070,8 +2070,7 @@ el("newGroup").onclick=async function(){
   n=n.trim();
   if(!n)return;
   if(groups.some(function(g){return g.name.toLowerCase()===n.toLowerCase();})){alert("Такая группа уже есть.");return;}
-  var cat=await pickCat(CATMAP[n.toLowerCase()]||"other");
-  if(cat===null)return;
+  var cat="alcohol";
   await idbPut("groups",{id:uid(),name:n,ts:Date.now(),cat:cat});
   await loadAll();render();toast("Группа создана: "+catName(cat));
 };
@@ -2495,7 +2494,8 @@ el("persistBtn").onclick=async function(){
   toast(ok?"Хранилище защищено":"Браузер не дал защиту — попробуй после установки иконкой");
 };
 
-function pickCat(current){
+function pickCat(current){return Promise.resolve("alcohol");}
+function _pickCatOld(current){
   return new Promise(function(res){
     var box=el("catPick");
     box.innerHTML=CATS.map(function(c){return '<button class="btn '+(c[0]===current?'':'ghost')+'" data-c="'+c[0]+'" style="width:100%">'+c[1]+'</button>';}).join("");
@@ -2634,7 +2634,7 @@ async function buildCatalog(){
   var all=window.items||[];
   var tree={};
   var catOrder=["alcohol","beauty","health","things","other"];
-  var catTitles={alcohol:"Алкоголь",beauty:"Красота",health:"Здоровье",things:"Вещи",other:"Прочее"};
+  var catTitles={alcohol:"Вино"};
   all.forEach(function(it){
     var cat=catOf(it.gid)||"other";
     var g=groupName(it.gid);
@@ -2656,7 +2656,7 @@ async function buildCatalog(){
       groups.push({name:g,items:arr});
     });
     secNo++;
-    struct.push({cat:c,title:catTitles[c]||"Прочее",no:secNo,groups:groups});
+    struct.push({cat:c,title:catTitles[c]||"Вино",no:secNo,groups:groups});
   });
 
   var body="";
