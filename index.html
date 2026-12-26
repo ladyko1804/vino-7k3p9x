@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v31 -->
+<!-- версия v32 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -213,6 +213,7 @@ select option{background:#1a221a;color:#f4f0dc}
 .b-soon{background:#3a201c;color:#f0a58c}
 .shelfalert{margin:0 0 10px;padding:10px 12px;border:1px solid #6b3a30;background:#3a201c;color:#f4d6c8;border-radius:12px;font-size:13.5px;line-height:1.5}
 .shelfalert b{color:#ffb79f}
+.alnk{color:#ffd9ad;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .clist{display:flex;flex-direction:column;gap:8px}
 .crow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .crow img{width:42px;height:56px;object-fit:contain;border-radius:8px;background:#141c15;flex:0 0 auto}
@@ -1781,7 +1782,7 @@ function renderShelf(){
   if(sh)sh.innerHTML='<button class="chip" data-s="cellar"><svg class="tun"><use href="#tunIco"/></svg> Погребок · '+tot+'</button>'+(soon.length?'<button class="chip" data-s="cellar">⏳ Срок подходит · '+soon.length+'</button>':'');
   var al=el("shelfAlert");
   if(al){
-    if(soon.length){al.hidden=false;al.innerHTML="<b>⏳ Последний месяц:</b> "+soon.map(function(x){var d=dleft(x);return xesc(x.name||"")+(d<0?" — срок вышел":" — до конца "+um(x.until));}).join("; ");}
+    if(soon.length){al.hidden=false;al.innerHTML="<b>⏳ Последний месяц:</b> "+soon.map(function(x){var d=dleft(x);return '<span class="alnk" data-id="'+x.id+'">'+xesc(x.name||"")+'</span>'+(d<0?" — срок вышел":" — до конца "+um(x.until));}).join("; ");}
     else al.hidden=true;
   }
 }
@@ -1792,7 +1793,7 @@ function renderCellar(){
   all.sort(function(a,b){return rank(a)-rank(b);});
   el("cellarCount").textContent=all.length+" "+ (all.length%10===1&&all.length%100!==11?"вино":"вин")+" · "+cellarTotal()+" "+plB(cellarTotal());
   var ca=el("cellarAlert"),soon=cellarSoon();
-  if(soon.length){ca.hidden=false;ca.innerHTML="<b>⏳ Пора допить</b><br>"+soon.map(function(x){var d=dleft(x);return "• "+xesc(x.name||"")+" (осталось "+qtyOf(x)+") — "+(d<0?"срок вышел":"до конца "+um(x.until)+", "+d+" дн.");}).join("<br>");}
+  if(soon.length){ca.hidden=false;ca.innerHTML="<b>⏳ Пора допить</b><br>"+soon.map(function(x){var d=dleft(x);return "• "+'<span class="alnk" data-id="'+x.id+'">'+xesc(x.name||"")+'</span>'+" (осталось "+qtyOf(x)+") — "+(d<0?"срок вышел":"до конца "+um(x.until)+", "+d+" дн.");}).join("<br>");}
   else ca.hidden=true;
   function row(x){
     var q=qtyOf(x),d=dleft(x);
@@ -2332,6 +2333,8 @@ document.addEventListener("click",async function(ev){
   await saveItem(it);await loadAll();render();
 });
 document.addEventListener("click",function(ev){
+  var a=ev.target.closest?ev.target.closest(".alnk"):null;
+  if(a){var id2=a.getAttribute("data-id");for(var j=0;j<items.length;j++)if(String(items[j].id)===String(id2)){openView(items[j].id);break;}return;}
   if(ev.target.closest&&ev.target.closest(".crow button"))return;
   var row=ev.target.closest?ev.target.closest(".crow"):null;
   if(!row)return;
