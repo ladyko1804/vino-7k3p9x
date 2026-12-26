@@ -264,7 +264,7 @@
   },
   {
    "id": "wine-marlindo-01",
-   "upd": "20261213212657",
+   "upd": "20261226163849",
    "img": "https://ladyko1804.github.io/kopilka-q7m3z/inbox/wine-marlindo-01.jpg",
    "name": "Mar Lindo Atlantic Wines",
    "desc": "Сухое, свежее, яркая кислотность, лёгкое «морское» послевкусие. Ноты тропических фруктов, грейпфрута, цитруса. 0,75 л.",
@@ -286,7 +286,11 @@
    "medal": "",
    "link": "https://magnit.ru/search?term=Mar%20Lindo%20Atlantic%20Wines",
    "occ": "к рыбе, вечер",
-   "food": "рыба, морепродукты, сыр"
+   "food": "рыба, морепродукты, сыр",
+   "bought": "1",
+   "qty": "1",
+   "fill": "2026-08-13",
+   "until": "2028-08-13"
   },
   {
    "id": "das-ist-gewurz-02",
