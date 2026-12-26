@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v29 -->
+<!-- версия v30 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1474,7 +1474,10 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",qty:x.qty||"",fill:x.fill||"",fin:x.fin||"",until:x.until||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      var rec={id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",qty:x.qty||"",fill:x.fill||"",fin:x.fin||"",until:x.until||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes};
+      var prevRec=null;try{prevRec=await idbGet("items",String(x.id));}catch(e){}
+      if(prevRec){var keep=["bought","qty","fin","fill","until","myrate","mynote"];for(var ki=0;ki<keep.length;ki++){var kk2=keep[ki];if((rec[kk2]===""||rec[kk2]===null||rec[kk2]===undefined)&&prevRec[kk2]!==""&&prevRec[kk2]!=null&&prevRec[kk2]!==undefined){rec[kk2]=prevRec[kk2];}}}
+      await idbPut("items",rec);
       seen[x.id]=ver;added++;changed=true;doneN++;
       if(doneN%5===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю карточки: "+added+" из "+list.length+" — подожди, это один раз";}catch(e){}}
     }catch(e){}
