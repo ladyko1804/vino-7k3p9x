@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v21 -->
+<!-- версия v22 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1001,6 +1001,7 @@ body.big .card .d{font-size:14px;line-height:1.42}
     <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#12200f;font-size:15px;font-weight:700">Где купить</button>
     <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#9dbb93"> Куплено</label>
     <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600">Сколько бутылок:<input type="number" id="vwQty" min="0" max="99" step="1" placeholder="1" style="width:90px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
+    <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600;flex-wrap:wrap">Дата розлива:<input type="month" id="vwFill" style="flex:1 1 140px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
     <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600;flex-wrap:wrap">Выпить до:<input type="month" id="vwUntil" style="flex:1 1 140px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
     <input id="vwShop" class="inp" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
@@ -1453,7 +1454,7 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",qty:x.qty||"",fin:x.fin||"",until:x.until||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",qty:x.qty||"",fill:x.fill||"",fin:x.fin||"",until:x.until||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
       if(doneN%5===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю карточки: "+added+" из "+list.length+" — подожди, это один раз";}catch(e){}}
     }catch(e){}
@@ -1754,6 +1755,7 @@ function renderCellar(){
   function row(x){
     var q=qtyOf(x),d=dleft(x);
     var u=q>0?("осталось "+q+" "+plB(q)+(x.until?" · выпить до "+um(x.until)+(d!==null&&d<=31?" ("+(d<0?"срок вышел":d+" дн.")+")":""):" · срок не указан")):"осталось 0 — закончилось";
+    if(x.fill)u+=" · розлив "+um(x.fill);
     var r="";
     if(x.myrate||x.mynote)r='<div class="cr">'+(x.myrate?"моя оценка "+xesc(x.myrate):"")+(x.myrate&&x.mynote?" · ":"")+(x.mynote?"«"+xesc(x.mynote)+"»":"")+'</div>';
     var img=cimg(x);
@@ -1956,6 +1958,7 @@ function openView(id){
   el("vwAwd").value=it.awd||"";
   el("vwBought").checked=!!it.bought;
   el("vwQty").value=(it.qty!==undefined&&it.qty!==null&&it.qty!=="")?it.qty:(it.fin?"0":(it.bought?"1":""));
+  el("vwFill").value=(it.fill||"");
   el("vwUntil").value=(it.until||"");
   (function(){
     var k=(it.kind||"").toLowerCase(), s=(it.sweet||"").toLowerCase(), t="";
@@ -2050,6 +2053,7 @@ el("vwSave").onclick=async function(){
   curView.awd=el("vwAwd").value.trim();
   curView.bought=el("vwBought").checked?"1":"";
   curView.qty=el("vwQty").value.trim();
+  curView.fill=el("vwFill").value||"";
   curView.fin="";
   if(curView.qty!==""&&+curView.qty>0&&!curView.bought)curView.bought="1";
   curView.until=el("vwUntil").value||"";
