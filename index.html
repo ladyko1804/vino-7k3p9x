@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v28 -->
+<!-- версия v29 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -226,6 +226,8 @@ select option{background:#1a221a;color:#f4f0dc}
 .qctl b{min-width:16px;text-align:center;font-size:14px;color:#f4f0dc}
 .qctl button{width:30px;height:30px;padding:0;border-radius:9px;font-size:17px;line-height:1}
 .qctl .ub{width:24px;height:24px;font-size:11px;background:transparent;border:1px solid var(--line);color:#95a68d}
+.ctotal{padding:12px 4px 4px;font-size:14.5px;color:#c9d0bc;text-align:center}
+.ctotal b{color:#dcc383;font-size:16px}
 .info .box b{color:#e6b84a}
 .card .why{color:#cfe0c8}
 .card .dred{color:#e0674f}
@@ -1797,7 +1799,8 @@ function renderCellar(){
     var img=cimg(x);
     return '<div class="crow" data-id="'+x.id+'">'+(img?'<img src="'+img+'" alt="">':'')+'<div class="cinfo"><div class="cn">'+xesc(x.name||"Без названия")+'</div><div class="cu'+((q>0&&d!==null&&d<=31)?" soon":"")+'">'+u+'</div>'+r+'</div><div class="qctl"><button data-act="minus">−</button><b>'+q+'</b><button data-act="plus">+</button><button class="ub" data-act="unbuy" title="Убрать из погребка">✕</button></div></div>';
   }
-  el("cellarList").innerHTML=all.map(row).join("")||'<div class="muted">Пока пусто. Открой карточку вина, поставь галочку «Куплено» и сколько бутылок — оно появится здесь.</div>';
+  var tot=cellarTotal();
+  el("cellarList").innerHTML=all.map(row).join("")+(all.length?'<div class="ctotal">Всего у меня: <b>'+tot+' '+plB(tot)+'</b></div>':'')||'<div class="muted">Пока пусто. Открой карточку вина, поставь галочку «Куплено» и сколько бутылок — оно появится здесь.</div>';
 }
 // ---------- вкладки ----------
 function setTab(t){
