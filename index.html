@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v34 -->
+<!-- версия v35 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1658,7 +1658,7 @@ function render(){
           +(it.until&&qtyOf(it)>0?(function(){var d=dleft(it);return '<span class="badge '+(d!==null&&d<=31?"b-soon":"b-until")+'">до '+um(it.until)+'</span>';})():'')
           +(it.rate?'<span class="badge b-viv">★ '+xesc(it.rate)+'</span>':'')
           +((it.medal||it.awd)?'<span class="badge b-cup" title="'+xesc(it.awards||it.awd||it.medal)+'">🏆 '+xesc(it.medal||it.awd)+'</span>':'')
-          +(it.tag==="int"?'<span class="badge b-int">✨ интересное</span>':'')
+          +((it.tag==="int"&&it.why)?'<span class="badge b-int">✨ интересное</span>':'')
         +'</div>':'')
       +(xshort(it)?'<div class="m"><span>'+xesc(xshort(it))+'</span></div>':'')
       +(hasDesc?'<div class="d">'+d+'</div>':'')
