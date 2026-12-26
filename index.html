@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v37 -->
+<!-- версия v39 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -266,6 +266,19 @@ body.big .card .d{font-size:14px;line-height:1.42}
 .card .m{font-size:11.5px;color:#a9a595;letter-spacing:.1px}
 .card .m b{color:#e6b84a}
 .card .dred{color:#e0674f}
+
+.info-top{position:sticky;top:0;z-index:6;background:#0e1510;padding:6px 0 8px}
+.itoc{display:flex;gap:6px;overflow-x:auto;padding:0 0 6px}
+.ichip{white-space:nowrap;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+.iq{width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.iblock{margin:10px 0 18px}
+h2.ichap{font-size:17px;color:#dcc383;margin:18px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+details.isec{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;padding:0 12px}
+details.isec>summary{cursor:pointer;padding:11px 2px;font-size:15px;font-weight:700;color:var(--ink);list-style:none}
+details.isec>summary::-webkit-details-marker{display:none}
+details.isec>summary:before{content:"▸ ";color:#9dbb93}
+details.isec[open]>summary:before{content:"▾ "}
+.isec .ibody{padding-bottom:12px}
 </style>
 </head>
 <body>
@@ -3153,6 +3166,83 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
       return p;
     };
   }
+})();
+</script>
+
+<script>
+(function(){
+  function restructureInfo(){
+    var info=document.querySelector("#tab-info .info");
+    if(!info||info.getAttribute("data-tree")==="1")return;
+    var kids=Array.prototype.slice.call(info.children);
+    var secs=[],cur=null;
+    kids.forEach(function(k){
+      if(k.tagName==="H2"){cur={title:k.textContent.trim(),nodes:[k]};secs.push(cur);}
+      else if(cur){cur.nodes.push(k);}
+      else {cur={title:"Как выбирают вино",nodes:[k]};secs.push(cur);}
+    });
+    function put(s,ci){chaps[ci].secs.push(s);}
+    var chaps=[
+      {name:"Как выбрать вино"},
+      {name:"Сорта и регионы"},
+      {name:"Хранение и сроки"},
+      {name:"Словарик"},
+      {name:"Учимся различать вкус"}
+    ];
+    chaps.forEach(function(c){c.secs=[];});
+    secs.forEach(function(s){
+      var t=s.title, ci=0;
+      if(/^\d{1,2}\./.test(t)){
+        var n=parseInt(t,10); ci = n<=6?0 : n===7?1 : (n>=8&&n<=8)?1 : (n>=9&&n<=13)?2 : (n>=14&&n<=15)?1 : n===16?3 : 4;
+      } else if(/^(Регион или сорт)/.test(t)) ci=0;
+      else if(/^(Схема|Выдержка на этикетке|Чем Риоха|Риоха по цене|Главные сорта|Стили, которые|Что искать на этикетке)/.test(t)) ci=1;
+      else if(/^Сроки:/.test(t)) ci=2;
+      else if(/^(Тело и плотность|Кислота|Танины и сладость|Аромат, вкус, финиш|Процессы и дефекты|Почему вино красит губы|Про твой вкус)/.test(t)) ci=3;
+      else if(/^(Эталоны из дома|Три правила для носа|Про терпкость|Как тренироваться)/.test(t)) ci=4;
+      put(s,ci);
+    });
+    var top=document.createElement("div"); top.className="info-top";
+    var toc=document.createElement("div"); toc.className="itoc";
+    chaps.forEach(function(c,i){var b=document.createElement("button");b.className="ichip";b.textContent=c.name;b.setAttribute("data-ci",i);toc.appendChild(b);});
+    var q=document.createElement("input"); q.className="iq"; q.id="infoQ"; q.placeholder="Поиск по шпаргалке: Reserva, Винью Верде…";
+    top.appendChild(toc); top.appendChild(q);
+    var frag=document.createDocumentFragment();
+    chaps.forEach(function(c,i){
+      var blk=document.createElement("div"); blk.className="iblock"; blk.id="ichap"+i;
+      var h=document.createElement("h2"); h.className="ichap"; h.textContent=c.name; blk.appendChild(h);
+      c.secs.forEach(function(s){
+        var d=document.createElement("details"); d.className="isec";
+        var sum=document.createElement("summary"); sum.textContent=s.title.replace(/^\d+\.\s*/,"");
+        d.appendChild(sum);
+        var body=document.createElement("div"); body.className="ibody"; body.appendChild(s.nodes[0]);
+        for(var j=1;j<s.nodes.length;j++) body.appendChild(s.nodes[j]);
+        d.appendChild(body); blk.appendChild(d);
+      });
+      frag.appendChild(blk);
+    });
+    info.innerHTML=""; info.appendChild(top); info.appendChild(frag);
+    info.setAttribute("data-tree","1");
+    toc.addEventListener("click",function(ev){
+      var b=ev.target.closest(".ichip"); if(!b)return;
+      var blk=document.getElementById("ichap"+b.getAttribute("data-ci"));
+      if(blk)blk.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    q.addEventListener("input",function(){
+      var v=q.value.trim().toLowerCase();
+      var blocks=info.querySelectorAll(".iblock");
+      for(var i=0;i<blocks.length;i++){
+        var ds=blocks[i].querySelectorAll("details.isec"), any=false;
+        for(var j=0;j<ds.length;j++){
+          if(v.length<2){ds[j].hidden=false; ds[j].open=false; any=true; continue;}
+          var m=ds[j].textContent.toLowerCase().indexOf(v)>=0;
+          ds[j].hidden=!m; if(m){ds[j].open=true;any=true;}
+        }
+        blocks[i].hidden=!any;
+      }
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(restructureInfo,50);});
+  else setTimeout(restructureInfo,50);
 })();
 </script>
 </body>
