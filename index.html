@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v35 -->
+<!-- версия v36 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1756,9 +1756,9 @@ function autoUntil(it){
   var f=String((it&&it.fill)||"");
   if(!/^\d{4}-\d{2}(-\d{2})?$/.test(f))return "";
   var y=+f.slice(0,4),mo=+f.slice(5,7),day=f.length>=10?+f.slice(8,10):0;
-  var k=String(it.kind||"").toLowerCase(), s=String(it.sweet||"").toLowerCase(), n=(String(it.name||"")+" "+String(it.desc||"")+" "+String(it.grape||"")).toLowerCase();
+  var k=String(it.kind||"").toLowerCase(), s=String(it.sweet||"").toLowerCase(), n=(String(it.name||"")+" "+String(it.desc||"")+" "+String(it.grape||"")+" "+String(it.country||"")).toLowerCase();
   var add=4;
-  if(/фризант|frisante|жемчуж/.test(n))add=1;
+  if(/фризант|frisante|жемчуж|vinho verde|винью верде|винью-верде|виозиньо|альбариньо|alvarinho|albariño|loureiro|лоурейр|аринту|arinto|trajadura|тражадур|азал|azal/.test(n))add=1;
   else if(k.indexOf("игрист")>=0||k.indexOf("шампан")>=0)add=2;
   else if(k.indexOf("портвейн")>=0)add=20;
   else if(k.indexOf("бел")>=0||k.indexOf("розов")>=0)add=(s.indexOf("слад")>=0?3:2);
