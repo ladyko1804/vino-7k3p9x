@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v30 -->
+<!-- версия v31 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -178,6 +178,7 @@ nav button{color:var(--muted);font-family:-apple-system,"Segoe UI",Roboto,Arial,
 nav button.on{color:#dcc383;background:var(--acc2)}
 .tun{width:18px;height:18px;display:inline-block;vertical-align:-3px;flex:0 0 auto}
 .navtun{width:26px;height:26px;vertical-align:middle}
+.alltun{width:32px;height:26px;vertical-align:middle}
 .b-have{color:#b9c6a6;border-color:rgba(185,198,166,.32);background:rgba(185,198,166,.08)}
 .b-dry{color:#6f7e68;border-color:rgba(111,126,104,.3);background:transparent}
 .b-dry .tun{opacity:.65}
@@ -275,7 +276,7 @@ body.big .card .d{font-size:14px;line-height:1.42}
 <g clip-path="url(#tunA)" stroke-width="1.5"><path d="M12.6 3.6v13.6M16 3.6v13.6M19.4 3.6v13.6"/></g>
 <g clip-path="url(#tunB)" stroke-width="1.5"><path d="M3.2 18.1h13.4M3.2 21.6h13.4M3.2 25.1h13.4"/></g>
 <g clip-path="url(#tunC)" stroke-width="1.5"><path d="M15.4 18.1h13.4M15.4 21.6h13.4M15.4 25.1h13.4"/></g>
-</symbol></defs></svg>
+</symbol><symbol id="allIco" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.1 4.2h2.8v2.4h-2.8z"/><path d="M4.1 6.6v5c0 1.6-2.6 2.6-2.6 5v10.8c0 .7.6 1.3 1.3 1.3h2.6c.7 0 1.3-.6 1.3-1.3V16.6c0-2.4-2.6-3.4-2.6-5v-5"/><path d="M6.9 6.6v5c0 1.6 2.6 2.6 2.6 5v10.8c0 .7-.6 1.3-1.3 1.3"/><rect x="2.5" y="19" width="6" height="7" rx="1"/><path d="M3.3 21h4.4" stroke-width="1.1"/><path d="M3.3 22.5h4.4" stroke-width="1.1"/><path d="M3.3 24h4.4" stroke-width="1.1"/><path d="M13.1 4.2h2.8v2.4h-2.8z"/><path d="M13.1 6.6v5c0 1.6-2.6 2.6-2.6 5v10.8c0 .7.6 1.3 1.3 1.3h2.6c.7 0 1.3-.6 1.3-1.3V16.6c0-2.4-2.6-3.4-2.6-5v-5"/><path d="M15.9 6.6v5c0 1.6 2.6 2.6 2.6 5v10.8c0 .7-.6 1.3-1.3 1.3"/><rect x="11.5" y="19" width="6" height="7" rx="1"/><path d="M12.3 21h4.4" stroke-width="1.1"/><path d="M12.3 22.5h4.4" stroke-width="1.1"/><path d="M12.3 24h4.4" stroke-width="1.1"/><path d="M22.1 4.2h2.8v2.4h-2.8z"/><path d="M22.1 6.6v5c0 1.6-2.6 2.6-2.6 5v10.8c0 .7.6 1.3 1.3 1.3h2.6c.7 0 1.3-.6 1.3-1.3V16.6c0-2.4-2.6-3.4-2.6-5v-5"/><path d="M24.9 6.6v5c0 1.6 2.6 2.6 2.6 5v10.8c0 .7-.6 1.3-1.3 1.3"/><rect x="20.5" y="19" width="6" height="7" rx="1"/><path d="M21.3 21h4.4" stroke-width="1.1"/><path d="M21.3 22.5h4.4" stroke-width="1.1"/><path d="M21.3 24h4.4" stroke-width="1.1"/><path d="M31.1 4.2h2.8v2.4h-2.8z"/><path d="M31.1 6.6v5c0 1.6-2.6 2.6-2.6 5v10.8c0 .7.6 1.3 1.3 1.3h2.6c.7 0 1.3-.6 1.3-1.3V16.6c0-2.4-2.6-3.4-2.6-5v-5"/><path d="M33.9 6.6v5c0 1.6 2.6 2.6 2.6 5v10.8c0 .7-.6 1.3-1.3 1.3"/><rect x="29.5" y="19" width="6" height="7" rx="1"/><path d="M30.3 21h4.4" stroke-width="1.1"/><path d="M30.3 22.5h4.4" stroke-width="1.1"/><path d="M30.3 24h4.4" stroke-width="1.1"/></symbol></defs></svg>
 
 <header>
   <div class="h1">VinoTuo</div>
@@ -891,7 +892,7 @@ body.big .card .d{font-size:14px;line-height:1.42}
 </main>
 
 <nav>
-  <button data-tab="feed" class="on">Лента</button>
+  <button data-tab="feed" class="on" aria-label="Все вина" title="Все вина" style="display:flex;align-items:center;justify-content:center"><svg class="tun alltun"><use href="#allIco"/></svg></button>
   <button data-tab="cellar" aria-label="Погребок" title="Погребок" style="display:flex;align-items:center;justify-content:center"><svg class="tun navtun"><use href="#tunIco"/></svg></button>
   <button data-tab="groups">Группы</button>
   <button data-tab="export">Скачать</button>
