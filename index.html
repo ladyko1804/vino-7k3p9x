@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v41 -->
+<!-- версия v42 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -281,6 +281,15 @@ details.isec>summary::-webkit-details-marker{display:none}
 details.isec>summary:before{content:"▸ ";color:#9dbb93}
 details.isec[open]>summary:before{content:"▾ "}
 .isec .ibody{padding-bottom:12px}
+
+.dlrow{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin-top:10px;cursor:pointer}
+.dlrow:active{opacity:.8}
+.dlrow.dlmain{background:#9dbb93;border-color:#9dbb93}
+.dlt{font-size:15px;font-weight:700;line-height:1.25;color:var(--ink);white-space:normal}
+.dls{font-size:13px;line-height:1.35;color:var(--muted);margin-top:3px;white-space:normal}
+.dlmain .dlt{color:#0e1510}
+.dlmain .dls{color:#22301f}
+.dlinfo{margin-top:12px;font-size:12.5px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -966,11 +975,20 @@ details.isec[open]>summary:before{content:"▾ "}
 <div class="sheet" id="dlSheet" hidden>
   <div class="panel" style="height:auto">
     <h3>Скачать</h3>
-    <button class="btn" id="dlDocx" style="width:100%;padding:16px;font-size:16px">Каталог Word — всё с фото и описаниями</button>
-    <button class="btn ghost" id="dlApp" style="width:100%;margin-top:10px;padding:16px;font-size:16px">Приложение и данные — для восстановления</button>
-    <div class="muted" id="dlInfo" style="margin-top:10px"></div>
-    <button class="btn ghost" id="dlOld" style="width:100%;margin-top:10px;font-size:14px">Старая выгрузка: папки ZIP и Word по группе</button>
-    <button class="btn ghost" id="dlClose" style="width:100%;margin-top:10px">Закрыть</button>
+    <div class="dlrow dlmain" id="dlDocx" role="button">
+      <div class="dlt">Каталог в Word</div>
+      <div class="dls">Все вина с фото и описанием — один файл</div>
+    </div>
+    <div class="dlrow" id="dlApp" role="button">
+      <div class="dlt">Приложение и данные</div>
+      <div class="dls">Архив для восстановления на новом телефоне</div>
+    </div>
+    <div class="dlrow" id="dlOld" role="button">
+      <div class="dlt">Старые выгрузки</div>
+      <div class="dls">Папки ZIP и Word по одной группе</div>
+    </div>
+    <div class="muted dlinfo" id="dlInfo"></div>
+    <button class="btn ghost" id="dlClose" style="width:100%;margin-top:12px">Закрыть</button>
   </div>
 </div>
 
@@ -3119,7 +3137,7 @@ el("dlDocx").onclick=async function(){
   busy(true,"Собираю каталог…");
   try{
     var z=await buildCatalog();
-    dl(z,"Копилка_каталог_"+ymd()+".docx");
+    dl(z,"VinoTuo_каталог_"+ymd()+".docx");
     toast("Каталог скачивается");
   }catch(e){ alert("Не получилось собрать каталог: "+e.message); }
   busy(false);
@@ -3129,7 +3147,7 @@ el("dlApp").onclick=async function(){
   busy(true,"Собираю архив приложения…");
   try{
     var z=await buildBackup();
-    dl(z,"Копилка_приложение_v"+appVer().replace("v","")+"_"+ymd()+".zip");
+    dl(z,"VinoTuo_приложение_v"+appVer().replace("v","")+"_"+ymd()+".zip");
     toast("Архив скачивается");
   }catch(e){ alert("Не получилось собрать архив: "+e.message); }
   busy(false);
