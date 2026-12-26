@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v22 -->
+<!-- версия v23 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -176,6 +176,11 @@ header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px
 nav{background:#10180f;border-top:1px solid var(--line)}
 nav button{color:var(--muted);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 nav button.on{color:#dcc383;background:var(--acc2)}
+.tun{width:18px;height:18px;display:inline-block;vertical-align:-3px;flex:0 0 auto}
+.navtun{width:26px;height:26px;vertical-align:middle}
+.b-have{color:#b9c6a6;border-color:rgba(185,198,166,.32);background:rgba(185,198,166,.08)}
+.b-dry{color:#6f7e68;border-color:rgba(111,126,104,.3);background:transparent}
+.b-dry .tun{opacity:.65}
 .card{border:1px solid var(--line);box-shadow:none}
 .card .t{font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
 .card .d{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -258,6 +263,16 @@ body.big .card .d{font-size:14px;line-height:1.42}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tunIco" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+<clipPath id="tunA"><circle cx="16" cy="10.4" r="6.4"/></clipPath>
+<clipPath id="tunB"><circle cx="9.9" cy="21.6" r="6.4"/></clipPath>
+<clipPath id="tunC"><circle cx="22.1" cy="21.6" r="6.4"/></clipPath>
+<circle cx="16" cy="10.4" r="6.4"/><circle cx="9.9" cy="21.6" r="6.4"/><circle cx="22.1" cy="21.6" r="6.4"/>
+<g clip-path="url(#tunA)" stroke-width="1.5"><path d="M12.6 3.6v13.6M16 3.6v13.6M19.4 3.6v13.6"/></g>
+<g clip-path="url(#tunB)" stroke-width="1.5"><path d="M3.2 18.1h13.4M3.2 21.6h13.4M3.2 25.1h13.4"/></g>
+<g clip-path="url(#tunC)" stroke-width="1.5"><path d="M15.4 18.1h13.4M15.4 21.6h13.4M15.4 25.1h13.4"/></g>
+</symbol></defs></svg>
 
 <header>
   <div class="h1">VinoTuo</div>
@@ -874,7 +889,7 @@ body.big .card .d{font-size:14px;line-height:1.42}
 
 <nav>
   <button data-tab="feed" class="on">Лента</button>
-  <button data-tab="cellar">🍷 Погребок</button>
+  <button data-tab="cellar" aria-label="Погребок" title="Погребок" style="display:flex;align-items:center;justify-content:center"><svg class="tun navtun"><use href="#tunIco"/></svg></button>
   <button data-tab="groups">Группы</button>
   <button data-tab="export">Скачать</button>
   <button data-tab="deg">🥂 Дегустация</button>
@@ -1621,7 +1636,7 @@ function render(){
       +'<div class="tx">'
       +(hasName?'<div class="t">'+xesc(it.name)+'</div>':'')
       +((it.rate||it.medal||it.awd||it.tag==="int"||it.bought||it.until)?'<div class="badges">'
-          +(it.bought?'<span class="badge b-my">✓ куплено'+(qtyOf(it)>1?' ×'+qtyOf(it):'')+'</span>':'')
+          +(qtyOf(it)>0?'<span class="badge b-have" title="есть в погребке"><svg class="tun"><use href="#tunIco"/></svg>'+(qtyOf(it)>1?' ×'+qtyOf(it):'')+'</span>':(it.bought?'<span class="badge b-dry" title="закончилось"><svg class="tun"><use href="#tunIco"/></svg></span>':''))
           +(it.until&&qtyOf(it)>0?(function(){var d=dleft(it);return '<span class="badge '+(d!==null&&d<=31?"b-soon":"b-until")+'">до '+um(it.until)+'</span>';})():'')
           +(it.rate?'<span class="badge b-viv">★ '+xesc(it.rate)+'</span>':'')
           +((it.medal||it.awd)?'<span class="badge b-cup" title="'+xesc(it.awards||it.awd||it.medal)+'">🏆 '+xesc(it.medal||it.awd)+'</span>':'')
@@ -1736,7 +1751,7 @@ function plB(n){var m=n%10,k=n%100;if(m===1&&k!==11)return "бутылка";if(m
 function renderShelf(){
   var tot=cellarTotal(),soon=cellarSoon();
   var sh=el("shelfChips");
-  if(sh)sh.innerHTML='<button class="chip" data-s="cellar">🍷 Погребок · '+tot+'</button>'+(soon.length?'<button class="chip" data-s="cellar">⏳ Срок подходит · '+soon.length+'</button>':'');
+  if(sh)sh.innerHTML='<button class="chip" data-s="cellar"><svg class="tun"><use href="#tunIco"/></svg> Погребок · '+tot+'</button>'+(soon.length?'<button class="chip" data-s="cellar">⏳ Срок подходит · '+soon.length+'</button>':'');
   var al=el("shelfAlert");
   if(al){
     if(soon.length){al.hidden=false;al.innerHTML="<b>⏳ Последний месяц:</b> "+soon.map(function(x){var d=dleft(x);return xesc(x.name||"")+(d<0?" — срок вышел":" — до конца "+um(x.until));}).join("; ");}
