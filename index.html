@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v25 -->
+<!-- версия v26 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -1018,7 +1018,7 @@ body.big .card .d{font-size:14px;line-height:1.42}
     <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600">Сколько бутылок:<input type="number" id="vwQty" min="0" max="99" step="1" placeholder="1" style="width:90px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
     <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600;flex-wrap:wrap">Дата розлива:<input type="date" id="vwFill" style="flex:1 1 140px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
     <div class="muted" style="font-size:12px;margin-top:4px">Вбей дату розлива — «выпить до» посчитается само по типу вина, можно поправить руками.</div>
-    <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600;flex-wrap:wrap">Выпить до:<input type="month" id="vwUntil" style="flex:1 1 140px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
+    <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600;flex-wrap:wrap">Выпить до:<input type="date" id="vwUntil" style="flex:1 1 140px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
     <input id="vwShop" class="inp" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <select id="vw-medal" class="inp" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px"><option value="">Без медали</option><option>Золото</option><option>Серебро</option><option>Бронза</option></select>
@@ -1734,11 +1734,11 @@ function updateExInfo(){
 }
 
 // ---------- погребок ----------
-function untilEnd(u){if(!/^\d{4}-\d{2}$/.test(String(u||"")))return null;var y=+u.slice(0,4),m=+u.slice(5,7);return new Date(y,m,0,23,59,59);}
+function untilEnd(u){u=String(u||"");if(/^\d{4}-\d{2}-\d{2}$/.test(u)){var y=+u.slice(0,4),m=+u.slice(5,7),d=+u.slice(8,10);return new Date(y,m-1,d,23,59,59);}if(/^\d{4}-\d{2}$/.test(u)){var y2=+u.slice(0,4),m2=+u.slice(5,7);return new Date(y2,m2,0,23,59,59);}return null;}
 function autoUntil(it){
   var f=String((it&&it.fill)||"");
   if(!/^\d{4}-\d{2}(-\d{2})?$/.test(f))return "";
-  var y=+f.slice(0,4),m=f.slice(5,7);
+  var y=+f.slice(0,4),mo=+f.slice(5,7),day=f.length>=10?+f.slice(8,10):0;
   var k=String(it.kind||"").toLowerCase(), s=String(it.sweet||"").toLowerCase(), n=(String(it.name||"")+" "+String(it.desc||"")+" "+String(it.grape||"")).toLowerCase();
   var add=4;
   if(k.indexOf("игрист")>=0||k.indexOf("шампан")>=0)add=2;
@@ -1746,10 +1746,13 @@ function autoUntil(it){
   else if(k.indexOf("бел")>=0||k.indexOf("розов")>=0)add=(s.indexOf("слад")>=0?3:2);
   else if(k.indexOf("красн")>=0){add=4;if(/gran\s*reserva/.test(n))add=10;else if(/reserva|reserve/.test(n))add=7;}
   else if(s.indexOf("слад")>=0)add=4;
-  return (y+add)+"-"+m;
+  var ny=y+add;
+  if(!day){var ld=new Date(ny,mo,0).getDate();day=ld;}
+  var p2=function(v){return (v<10?"0":"")+v;};
+  return ny+"-"+p2(mo)+"-"+p2(day);
 }
 function dleft(x){var e=untilEnd(x.until);if(!e)return null;return Math.ceil((e-new Date())/86400000);}
-function um(u){if(!u||u.length<7)return "";return u.slice(5,7)+"."+u.slice(0,4);}
+function um(u){u=String(u||"");if(/^\d{4}-\d{2}-\d{2}$/.test(u))return u.slice(8,10)+"."+u.slice(5,7)+"."+u.slice(0,4);if(u.length>=7)return u.slice(5,7)+"."+u.slice(0,4);return "";}
 function fmtFill(f){f=String(f||"");if(/^\d{4}-\d{2}-\d{2}$/.test(f))return f.slice(8,10)+"."+f.slice(5,7)+"."+f.slice(0,4);if(/^\d{4}-\d{2}$/.test(f))return f.slice(5,7)+"."+f.slice(0,4);return f;}
 function qtyOf(x){
   var q=x.qty;
@@ -1784,7 +1787,7 @@ function renderCellar(){
   else ca.hidden=true;
   function row(x){
     var q=qtyOf(x),d=dleft(x);
-    var u=q>0?("осталось "+q+" "+plB(q)+(x.until?" · выпить до "+um(x.until)+(d!==null&&d<=31?" ("+(d<0?"срок вышел":d+" дн.")+")":""):" · срок не указан")):"осталось 0 — закончилось";
+    var u=q>0?("осталось "+q+" "+plB(q)+(x.until?" · выпить до "+um(x.until)+(d!==null&&d<=31?" ("+(d<0?"срок вышел":d+" дн.")+")":""):"")):"осталось 0 — закончилось";
     if(x.fill)u+=" · розлив "+fmtFill(x.fill);
     var r="";
     if(x.myrate||x.mynote)r='<div class="cr">'+(x.myrate?"моя оценка "+xesc(x.myrate):"")+(x.myrate&&x.mynote?" · ":"")+(x.mynote?"«"+xesc(x.mynote)+"»":"")+'</div>';
