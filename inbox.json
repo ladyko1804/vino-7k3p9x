@@ -3273,7 +3273,7 @@
   },
   {
    "id": "mg-08cf78dadd",
-   "upd": "20261215135247",
+   "upd": "20261226161850",
    "img": "https://ladyko1804.github.io/kopilka-q7m3z/inbox/mg-08cf78dadd.jpg",
    "name": "Terreiro Alma Forte Frisante Branco",
    "desc": "Игристое, сухое, 11%.",
@@ -3297,7 +3297,10 @@
    "tag": "int",
    "occ": "новый год, торжество",
    "food": "десерт, фрукты",
-   "bought": "1"
+   "bought": "1",
+   "fill": "2026-03-17",
+   "until": "2027-02-28",
+   "qty": "1"
   },
   {
    "id": "mg-6efd73ef43",
