@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v20 -->
+<!-- версия v21 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -216,6 +216,10 @@ select option{background:#1a221a;color:#f4f0dc}
 .crow .cu.soon{color:#f0a58c;font-weight:700}
 .crow button{border:0;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;background:var(--acc);color:#12200f;flex:0 0 auto}
 .crow button.back{background:#22301f;color:#9dbb93}
+.crow .cr{font-size:12px;color:#c9d0bc;margin-top:2px}
+.qctl{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.qctl b{min-width:16px;text-align:center;font-size:14px;color:#f4f0dc}
+.qctl button{width:30px;height:30px;padding:0;border-radius:9px;font-size:17px;line-height:1}
 .info .box b{color:#e6b84a}
 .card .why{color:#cfe0c8}
 .card .dred{color:#e0674f}
@@ -358,12 +362,10 @@ body.big .card .d{font-size:14px;line-height:1.42}
   <section id="tab-cellar" hidden>
     <div class="info" style="padding-bottom:2px">
       <div class="lbl" style="font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px">Мой погребок · <span id="cellarCount">0</span></div>
-      <div class="muted" style="margin:0 0 10px">Вино, которое стоит у тебя дома. «Выпито» — переложить в выпитые.</div>
+      <div class="muted" style="margin:0 0 10px">Сколько бутылок осталось. Открыла бутылку — нажми «−».</div>
     </div>
     <div id="cellarAlert" class="shelfalert" hidden></div>
     <div class="clist" id="cellarList"></div>
-    <div class="lbl" style="font-size:13px;font-weight:700;color:var(--muted);margin:18px 0 8px">Уже выпито · <span id="cellarOutCount">0</span></div>
-    <div class="clist" id="cellarOut"></div>
   </section>
 
   <section id="tab-groups" hidden>
@@ -998,7 +1000,7 @@ body.big .card .d{font-size:14px;line-height:1.42}
     <input id="vwMyNote" class="inp" placeholder="Моя заметка — пара слов" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <button id="vwWhere" type="button" style="width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:0;background:var(--acc);color:#12200f;font-size:15px;font-weight:700">Где купить</button>
     <label id="vwBoughtWrap" style="display:flex;align-items:center;gap:9px;margin-top:10px;font-size:15px;font-weight:600"><input type="checkbox" id="vwBought" style="width:20px;height:20px;accent-color:#9dbb93"> Куплено</label>
-    <label id="vwFinWrap" style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600"><input type="checkbox" id="vwFin" style="width:20px;height:20px;accent-color:#9dbb93"> Уже выпито (закончилось)</label>
+    <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600">Сколько бутылок:<input type="number" id="vwQty" min="0" max="99" step="1" placeholder="1" style="width:90px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
     <label style="display:flex;align-items:center;gap:9px;margin-top:8px;font-size:15px;font-weight:600;flex-wrap:wrap">Выпить до:<input type="month" id="vwUntil" style="flex:1 1 140px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px"></label>
     <input id="vwShop" class="inp" placeholder="Где продаётся: Магнит, Ликсит, Гараж…" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
     <input id="vwAddr" class="inp" placeholder="Адрес магазина" style="background:var(--card);border:1px solid var(--line);color:var(--ink);margin-top:8px">
@@ -1451,7 +1453,7 @@ async function pullInbox(){
         }catch(e){}
       }
       var gid=await groupIdByName(x.group||"");
-      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",fin:x.fin||"",until:x.until||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
+      await idbPut("items",{id:String(x.id),gid:gid,name:x.name||"",desc:x.desc||"",price:x.price||"",shop:x.shop||"",addr:x.addr||"",rate:x.rate||"",kind:x.kind||"",sweet:x.sweet||"",country:x.country||"",grape:x.grape||"",abv:x.abv||"",medal:x.medal||"",why:x.why||"",awards:x.awards||"",pair:x.pair||"",food:x.food||"",bought:x.bought||"",qty:x.qty||"",fin:x.fin||"",until:x.until||"",story:x.story||"",red:x.red||"",tag:x.tag||"",occ:x.occ||"",awd:x.awd||"",myrate:x.myrate||"",mynote:x.mynote||"",link:x.link||"",date:x.date||todayStr(),ts:x.ts||Date.now(),w:x.w||1200,h:x.h||900,del:x.del||0,thumb:thumbB,full:bytes});
       seen[x.id]=ver;added++;changed=true;doneN++;
       if(doneN%5===0){try{var cl=el("countLine");if(cl)cl.textContent="Загружаю карточки: "+added+" из "+list.length+" — подожди, это один раз";}catch(e){}}
     }catch(e){}
@@ -1617,9 +1619,9 @@ function render(){
       +'<img class="ph" loading="lazy" src="'+it.url+'" alt="">'
       +'<div class="tx">'
       +(hasName?'<div class="t">'+xesc(it.name)+'</div>':'')
-      +((it.rate||it.medal||it.awd||it.tag==="int"||it.bought||it.fin||it.until)?'<div class="badges">'
-          +(it.fin?'<span class="badge b-out">выпито</span>':(it.bought?'<span class="badge b-my">✓ куплено</span>':''))
-          +(it.until&&!it.fin?(function(){var d=dleft(it);return '<span class="badge '+(d!==null&&d<=31?"b-soon":"b-until")+'">до '+um(it.until)+'</span>';})():'')
+      +((it.rate||it.medal||it.awd||it.tag==="int"||it.bought||it.until)?'<div class="badges">'
+          +(it.bought?'<span class="badge b-my">✓ куплено'+(qtyOf(it)>1?' ×'+qtyOf(it):'')+'</span>':'')
+          +(it.until&&qtyOf(it)>0?(function(){var d=dleft(it);return '<span class="badge '+(d!==null&&d<=31?"b-soon":"b-until")+'">до '+um(it.until)+'</span>';})():'')
           +(it.rate?'<span class="badge b-viv">★ '+xesc(it.rate)+'</span>':'')
           +((it.medal||it.awd)?'<span class="badge b-cup" title="'+xesc(it.awards||it.awd||it.medal)+'">🏆 '+xesc(it.medal||it.awd)+'</span>':'')
           +(it.tag==="int"?'<span class="badge b-int">✨ интересное</span>':'')
@@ -1718,14 +1720,22 @@ function updateExInfo(){
 function untilEnd(u){if(!/^\d{4}-\d{2}$/.test(String(u||"")))return null;var y=+u.slice(0,4),m=+u.slice(5,7);return new Date(y,m,0,23,59,59);}
 function dleft(x){var e=untilEnd(x.until);if(!e)return null;return Math.ceil((e-new Date())/86400000);}
 function um(u){if(!u||u.length<7)return "";return u.slice(5,7)+"."+u.slice(0,4);}
-function cellarHave(){return items.filter(function(x){return x.bought&&!x.fin;});}
-function cellarOut(){return items.filter(function(x){return x.fin;});}
+function qtyOf(x){
+  var q=x.qty;
+  if(q!==undefined&&q!==null&&q!=="")return Math.max(0,parseInt(q,10)||0);
+  if(x.fin)return 0;
+  return x.bought?1:0;
+}
+function cellarBuys(){return items.filter(function(x){return x.bought||x.fin||(x.qty!==undefined&&x.qty!==null&&x.qty!==""&&+x.qty>0);});}
+function cellarHave(){return cellarBuys().filter(function(x){return qtyOf(x)>0;});}
 function cellarSoon(){return cellarHave().filter(function(x){var d=dleft(x);return d!==null&&d<=31;});}
+function cellarTotal(){var t=0;var a=cellarHave();for(var i=0;i<a.length;i++)t+=qtyOf(a[i]);return t;}
 function cimg(x){if(!x.url&&x.thumb){try{x.url=URL.createObjectURL(blobOf(x.thumb)||x.thumb);}catch(e){}}return x.url||"";}
+function plB(n){var m=n%10,k=n%100;if(m===1&&k!==11)return "бутылка";if(m>=2&&m<=4&&(k<12||k>14))return "бутылки";return "бутылок";}
 function renderShelf(){
-  var have=cellarHave(),soon=cellarSoon();
+  var tot=cellarTotal(),soon=cellarSoon();
   var sh=el("shelfChips");
-  if(sh)sh.innerHTML='<button class="chip" data-s="cellar">🍷 Погребок · '+have.length+'</button>'+(soon.length?'<button class="chip" data-s="cellar">⏳ Срок подходит · '+soon.length+'</button>':'');
+  if(sh)sh.innerHTML='<button class="chip" data-s="cellar">🍷 Погребок · '+tot+'</button>'+(soon.length?'<button class="chip" data-s="cellar">⏳ Срок подходит · '+soon.length+'</button>':'');
   var al=el("shelfAlert");
   if(al){
     if(soon.length){al.hidden=false;al.innerHTML="<b>⏳ Последний месяц:</b> "+soon.map(function(x){var d=dleft(x);return xesc(x.name||"")+(d<0?" — срок вышел":" — до конца "+um(x.until));}).join("; ");}
@@ -1734,22 +1744,22 @@ function renderShelf(){
 }
 function renderCellar(){
   if(!el("cellarList"))return;
-  var have=cellarHave().sort(function(a,b){var da=dleft(a),db=dleft(b);if(da===null)da=99999;if(db===null)db=99999;return da-db;});
-  var out=cellarOut(),soon=cellarSoon();
-  var pl=function(n){var m=n%10,k=n%100;if(m===1&&k!==11)return "бутылка";if(m>=2&&m<=4&&(k<12||k>14))return "бутылки";return "бутылок";};el("cellarCount").textContent=have.length+" "+pl(have.length);
-  el("cellarOutCount").textContent=out.length;
-  var ca=el("cellarAlert");
-  if(soon.length){ca.hidden=false;ca.innerHTML="<b>⏳ Пора допить</b><br>"+soon.map(function(x){var d=dleft(x);return "• "+xesc(x.name||"")+" — "+(d<0?"срок вышел":"до конца "+um(x.until)+" (осталось "+d+" дн.)");}).join("<br>");}
+  var all=cellarBuys().slice();
+  var rank=function(x){var q=qtyOf(x),d=dleft(x);if(q<=0)return 100000+(d===null?0:-d);return (d===null?50000:d);};
+  all.sort(function(a,b){return rank(a)-rank(b);});
+  el("cellarCount").textContent=all.length+" "+ (all.length%10===1&&all.length%100!==11?"вино":"вин")+" · "+cellarTotal()+" "+plB(cellarTotal());
+  var ca=el("cellarAlert"),soon=cellarSoon();
+  if(soon.length){ca.hidden=false;ca.innerHTML="<b>⏳ Пора допить</b><br>"+soon.map(function(x){var d=dleft(x);return "• "+xesc(x.name||"")+" (осталось "+qtyOf(x)+") — "+(d<0?"срок вышел":"до конца "+um(x.until)+", "+d+" дн.");}).join("<br>");}
   else ca.hidden=true;
-  function row(x,fin){
-    var d=dleft(x),u="";
-    if(x.until)u=(fin?"было до ":"выпить до ")+um(x.until)+((!fin&&d!==null)?(d<0?" · срок вышел":(d<=31?" · осталось "+d+" дн.":"")):"");
-    else u=fin?"":"срок не указан";
+  function row(x){
+    var q=qtyOf(x),d=dleft(x);
+    var u=q>0?("осталось "+q+" "+plB(q)+(x.until?" · выпить до "+um(x.until)+(d!==null&&d<=31?" ("+(d<0?"срок вышел":d+" дн.")+")":""):" · срок не указан")):"осталось 0 — закончилось";
+    var r="";
+    if(x.myrate||x.mynote)r='<div class="cr">'+(x.myrate?"моя оценка "+xesc(x.myrate):"")+(x.myrate&&x.mynote?" · ":"")+(x.mynote?"«"+xesc(x.mynote)+"»":"")+'</div>';
     var img=cimg(x);
-    return '<div class="crow" data-id="'+x.id+'">'+(img?'<img src="'+img+'" alt="">':'')+'<div class="cinfo"><div class="cn">'+xesc(x.name||"Без названия")+'</div><div class="cu'+((!fin&&d!==null&&d<=31)?" soon":"")+'">'+u+'</div></div><button data-act="'+(fin?"back":"drink")+'">'+(fin?"Вернуть":"Выпито")+'</button></div>';
+    return '<div class="crow" data-id="'+x.id+'">'+(img?'<img src="'+img+'" alt="">':'')+'<div class="cinfo"><div class="cn">'+xesc(x.name||"Без названия")+'</div><div class="cu'+((q>0&&d!==null&&d<=31)?" soon":"")+'">'+u+'</div>'+r+'</div><div class="qctl"><button data-act="minus">−</button><b>'+q+'</b><button data-act="plus">+</button></div></div>';
   }
-  el("cellarList").innerHTML=have.map(function(x){return row(x,false);}).join("")||'<div class="muted">Пока пусто. Открой карточку вина, поставь галочку «Куплено» — и оно появится здесь. Там же можно указать «Выпить до».</div>';
-  el("cellarOut").innerHTML=out.map(function(x){return row(x,true);}).join("")||'<div class="muted">Здесь будет то, что уже выпито.</div>';
+  el("cellarList").innerHTML=all.map(row).join("")||'<div class="muted">Пока пусто. Открой карточку вина, поставь галочку «Куплено» и сколько бутылок — оно появится здесь.</div>';
 }
 // ---------- вкладки ----------
 function setTab(t){
@@ -1945,7 +1955,7 @@ function openView(id){
   el("vwMyNote").value=it.mynote||"";
   el("vwAwd").value=it.awd||"";
   el("vwBought").checked=!!it.bought;
-  el("vwFin").checked=!!it.fin;
+  el("vwQty").value=(it.qty!==undefined&&it.qty!==null&&it.qty!=="")?it.qty:(it.fin?"0":(it.bought?"1":""));
   el("vwUntil").value=(it.until||"");
   (function(){
     var k=(it.kind||"").toLowerCase(), s=(it.sweet||"").toLowerCase(), t="";
@@ -2039,7 +2049,9 @@ el("vwSave").onclick=async function(){
   curView.mynote=el("vwMyNote").value.trim();
   curView.awd=el("vwAwd").value.trim();
   curView.bought=el("vwBought").checked?"1":"";
-  curView.fin=el("vwFin").checked?"1":"";
+  curView.qty=el("vwQty").value.trim();
+  curView.fin="";
+  if(curView.qty!==""&&+curView.qty>0&&!curView.bought)curView.bought="1";
   curView.until=el("vwUntil").value||"";
   var xv=grab("vw-");
   for(var xk in xv)curView[xk]=xv[xk];
@@ -2239,14 +2251,16 @@ document.addEventListener("click",function(ev){
   setTab("cellar");render();
 });
 document.addEventListener("click",async function(ev){
-  var b=ev.target.closest?ev.target.closest("#cellarList button[data-act],#cellarOut button[data-act]"):null;
+  var b=ev.target.closest?ev.target.closest("#cellarList button[data-act]"):null;
   if(!b)return;
   var row=b.closest(".crow");if(!row)return;
   var id=row.getAttribute("data-id");
   var it=items.filter(function(x){return String(x.id)===String(id);})[0];if(!it)return;
-  it.fin=(b.getAttribute("data-act")==="drink")?"1":"";
+  var q=qtyOf(it);
+  q=(b.getAttribute("data-act")==="plus")?q+1:Math.max(0,q-1);
+  it.qty=String(q);
+  if(q>0&&!it.bought)it.bought="1";
   await saveItem(it);await loadAll();render();
-  toast(it.fin?"Выпито — переложил в «Уже выпито»":"Вернул в погребок");
 });
 document.addEventListener("click",function(ev){
   if(ev.target.closest&&ev.target.closest(".crow button"))return;
