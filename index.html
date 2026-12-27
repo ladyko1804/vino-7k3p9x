@@ -2710,7 +2710,7 @@ el("backupBtn").onclick=async function(){
 async function hardReload(){
   try{ if("serviceWorker" in navigator){ var rs=await navigator.serviceWorker.getRegistrations(); for(var i=0;i<rs.length;i++){ try{ await rs[i].update(); }catch(e){} } } }catch(e){}
   try{ if(window.caches&&caches.keys){ var ks=await caches.keys(); for(var j=0;j<ks.length;j++){ try{ await caches.delete(ks[j]); }catch(e){} } } }catch(e){}
-  location.replace(location.pathname+(location.search?'&':'?')+'u='+Date.now());
+  try{ var _u=new URL(location.href); _u.searchParams.set('u',Date.now()); location.replace(_u.toString()); }catch(e){ location.replace(location.pathname+'?u='+Date.now()); }
 }
 
 el("refreshBtn").onclick=async function(){
