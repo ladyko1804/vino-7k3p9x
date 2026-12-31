@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v47 -->
+<!-- версия v49 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -3283,10 +3283,15 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
 #degAF .sel{width:100%;margin-top:6px}
 #degAF .afrow{margin-top:8px}
 #degAF .aflab{color:#dcc383;font-size:13px;font-weight:700;margin-top:14px}
-#degAF .sheet{background:#141c15;border:1px solid #26332a;border-radius:12px;padding:11px 12px;margin-top:10px}
-#degAF .sheet b{color:#dcc383}
-#degAF .sheet .kv{display:grid;grid-template-columns:96px 1fr;gap:4px 8px;font-size:13.5px;margin-top:4px}
-#degAF .sheet .kv i{font-style:normal;color:#93a58a}
+#degAF .afsheet{background:#141c15;border:1px solid #26332a;border-radius:12px;padding:11px 12px;margin-top:10px}
+#degAF .afsheet b{color:#dcc383}
+#degAF .afsheet .kv{display:grid;grid-template-columns:96px 1fr;gap:4px 8px;font-size:13.5px;margin-top:4px}
+#degAF .afsheet .kv i{font-style:normal;color:#93a58a}
+#degAF .prow{display:grid;grid-template-columns:112px 1fr 34px;align-items:center;gap:8px;margin:7px 0;font-size:13.5px;color:#dbe4d4}
+#degAF .prow input[type=range]{width:100%;accent-color:#dcc383;height:22px}
+#degAF .prow b{color:#dcc383;text-align:right;font-size:13.5px}
+#degAF .afavg{margin-top:8px;font-size:15px;color:#dbe4d4}
+#degAF .afavg b{color:#dcc383;font-size:18px}
 </style>
 
 <script>
@@ -3326,6 +3331,8 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
   }
   function opts(arr){ return arr.map(function(v){return '<option>'+esc(v)+'</option>';}).join(""); }
 
+  var PARAMS=[["sm","Запах"],["ts","Вкус"],["bl","Баланс"],["fn","Финиш"],["ov","Общее впечатление"]];
+  var PARAMHTML=PARAMS.map(function(p){return '<div class="prow"><span>'+p[1]+'</span><input type="range" min="0" max="5" step="0.5" data-p="'+p[0]+'" value="0"><b data-pv="'+p[0]+'">—</b></div>';}).join("");
   view.innerHTML=''
    +'<button type="button" class="degback" id="afBack">‹ Все дегустации</button>'
    +'<h2>Дегустационный лист — Alma Forte Frisante</h2>'
@@ -3342,7 +3349,10 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
    +'<div class="aflab">С чем пила</div><div class="afrow" id="afFood">'+chips("food",FOOD)+'</div>'
    +'<input id="afFoodOther" class="inp sel" placeholder="что-то ещё">'
    +'<label class="deglab">Три слова о вине<input id="afWords" class="inp sel" placeholder="первое, что пришло"></label>'
-   +'<label class="deglab">Моя оценка (0–5)<input id="afScore" class="inp sel" inputmode="decimal" placeholder="например 4,2"></label>'
+   +'<div class="aflab">Оценки по параметрам (0–5, шаг 0,5)</div>'
+   +PARAMHTML
+   +'<div class="afavg">Балл: <b id="afAvg">—</b> <span style="color:#93a58a;font-size:12px">среднее по параметрам</span></div>'
+   +'<label class="deglab">Моя оценка (0–5) — считается сама, можно поправить<input id="afScore" class="inp sel" inputmode="decimal" placeholder="например 3,4"></label>'
    +'<label class="deglab">Заметка<textarea id="afNote" class="inp sel" rows="3" placeholder="что запомнилось, взяла бы ещё, за сколько"></textarea></label>'
    +'<button type="button" class="btn" id="afSave" style="width:100%;margin-top:12px">Сохранить лист</button>'
    +'<div id="afList" style="margin-top:10px"></div>';
@@ -3362,9 +3372,35 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
   }
   view.addEventListener("change", function(e){
     if(e.target && e.target.type==="checkbox"){ markChips(); draft(); }
+    else if(e.target && e.target.type==="range"){ recalc(); draft(); }
     else if(e.target && e.target.tagName!=="BUTTON"){ draft(); }
   });
-  view.addEventListener("input", function(e){ if(e.target && e.target.tagName!=="BUTTON") draft(); });
+  view.addEventListener("input", function(e){
+    if(e.target && e.target.id==="afScore"){ e.target.dataset.manual="1"; draft(); return; }
+    if(e.target && e.target.type==="range") recalc();
+    if(e.target && e.target.tagName!=="BUTTON") draft();
+  });
+  function paramVals(){
+    var o={};
+    [].slice.call(view.querySelectorAll('input[type=range][data-p]')).forEach(function(r){ o[r.getAttribute("data-p")]=parseFloat(r.value)||0; });
+    return o;
+  }
+  function recalc(){
+    var p=paramVals(), vals=[], parts=[];
+    PARAMS.forEach(function(pp){
+      var v=p[pp[0]]||0, b=view.querySelector('[data-pv="'+pp[0]+'"]');
+      if(b) b.textContent = v>0 ? String(v).replace(".",",") : "—";
+      if(v>0){ vals.push(v); parts.push(pp[1]+" "+String(v).replace(".",",")); }
+    });
+    var out=document.getElementById("afAvg"), sc=document.getElementById("afScore");
+    if(vals.length){
+      var avg=vals.reduce(function(a,b){return a+b;},0)/vals.length;
+      var t=(Math.round(avg*10)/10).toFixed(1).replace(".",",");
+      if(out) out.textContent=t;
+      if(sc && !sc.dataset.manual) sc.value=t;
+    } else { if(out) out.textContent="—"; }
+    return parts;
+  }
 
   var DK="vino_af_draft", LK="vino_af_sheets";
   function collect(){
@@ -3375,6 +3411,7 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
       loud: checked("loud"), fin: document.getElementById("afFin").value, after: document.getElementById("afAfter").value,
       food: checked("food"), foodOther: document.getElementById("afFoodOther").value.trim(),
       words: document.getElementById("afWords").value.trim(),
+      params: paramVals(),
       score: document.getElementById("afScore").value.trim(),
       note: document.getElementById("afNote").value.trim()
     };
@@ -3390,12 +3427,23 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
     setChecked("food",o.food); document.getElementById("afFoodOther").value=o.foodOther||"";
     document.getElementById("afWords").value=o.words||"";
     document.getElementById("afScore").value=o.score||"";
+    delete document.getElementById("afScore").dataset.manual;
+    var pv=o.params||{};
+    [].slice.call(view.querySelectorAll('input[type=range][data-p]')).forEach(function(r){ r.value=pv[r.getAttribute("data-p")]||0; });
+    recalc();
+    if(o.score){ document.getElementById("afScore").value=o.score; document.getElementById("afScore").dataset.manual="1"; }
     document.getElementById("afNote").value=o.note||"";
   }
   function draft(){ try{ localStorage.setItem(DK, JSON.stringify(collect())); }catch(e){} }
   function loadSheets(){ try{ return JSON.parse(localStorage.getItem(LK)||"[]"); }catch(e){ return []; } }
   function saveSheets(a){ try{ localStorage.setItem(LK, JSON.stringify(a)); }catch(e){} }
 
+  function paramText(p){
+    if(!p) return "";
+    var parts=[];
+    PARAMS.forEach(function(pp){ var v=p[pp[0]]; if(v>0) parts.push(pp[1]+" "+String(v).replace(".",",")); });
+    return parts.join(" · ");
+  }
   function sheetHtml(s, i){
     function row(k,v){ return v? '<i>'+k+'</i><span>'+esc(v)+'</span>' : ''; }
     var smell=(s.smell||[]).slice(); if(s.smellOther)smell.push(s.smellOther);
@@ -3404,11 +3452,12 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
     var food=(s.food||[]).slice(); if(s.foodOther)food.push(s.foodOther);
     var body=(s.body||"").replace(/\s*\(.*\)/,"");
     function fmt(d){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||""); return m? (m[3]+"."+m[2]+"."+m[1]) : (d||"—"); }
-    return '<div class="sheet"><b>Лист от '+esc(fmt(s.date))+(s.score?' · оценка '+esc(s.score):'')+'</b>'
+    return '<div class="afsheet"><b>Лист от '+esc(fmt(s.date))+(s.score?' · оценка '+esc(s.score):'')+'</b>'
       +'<div class="kv">'
       +row("Запах", smell.join(", ")) + row("Сила запаха", s.pow)
       +row("Первое ощущение", taste.join(", ")) + row("Тело", body)
       +row("Громче", loud.join(", ")) + row("Финиш", [s.fin, s.after].filter(Boolean).join(", "))
+      +row("По параметрам", paramText(s.params))
       +row("С чем", food.join(", ")) + row("Три слова", s.words) + row("Заметка", s.note)
       +'</div>'
       +'<div style="margin-top:8px"><button type="button" class="rm" data-delaf="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
