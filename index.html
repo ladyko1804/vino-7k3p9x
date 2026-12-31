@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v44 -->
+<!-- версия v45 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -3271,6 +3271,108 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(restructureInfo,50);});
   else setTimeout(restructureInfo,50);
+})();
+</script>
+
+<script>
+(function(){
+  var sec=document.getElementById("tab-deg"); if(!sec)return;
+  var idx=document.getElementById("degIndex"); var info=sec.querySelector(".info");
+  if(!idx||!info)return;
+  if(document.getElementById("degAF"))return;
+
+  var card=document.createElement("div");
+  card.className="degcard"; card.setAttribute("data-k","af");
+  card.innerHTML='<b>Alma Forte Frisante</b><div class="sub2">белое фризанте · 11% · одна бутылка</div><span class="degtag soon">проходим сейчас</span>';
+  idx.appendChild(card);
+  var p0=idx.querySelector("p"); if(p0)p0.textContent="Три дегустации. Свежие сверху: Alma Forte — пробуешь сейчас.";
+
+  var view=document.createElement("div"); view.id="degAF"; view.hidden=true;
+  view.innerHTML=''
+   +'<button type="button" class="degback" id="afBack">‹ Все дегустации</button>'
+   +'<h2>Alma Forte Frisante Branco — проба сейчас</h2>'
+   +'<p>Terreiro Alma Forte Frisante Branco: белое фризанте из-под Лиссабона, 11%, 0,75 л. Пузырьки лёгкие, «жемчужные» — это вино с газацией, а не шампанское. Vivino 4,1 по 1 262 оценкам.</p>'
+   +'<h2>Как пить, чтобы попасть в вкус</h2>'
+   +'<div class="grapes">'
+   +'<div class="g"><b>Бокал</b><div class="gg">небольшой белый или флюте — в широком бокале пузырьки выветрятся за минуту</div></div>'
+   +'<div class="g"><b>Температура</b><div class="gg">8–10 °C: из холодильника, но не ледяное — в холоде пропадает фрукт</div></div>'
+   +'<div class="g"><b>Первые секунды</b><div class="gg">не взбалтывай бокал, понюхай сразу после налива; глотнула — понюхай ещё раз</div></div>'
+   +'</div>'
+   +'<h2>Сначала понюхай</h2>'
+   +'<div class="grapes">'
+   +'<div class="g"><b>1. Чем пахнет?</b><div class="gg">Выбери: цитрус (лимон, лайм) · зелёное яблоко · груша · тропики (ананас, маракуйя) · белые цветы · трава и зелень · дрожжи, хлеб · что-то своё</div></div>'
+   +'<div class="g"><b>2. Напиток из детства?</b><div class="gg">Лимонад · яблочный сок · компот · газировка · совсем не похоже</div></div>'
+   +'<div class="g"><b>3. Запах сильный или еле уловимый?</b><div class="gg">Бьёт в нос · слышно, если поискать · почти нет</div></div>'
+   +'</div>'
+   +'<h2>Теперь вкус</h2>'
+   +'<div class="grapes">'
+   +'<div class="g"><b>4. Что почувствовала первым?</b><div class="gg">Кислинку (пошла слюна) · пузырьки щиплют язык · сладость · горчинку в конце · ничего особенного</div></div>'
+   +'<div class="g"><b>5. Какое по ощущению?</b><div class="gg">Как вода с соком — лёгкое · как чай — среднее · как сливки — плотное</div></div>'
+   +'<div class="g"><b>6. Что во вкусе громче?</b><div class="gg">Фрукт · цитрус · цветы · камень и минеральность · кислота</div></div>'
+   +'<div class="g"><b>7. Стало слаще после глотка?</b><div class="gg">Сухое, но во фризанте часто чудится лёгкая сладость — есть или нет?</div></div>'
+   +'<div class="g"><b>8. Финиш</b><div class="gg">Короткий, пропадает сразу · средний · долгий. Послевкусие свежее, сладковатое или с горчинкой?</div></div>'
+   +'</div>'
+   +'<h2>С чем на стол</h2>'
+   +'<div class="grapes">'
+   +'<div class="g"><b>9. Что бы съела с ним?</b><div class="gg">Выбери два: креветки · рыба · мидии · салат · огурец и помидор · оливки · хлеб · сыр · оливье · просто так</div></div>'
+   +'<div class="g"><b>10. С чем точно нет?</b><div class="gg">Сладкое · острое · копчёное · жирное · шоколад — что режет?</div></div>'
+   +'<div class="g"><b>11. Когда его пить?</b><div class="gg">Аперитив до еды · за ужином · в жару · на празднике (Новый год?)</div></div>'
+   +'<div class="g"><b>12. Три слова о нём</b><div class="gg">Первое, что пришло, не думая и не красиво</div></div>'
+   +'<div class="g"><b>13. Взяла бы ещё?</b><div class="gg">Да · нет · только по акции. И за сколько — 520 ₽ нормально?</div></div>'
+   +'</div>'
+   +'<h2>Для сверки: что говорят на Vivino</h2>'
+   +'<p>Людям нравится фруктовая лёгкость и пузырьки: чаще всего упоминают ананас и тропики, яблоко и грушу, цитрус. С чем пьют: креветки, лёгкие закуски, аперитив, овощи на гриле. Средняя 4,1 по 1 262 оценкам.</p>'
+   +'<h2>Протокол пробы</h2>'
+   +'<p>Одна строка на вечер: оценка и заметка. Сохраняется в этом телефоне.</p>'
+   +'<label class="deglab">Дата<input type="date" id="afDate" class="inp" style="margin-top:6px"></label>'
+   +'<label class="deglab" style="margin-top:10px">Моя оценка (0–5)<input id="afScore" class="inp" placeholder="например 4,2" inputmode="decimal"></label>'
+   +'<label class="deglab" style="margin-top:10px">Заметка<textarea id="afNote" class="inp" rows="3" placeholder="Что почувствовала: запах, вкус, с чем пила, взяла бы ещё"></textarea></label>'
+   +'<button type="button" class="btn" id="afSave" style="width:100%;margin-top:10px">Сохранить пробу</button>'
+   +'<div id="afList" style="margin-top:10px"></div>';
+  info.appendChild(view);
+
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+  function today(){var d=new Date();var m=("0"+(d.getMonth()+1)).slice(-2);var dd=("0"+d.getDate()).slice(-2);return d.getFullYear()+"-"+m+"-"+dd;}
+  function load(){try{return JSON.parse(localStorage.getItem("vino_tastings_af")||"[]");}catch(e){return [];}}
+  function save(arr){try{localStorage.setItem("vino_tastings_af",JSON.stringify(arr));}catch(e){}}
+  function render(){
+    var arr=load(), box=document.getElementById("afList"); if(!box)return;
+    if(!arr.length){box.innerHTML='<p style="font-size:14px;color:#93a58a">Сохранённых проб пока нет.</p>';return;}
+    box.innerHTML=arr.map(function(t,i){
+      return '<div class="degsaved"><b>'+esc(t.date||"—")+'</b>'+(t.score?' · оценка '+esc(t.score):'')
+        +(t.note?'<div style="margin-top:5px">'+esc(t.note)+'</div>':'')
+        +'<div style="margin-top:6px"><button type="button" class="rm" data-delaf="'+i+'" style="border-radius:8px;padding:4px 10px">удалить</button></div></div>';
+    }).join("");
+  }
+  var dt=document.getElementById("afDate"); if(dt&&!dt.value)dt.value=today();
+  var sv=document.getElementById("afSave");
+  if(sv)sv.onclick=function(){
+    var d=document.getElementById("afDate").value||today();
+    var sc=document.getElementById("afScore").value.trim();
+    var nt=document.getElementById("afNote").value.trim();
+    if(!sc&&!nt){alert("Впиши оценку или заметку.");return;}
+    var arr=load(); arr.unshift({date:d,score:sc,note:nt});
+    save(arr); render();
+    document.getElementById("afScore").value=""; document.getElementById("afNote").value="";
+    alert("Сохранила");
+  };
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-delaf]"):null; if(!b)return;
+    arr=load(); arr.splice(+b.getAttribute("data-delaf"),1); save(arr); render();
+  });
+  render();
+
+  var back=view.querySelector("#afBack");
+  if(back)back.onclick=function(){view.hidden=true; idx.hidden=false; window.scrollTo(0,0);};
+
+  idx.addEventListener("click",function(e){
+    var c=e.target.closest?e.target.closest(".degcard"):null; if(!c)return;
+    var k=c.getAttribute("data-k");
+    if(k==="af"){ idx.hidden=true; view.hidden=false; window.scrollTo(0,0); e.stopPropagation(); }
+    else { view.hidden=true; }
+  },true);
+  var tabBtn=document.querySelector('button[data-tab="deg"]');
+  if(tabBtn)tabBtn.addEventListener("click",function(){ setTimeout(function(){ view.hidden=true; },0); });
 })();
 </script>
 </body>
