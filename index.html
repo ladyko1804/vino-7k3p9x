@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<!-- версия v46 -->
+<!-- версия v47 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -3422,7 +3422,7 @@ try{ window.buildBackup=buildBackup; window.dl=dl; window.ymd=ymd; }catch(e){}
 
   // restore draft or last sheet
   var dr=null; try{ dr=JSON.parse(localStorage.getItem(DK)||"null"); }catch(e){}
-  if(dr) fill(dr); else { document.getElementById("afDate").value=today(); markChips(); }
+  if(dr) fill(dr); else if(!loadSheets().length){ fill({date:today(), taste:["горчинка в конце"], note:"Горчинка в конце расстроила"}); } else { document.getElementById("afDate").value=today(); markChips(); }
   render();
 
   document.getElementById("afSave").onclick=function(){
